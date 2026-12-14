@@ -1,0 +1,58 @@
+{
+  "name": "power_systems_library",
+  "status": "foundation",
+  "schema_version": "0.1.0-draft",
+  "source_check_date": "2026-12-14",
+  "plan": "docs/implementation_plan.md",
+  "support_targets": {
+    "matpower": {
+      "documentation": "https://matpower.org/doc/",
+      "package_version": "not runtime-tested",
+      "runtime": "MATLAB or GNU Octave; exact versions not tested"
+    },
+    "pandapower": {
+      "documentation": "https://pandapower.readthedocs.io/en/latest/",
+      "documentation_version_observed": "4.0.0",
+      "package_version": "not runtime-tested",
+      "runtime": "Python; exact versions not tested"
+    },
+    "pypsa": {
+      "documentation": "https://docs.pypsa.org/stable/",
+      "documentation_channel": "stable",
+      "package_version": "not runtime-tested",
+      "runtime": "Python; exact versions not tested"
+    }
+  },
+  "catalogs": {
+    "platforms": "references/platforms.json"
+  },
+  "schemas": {
+    "platforms": "schemas/records/platform.schema.json"
+  },
+  "validation": {
+    "source_review": "Official docs and reference repository metadata inspected on 2026-12-14",
+    "catalog_validation": "not run",
+    "example_execution": "not run",
+    "target_runtime_validation": "not run"
+  },
+  "known_gaps": [
+    "No detailed API, component-field, workflow, example, or troubleshooting catalogs are populated.",
+    "MATPOWER and PyPSA exact package versions are not pinned in the current documentation source scope.",
+    "No package or solver was installed or tested in MATLAB, Octave, or Python.",
+    "The initial skill examples have not been executed in target runtimes."
+  ],
+  "phase_status": {
+    "phase_0": "foundation drafted; runtime and distribution inputs open",
+    "phase_1": "initial package and source inventory created",
+    "phase_2": "planned",
+    "phase_3": "initial platform search implemented; full retrieval planned",
+    "phase_4": "planned",
+    "phase_5": "planned"
+  },
+  "next_actions": [
+    "Confirm intended package/runtime version matrix and whether MATLAB, Octave, or both are in scope.",
+    "Build source-linked API/component catalogs in dependency order for representative tasks.",
+    "Add reproducible examples and target-runtime checks for each selected version.",
+    "Complete retrieval filters, schemas, and validation gates before claiming broad compatibility."
+  ]
+}

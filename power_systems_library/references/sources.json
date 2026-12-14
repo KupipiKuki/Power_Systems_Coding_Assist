@@ -1,0 +1,94 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "coding-assistant-framework",
+      "title": "Coding Assistant Skill Framework Template",
+      "publisher": "KupipiKuki",
+      "url": "https://github.com/KupipiKuki/coding_assistant_framework_skill/blob/main/Coding_Assistant_Skill_Framework_Template.md",
+      "version_scope": "main branch; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["version scope", "evidence labels", "catalogs", "retrieval", "validation", "release and maintenance"]
+    },
+    {
+      "id": "opendss-coding-assistant",
+      "title": "OpenDSS and AltDSS Coding Assistant Library",
+      "publisher": "KupipiKuki",
+      "url": "https://github.com/KupipiKuki/OpenDSS_AltDSS_Coding_Assist",
+      "version_scope": "main branch; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["manifest", "structured catalogs", "JSON schemas", "retrieval tools", "workflow guides", "fixtures", "audits"]
+    },
+    {
+      "id": "windmil-coding-assistant",
+      "title": "WindMil Lua Assistant Reference Package",
+      "publisher": "KupipiKuki",
+      "url": "https://github.com/KupipiKuki/milsoft_windmil_lua_coding_assist",
+      "version_scope": "main branch; accessed 2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["reference catalogs", "lightweight search CLI", "agent instructions", "model examples", "domain-specific rules"]
+    },
+    {
+      "id": "matpower-docs",
+      "title": "MATPOWER Documentation",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/",
+      "version_scope": "Documentation identifies MATPOWER 8.1; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["manuals", "reference docs", "how-to guides", "technical notes"]
+    },
+    {
+      "id": "matpower-repository",
+      "title": "MATPOWER source repository",
+      "publisher": "MATPOWER",
+      "url": "https://github.com/MATPOWER/matpower",
+      "version_scope": "default branch; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["source code", "release notes", "tests"]
+    },
+    {
+      "id": "pandapower-docs",
+      "title": "pandapower Documentation",
+      "publisher": "pandapower",
+      "url": "https://pandapower.readthedocs.io/en/latest/",
+      "version_scope": "Documentation identifies pandapower 4.0.0; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["elements", "power flow", "OPF", "time series", "diagnostics", "converters"]
+    },
+    {
+      "id": "pandapower-repository",
+      "title": "pandapower source repository",
+      "publisher": "e2nIEE",
+      "url": "https://github.com/e2nIEE/pandapower",
+      "version_scope": "default branch; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["source code", "release notes", "tests"]
+    },
+    {
+      "id": "pypsa-docs",
+      "title": "PyPSA Documentation",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/stable/",
+      "version_scope": "stable documentation channel; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["user guide", "component types", "power flow", "optimization", "examples", "API reference"]
+    },
+    {
+      "id": "pypsa-repository",
+      "title": "PyPSA source repository",
+      "publisher": "PyPSA contributors",
+      "url": "https://github.com/PyPSA/PyPSA",
+      "version_scope": "default branch; accessed 2026-12-14",
+      "accessed": "2026-12-14",
+      "evidence_level": "Official-current",
+      "topics": ["source code", "release notes", "examples", "tests"]
+    }
+  ]
+}

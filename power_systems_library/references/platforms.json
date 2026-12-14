@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "matpower",
+      "kind": "platform",
+      "name": "MATPOWER",
+      "language": "MATLAB / GNU Octave",
+      "summary": "Open-source MATLAB-language package for steady-state power-system simulation and optimization.",
+      "scope": ["case data", "AC and DC power flow", "optimal power flow", "MOST", "extensions"],
+      "source_ids": ["matpower-docs", "matpower-repository"],
+      "evidence_level": "Official-current",
+      "status": "foundation",
+      "known_gaps": ["No API catalog or target-runtime execution records yet.", "Exact installed MATPOWER and MATLAB/Octave versions are not established."]
+    },
+    {
+      "id": "pandapower",
+      "kind": "platform",
+      "name": "pandapower",
+      "language": "Python",
+      "summary": "Python power-system calculation framework based on pandas network data and power-system solvers.",
+      "scope": ["network elements", "power flow", "OPF", "time series", "diagnostics", "state estimation", "short circuit", "converters"],
+      "source_ids": ["pandapower-docs", "pandapower-repository"],
+      "evidence_level": "Official-current",
+      "status": "foundation",
+      "known_gaps": ["No API catalog or target-runtime execution records yet.", "The current documentation identifies version 4.0.0; installed runtime compatibility is not tested."]
+    },
+    {
+      "id": "pypsa",
+      "kind": "platform",
+      "name": "PyPSA",
+      "language": "Python",
+      "summary": "Python framework for optimizing and simulating power and energy systems, including networks, time series, and sector coupling.",
+      "scope": ["network components", "nonlinear and linearized power flow", "optimization", "storage", "unit commitment", "capacity expansion", "sector coupling"],
+      "source_ids": ["pypsa-docs", "pypsa-repository"],
+      "evidence_level": "Official-current",
+      "status": "foundation",
+      "known_gaps": ["No API catalog or target-runtime execution records yet.", "The documentation channel is stable; exact package/runtime compatibility is not tested."]
+    }
+  ]
+}

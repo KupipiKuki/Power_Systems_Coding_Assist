@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Power Systems Library Manifest",
+  "type": "object",
+  "required": ["name", "status", "schema_version", "source_check_date", "catalogs", "validation", "known_gaps"],
+  "properties": {
+    "name": { "const": "power_systems_library" },
+    "status": { "enum": ["foundation", "in-development", "released"] },
+    "schema_version": { "type": "string" },
+    "source_check_date": { "type": "string", "format": "date" },
+    "plan": { "type": "string" },
+    "support_targets": { "type": "object" },
+    "catalogs": { "type": "object", "additionalProperties": { "type": "string" } },
+    "schemas": { "type": "object" },
+    "validation": { "type": "object" },
+    "known_gaps": { "type": "array", "items": { "type": "string" } },
+    "phase_status": { "type": "object" },
+    "next_actions": { "type": "array", "items": { "type": "string" }}
+  },
+  "additionalProperties": true
+}
