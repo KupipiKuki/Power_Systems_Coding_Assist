@@ -1,0 +1,172 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "pypsa.network.pf",
+      "kind": "api",
+      "platform": "PyPSA",
+      "summary": "Run nonlinear AC power flow. Read converged, error and n_iter by snapshot and subnetwork before reading voltage results.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-pf-140"
+      ],
+      "symbol": "Network.pf",
+      "signature": "result = n.pf(snapshots=None, skip_pre=False, x_tol=1e-6, use_seed=False, distribute_slack=False, slack_weights='p_set')",
+      "example_ids": [
+        "pypsa.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pypsa.network.optimize",
+      "kind": "api",
+      "platform": "PyPSA",
+      "summary": "Solve the linear dispatch formulation with a solver such as HiGHS. Check the returned status and termination condition before reading dispatch.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-optimize-140"
+      ],
+      "symbol": "Network.optimize",
+      "signature": "status, condition = n.optimize(snapshots=None, solver_name='highs', ...) [call pattern]",
+      "example_ids": [
+        "pypsa.two_snapshot.dispatch"
+      ]
+    },
+    {
+      "id": "pypsa.network.set_snapshots",
+      "kind": "api",
+      "platform": "PyPSA",
+      "summary": "Set snapshot labels before assigning any time series. The example lists time-varying setpoints in snapshot order.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-index-140"
+      ],
+      "symbol": "Network.set_snapshots",
+      "signature": "n.set_snapshots(snapshots, ...) [call pattern]",
+      "example_ids": [
+        "pypsa.two_bus.acpf",
+        "pypsa.two_snapshot.dispatch"
+      ]
+    },
+    {
+      "id": "pypsa.snapshot_weightings.objective",
+      "kind": "schema",
+      "platform": "PyPSA",
+      "summary": "Objective weights scale the snapshot operating costs. Store and generator weights have separate roles and are not changed in the dispatch example.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-index-140"
+      ],
+      "symbol": "snapshot_weightings.objective",
+      "example_ids": [
+        "pypsa.two_snapshot.dispatch"
+      ]
+    },
+    {
+      "id": "pypsa.buses_t.v_mag_pu",
+      "kind": "result",
+      "platform": "PyPSA",
+      "summary": "Solved bus voltage magnitudes in per unit. Select rows by snapshot and columns by bus name after nonlinear convergence.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-bus-140",
+        "pypsa-pf-140"
+      ],
+      "symbol": "buses_t.v_mag_pu",
+      "example_ids": [
+        "pypsa.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pypsa.generators_t.p",
+      "kind": "result",
+      "platform": "PyPSA",
+      "summary": "Active power output in MW by snapshot and generator. Read it after the optimizer reports optimal termination.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-generator-140",
+        "pypsa-optimize-140"
+      ],
+      "symbol": "generators_t.p",
+      "example_ids": [
+        "pypsa.two_snapshot.dispatch"
+      ]
+    },
+    {
+      "id": "pypsa.workflow.power_flow_dispatch",
+      "kind": "workflow",
+      "platform": "PyPSA",
+      "summary": "Use separate nonlinear AC power flow and two-snapshot dispatch examples.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "pypsa-pf-140",
+        "pypsa-optimize-140",
+        "pypsa-index-140"
+      ],
+      "title": "PyPSA power flow and dispatch",
+      "example_ids": [
+        "pypsa.two_bus.acpf",
+        "pypsa.two_snapshot.dispatch"
+      ],
+      "workflow_path": "docs/workflows/pypsa_power_flow_dispatch.md"
+    },
+    {
+      "id": "pypsa.two_bus.acpf",
+      "kind": "example",
+      "platform": "PyPSA",
+      "summary": "Check per-snapshot AC convergence and read voltages by bus name.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-release-140",
+        "pypsa-pf-140",
+        "pypsa-bus-140",
+        "pypsa-line-140"
+      ],
+      "title": "PyPSA two-bus AC power flow",
+      "file": "examples/pypsa/two_bus_acpf.py",
+      "dependencies": [
+        "pypsa==1.4.0"
+      ],
+      "expected_observables": [
+        "Convergence for both snapshots",
+        "Demand bus voltage decreases at peak load"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
+    },
+    {
+      "id": "pypsa.two_snapshot.dispatch",
+      "kind": "example",
+      "platform": "PyPSA",
+      "summary": "Check fixed-capacity dispatch and the weighted running cost.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-release-140",
+        "pypsa-optimize-140",
+        "pypsa-index-140",
+        "pypsa-generator-140"
+      ],
+      "title": "PyPSA two-snapshot dispatch",
+      "file": "examples/pypsa/two_snapshot_dispatch.py",
+      "dependencies": [
+        "pypsa==1.4.0",
+        "HiGHS via highspy"
+      ],
+      "expected_observables": [
+        "Status ok and termination optimal",
+        "Generator dispatch 30/0 MW and 40/20 MW",
+        "Weighted objective 3300"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
+    }
+  ]
+}

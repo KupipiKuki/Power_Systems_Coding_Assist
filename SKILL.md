@@ -16,4 +16,4 @@ Search current structured references with:
 
     python power_systems_library/tools/search_catalogs.py QUERY --detail
 
-The foundation package contains source-linked platform records, not a complete API reference. Consult the official version-specific documentation for exact signatures and behavior, and clearly distinguish examples from tested code.
+Use --platform, --version, --kind and --evidence to narrow searches. The release record in docs/release.md lists validated workflows and runtimes. Consult the version-specific documentation for behavior beyond the catalog.

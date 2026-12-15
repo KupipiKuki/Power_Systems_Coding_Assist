@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "mp.p5.case33bw",
+      "kind": "schema",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Bundled Baran–Wu radial distribution case. The case function converts the raw load values to MW/MVAr and branch impedance to per unit. Branch status distinguishes the energized tree from open ties.",
+      "source_ids": [
+        "matpower-case33bw-81",
+        "matpower-caseformat-81"
+      ],
+      "symbol": "case33bw",
+      "example_ids": [
+        "mp.p5.example.case33bw"
+      ],
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "mp.p5.pqsum",
+      "kind": "api",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Select the PQ power summation algorithm for a radial AC power flow. Confirm the in-service network is connected and radial before using this option.",
+      "source_ids": [
+        "matpower-mpoption-81",
+        "matpower-runpf-81"
+      ],
+      "symbol": "PQSUM",
+      "signature": "opt = mpoption('pf.alg', 'PQSUM'); results = runpf(mpc, opt)",
+      "example_ids": [
+        "mp.p5.example.case33bw"
+      ],
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "mp.p5.workflow.case33bw",
+      "kind": "workflow",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Solve Baran–Wu distribution power flow, check connectivity and active-power balance, and report feeder losses and minimum voltage.",
+      "source_ids": [
+        "matpower-case33bw-81",
+        "matpower-mpoption-81"
+      ],
+      "title": "MATPOWER radial distribution power flow",
+      "example_ids": [
+        "mp.p5.example.case33bw"
+      ],
+      "evidence_level": "Example-only",
+      "workflow_path": "docs/workflows/matpower_distribution.md"
+    },
+    {
+      "id": "mp.p5.example.case33bw",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Run the 33-bus distribution feeder with PQSUM and inspect the worst bus voltage and total line losses.",
+      "source_ids": [
+        "matpower-case33bw-81",
+        "matpower-mpoption-81",
+        "matpower-runpf-81"
+      ],
+      "title": "MATPOWER case33bw distribution AC power flow",
+      "evidence_level": "Observed-working",
+      "execution_status": "passed",
+      "file": "examples/matpower/case33bw_distribution_acpf.m",
+      "dependencies": [
+        "MATPOWER 8.1"
+      ],
+      "expected_observables": [
+        "Connected radial topology with 32 active branches",
+        "Convergence and active-power balance",
+        "Minimum voltage at bus 18"
+      ],
+      "validation_report": "docs/validation/p5_release_checks.md"
+    }
+  ]
+}

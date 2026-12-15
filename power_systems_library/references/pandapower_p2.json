@@ -1,0 +1,175 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "pp.create_empty_network",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Initializes a network with empty element tables. Set the system frequency in Hz and the reference apparent power in MVA.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-empty-356"
+      ],
+      "symbol": "create_empty_network",
+      "signature": "create_empty_network(name='', f_hz=50.0, sn_mva=1, add_stdtypes=True)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.create_bus",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Creates a bus with nominal voltage in kV and returns its ID. Use index to supply an explicit table label.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-bus-356"
+      ],
+      "symbol": "create_bus",
+      "signature": "create_bus(net, vn_kv, name=None, index=None, ...)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.create_ext_grid",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Adds a reference supply at a bus ID for balanced AC power flow. Voltage magnitude is in per unit and angle is in degrees.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-external-grid-356"
+      ],
+      "symbol": "create_ext_grid",
+      "signature": "create_ext_grid(net, bus, vm_pu=1.0, va_degree=0.0, ...)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.create_line_from_parameters",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Creates a line from endpoint bus IDs, length in km, R and X in ohms/km, capacitance in nF/km, and thermal current rating in kA.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-line-356"
+      ],
+      "symbol": "create_line_from_parameters",
+      "signature": "create_line_from_parameters(net, from_bus, to_bus, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km, max_i_ka, ...)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.create_load",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Uses consumer sign convention. A positive active-power value in MW is demand. Reactive power is in MVAr.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-load-356"
+      ],
+      "symbol": "create_load",
+      "signature": "create_load(net, bus, p_mw, q_mvar=0, ...)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.runpp",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Runs balanced AC power flow and writes results into the network. Check net.converged and handle solver exceptions before reading results. The pilot explicitly selects Newton–Raphson and disables optional accelerators.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-runpf-356"
+      ],
+      "symbol": "runpp",
+      "signature": "runpp(net, algorithm='nr', ...)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.unsupplied_buses",
+      "kind": "api",
+      "platform": "pandapower",
+      "summary": "Finds in-service buses disconnected from supply. The pilot uses one external grid and verifies the island created by taking the line out of service.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-topology-356"
+      ],
+      "symbol": "unsupplied_buses",
+      "signature": "unsupplied_buses(net, mg=None, slacks=None, respect_switches=True)",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.result.bus.vm",
+      "kind": "result",
+      "platform": "pandapower",
+      "summary": "Read voltage magnitude in per unit from net.res_bus by bus ID.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-bus-356"
+      ],
+      "symbol": "net.res_bus.vm_pu",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ]
+    },
+    {
+      "id": "pp.workflow.two_bus.acpf",
+      "kind": "workflow",
+      "platform": "pandapower",
+      "summary": "Run a balanced AC power flow and diagnose an unsupplied island.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "pandapower-runpf-356",
+        "pandapower-topology-356",
+        "pandapower-bus-356"
+      ],
+      "title": "Two-bus AC power flow and island diagnosis",
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ],
+      "workflow_path": "docs/workflows/pandapower_two_bus_acpf.md"
+    },
+    {
+      "id": "pp.two_bus.acpf",
+      "kind": "example",
+      "platform": "pandapower",
+      "summary": "Build a two-bus network, verify keyed voltage readback, and identify the isolated load bus.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pandapower-release-356",
+        "pandapower-runpf-356",
+        "pandapower-topology-356"
+      ],
+      "title": "Two-bus AC power flow example",
+      "file": "examples/pandapower/two_bus_acpf.py",
+      "dependencies": [
+        "pandapower==3.5.6"
+      ],
+      "expected_observables": [
+        "Converged Newton–Raphson solve",
+        "Positive receiving voltage below source voltage",
+        "Only bus 30 is unsupplied after taking the line out of service"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p2_pandapower_two_bus.md"
+    }
+  ]
+}

@@ -6,6 +6,10 @@ This project is an evidence-led coding assistant library for MATPOWER, pandapowe
 
 - [AGENTS.md](AGENTS.md) — instructions for assistants working in this repository
 - [Implementation plan](docs/implementation_plan.md) — scope, phases, gates, and current gaps
+- [Luna's implementation handoff](docs/luna_handoff.md) — first work package and review criteria
+- [Pandapower two-bus pilot](docs/workflows/pandapower_two_bus_acpf.md) — balanced AC power flow and island diagnosis
+- [PyPSA pilot](docs/workflows/pypsa_power_flow_dispatch.md) — nonlinear AC power flow and weighted economic dispatch
+- [Core workflows](docs/workflows/p4_core_workflows.md) — DC power flow, AC OPF, time series, storage, capacity expansion, and quantity mapping
 - [Library package](power_systems_library/README.md) — package contents and retrieval
 - [Skill instructions](power_systems_library/skill.md) — evidence-first workflow
 - [Manifest](power_systems_library/manifest.json) — documentation targets, source check date, catalog inventory, and validation state
@@ -16,6 +20,10 @@ This project is an evidence-led coding assistant library for MATPOWER, pandapowe
 - [pandapower guide](skills/pandapower/SKILL.md)
 - [PyPSA guide](skills/pypsa/SKILL.md)
 
+- [MATPOWER radial distribution example](docs/workflows/matpower_distribution.md)
+- [Release 0.1.0](docs/release.md) and [changelog](CHANGELOG.md)
+- [Independent audit setup](docs/audit_reproduction.md) — locked dependencies and the command to run all 11 examples
+
 ## Current status
 
-This is a foundation release: platform guides and source inventory are present, but API catalogs, runnable example collections, target-runtime validation, and version compatibility testing are not complete. The manifest records these limits. The starter examples are not proof that generated models have run in MATLAB/Octave, pandapower, or PyPSA.
+Version 0.1.0 includes runtime-checked workflows for MATPOWER, pandapower and PyPSA. The release record lists the tested environments and scope. The [P5 validation report](docs/validation/p5_release_checks.md) describes numerical baseline replay and the Codex smoke check.

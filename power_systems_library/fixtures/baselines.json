@@ -1,0 +1,123 @@
+{
+  "revision": 1,
+  "validation_report": "docs/validation/p5_release_checks.md",
+  "fixtures": [
+    {
+      "id": "matpower-case33bw",
+      "platform": "matpower",
+      "version": "8.1",
+      "file": "examples/matpower/case33bw_distribution_acpf.m",
+      "example_id": "mp.p5.example.case33bw",
+      "patterns": [
+        "^case33bw PQSUM: buses=(?P<buses>\\d+) active_branches=(?P<branches>\\d+) min_bus=(?P<min_bus>\\d+) min_vm_pu=(?P<min_vm_pu>[\\d.]+) loss_mw=(?P<loss_mw>[\\d.]+)$"
+      ],
+      "expected": {
+        "buses": {
+          "value": 33,
+          "abs_tol": 0
+        },
+        "branches": {
+          "value": 32,
+          "abs_tol": 0
+        },
+        "min_bus": {
+          "value": 18,
+          "abs_tol": 0
+        },
+        "min_vm_pu": {
+          "value": 0.913090479,
+          "abs_tol": 0.000001
+        },
+        "loss_mw": {
+          "value": 0.202677126,
+          "abs_tol": 0.000001
+        }
+      }
+    },
+    {
+      "id": "matpower-acopf",
+      "platform": "matpower",
+      "version": "8.1",
+      "file": "examples/matpower/case9_acopf.m",
+      "example_id": "mp.p4.example.ac_opf",
+      "patterns": [
+        "^MIPS AC OPF objective (?P<objective>[\\d.]+); total generation (?P<generation_mw>[\\d.]+) MW$"
+      ],
+      "expected": {
+        "objective": {
+          "value": 5296.686524,
+          "abs_tol": 0.01
+        },
+        "generation_mw": {
+          "value": 318.306705,
+          "abs_tol": 0.001
+        }
+      }
+    },
+    {
+      "id": "pandapower-timeseries",
+      "platform": "pandapower",
+      "version": "3.5.6",
+      "file": "examples/pandapower/two_step_timeseries.py",
+      "example_id": "pp.p4.example.time_series",
+      "patterns": [
+        "^Load MW: \\[(?P<initial_mw>[\\d.]+), (?P<final_mw>[\\d.]+)\\]; demand voltage pu: \\[(?P<initial_vm_pu>[\\d.]+), (?P<final_vm_pu>[\\d.]+)\\]$"
+      ],
+      "expected": {
+        "initial_mw": {
+          "value": 0.5,
+          "abs_tol": 1e-9
+        },
+        "final_mw": {
+          "value": 1.5,
+          "abs_tol": 1e-9
+        },
+        "initial_vm_pu": {
+          "value": 0.998848523,
+          "abs_tol": 1e-7
+        },
+        "final_vm_pu": {
+          "value": 0.996837893,
+          "abs_tol": 1e-7
+        }
+      }
+    },
+    {
+      "id": "pypsa-acpf",
+      "platform": "pypsa",
+      "version": "1.4.0",
+      "file": "examples/pypsa/two_bus_acpf.py",
+      "example_id": "pypsa.two_bus.acpf",
+      "patterns": [
+        "^light\\s+1\\.000000000\\s+(?P<light_vm_pu>[\\d.]+)\\s*$",
+        "^peak\\s+1\\.000000000\\s+(?P<peak_vm_pu>[\\d.]+)\\s*$"
+      ],
+      "expected": {
+        "light_vm_pu": {
+          "value": 0.993265716,
+          "abs_tol": 1e-7
+        },
+        "peak_vm_pu": {
+          "value": 0.986276853,
+          "abs_tol": 1e-7
+        }
+      }
+    },
+    {
+      "id": "pypsa-dispatch",
+      "platform": "pypsa",
+      "version": "1.4.0",
+      "file": "examples/pypsa/two_snapshot_dispatch.py",
+      "example_id": "pypsa.two_snapshot.dispatch",
+      "patterns": [
+        "^Weighted objective: (?P<objective>[\\d.]+)$"
+      ],
+      "expected": {
+        "objective": {
+          "value": 3300,
+          "abs_tol": 0.000001
+        }
+      }
+    }
+  ]
+}

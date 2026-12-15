@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "mp.caseformat",
+      "kind": "schema",
+      "platform": "MATPOWER",
+      "symbol": "caseformat",
+      "summary": "Case data is a struct with baseMVA, bus, gen, branch and optional gencost. Version 2 is current. Bus, generator and branch matrices have defined columns. Use documented index constants when indexing them.",
+      "version_scope": "8.1",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "matpower-caseformat-81"
+      ],
+      "example_ids": [
+        "mp.case9.acpf"
+      ]
+    },
+    {
+      "id": "mp.loadcase",
+      "kind": "api",
+      "platform": "MATPOWER",
+      "symbol": "loadcase",
+      "signature": "mpc = loadcase(casefile)",
+      "summary": "Loads a MATPOWER M-file or MAT-file case and returns the case struct when assigned one output.",
+      "version_scope": "8.1",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "matpower-loadcase-81"
+      ],
+      "example_ids": [
+        "mp.case9.acpf"
+      ]
+    },
+    {
+      "id": "mp.runpf",
+      "kind": "api",
+      "platform": "MATPOWER",
+      "symbol": "runpf",
+      "signature": "results = runpf(casedata, mpopt)",
+      "summary": "Runs AC power flow by default and returns a result struct. The struct includes success, with 1 for success and 0 for failure. The second output can return success separately.",
+      "version_scope": "8.1",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "matpower-runpf-81"
+      ],
+      "example_ids": [
+        "mp.case9.acpf"
+      ]
+    },
+    {
+      "id": "mp.result.bus.vm",
+      "kind": "result",
+      "platform": "MATPOWER",
+      "symbol": "results.bus(:, VM)",
+      "summary": "The VM result column is bus voltage magnitude in per unit. Use idx_bus constants and map rows through BUS_I when reporting external bus identifiers.",
+      "version_scope": "8.1",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "matpower-caseformat-81",
+        "matpower-idx-bus-81"
+      ],
+      "example_ids": [
+        "mp.case9.acpf"
+      ]
+    },
+    {
+      "id": "mp.workflow.case9.acpf",
+      "kind": "workflow",
+      "platform": "MATPOWER",
+      "title": "Run AC power flow on bundled case9",
+      "summary": "Load case9, run the default AC power flow, stop on unsuccessful solve, then report voltage magnitudes keyed by external bus ID.",
+      "version_scope": "8.1",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "matpower-runpf-81",
+        "matpower-loadcase-81",
+        "matpower-case9-81"
+      ],
+      "example_ids": [
+        "mp.case9.acpf"
+      ]
+    },
+    {
+      "id": "mp.case9.acpf",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "title": "MATPOWER 8.1 case9 AC power flow smoke example",
+      "summary": "Loads bundled case9, runs the default AC power flow, checks success and voltage magnitudes, and prints each external bus ID with its voltage magnitude.",
+      "file": "examples/matpower/case9_acpf.m",
+      "dependencies": [
+        "MATPOWER 8.1 on MATLAB or GNU Octave"
+      ],
+      "expected_observables": [
+        "success flag is true",
+        "nine finite positive bus voltage magnitudes",
+        "tabular bus ID and voltage magnitude output"
+      ],
+      "execution_status": "passed",
+      "version_scope": "8.1",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "matpower-case9-81",
+        "matpower-runpf-81",
+        "matpower-caseformat-81"
+      ],
+      "validation_report": "docs/validation/p1_matpower_case9.md"
+    }
+  ]
+}

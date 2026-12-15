@@ -1,0 +1,5 @@
+# Keep local audit environments and Python bytecode out of the submitted tree.
+.audit-env/
+.audit-clean-*/
+__pycache__/
+*.py[cod]

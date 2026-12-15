@@ -1,0 +1,437 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "mp.p4.dc_power_flow.1",
+      "kind": "api",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Runs the lossless DC power flow. Check success before reading active flows and voltage angles.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "mp-p4-dc-power-flow-1"
+      ],
+      "symbol": "rundcpf",
+      "example_ids": [
+        "mp.p4.example.dc_power_flow"
+      ],
+      "signature": "rundcpf(casedata, mpopt, fname, solvedcase)"
+    },
+    {
+      "id": "mp.p4.dc_power_flow.2",
+      "kind": "result",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Branch end injections are in MW and bus voltage angles are in degrees. The DC approximation does not solve for reactive power or voltage magnitude.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "mp-p4-dc-power-flow-2"
+      ],
+      "symbol": "PF / PT / VA",
+      "example_ids": [
+        "mp.p4.example.dc_power_flow"
+      ]
+    },
+    {
+      "id": "mp.p4.example.dc_power_flow",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "MATPOWER case9 DC power flow smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "mp-p4-dc-power-flow-1",
+        "mp-p4-dc-power-flow-2"
+      ],
+      "title": "MATPOWER case9 DC power flow",
+      "file": "examples/matpower/case9_dcpf.m",
+      "dependencies": [
+        "MATPOWER 8.1"
+      ],
+      "expected_observables": [
+        "Case9 converges",
+        "DC generation equals load and end flows sum to zero"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "mp.p4.workflow.dc_power_flow",
+      "kind": "workflow",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "MATPOWER case9 DC power flow",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "mp-p4-dc-power-flow-1",
+        "mp-p4-dc-power-flow-2"
+      ],
+      "title": "MATPOWER case9 DC power flow",
+      "example_ids": [
+        "mp.p4.example.dc_power_flow"
+      ],
+      "workflow_path": "docs/workflows/p4_core_workflows.md"
+    },
+    {
+      "id": "mp.p4.ac_opf.1",
+      "kind": "api",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Runs AC OPF by default. Set model and solver explicitly and check results.success before reading dispatch.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "mp-p4-ac-opf-1"
+      ],
+      "symbol": "runopf",
+      "example_ids": [
+        "mp.p4.example.ac_opf"
+      ],
+      "signature": "runopf(casedata, mpopt, fname, solvedcase)"
+    },
+    {
+      "id": "mp.p4.ac_opf.2",
+      "kind": "result",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "The objective is evaluated using the case's cost model. Read branch powers and voltage and generator limits using their named columns.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "mp-p4-ac-opf-2"
+      ],
+      "symbol": "results.f",
+      "example_ids": [
+        "mp.p4.example.ac_opf"
+      ]
+    },
+    {
+      "id": "mp.p4.example.ac_opf",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "MATPOWER case9 AC OPF smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "mp-p4-ac-opf-1",
+        "mp-p4-ac-opf-2"
+      ],
+      "title": "MATPOWER case9 AC OPF",
+      "file": "examples/matpower/case9_acopf.m",
+      "dependencies": [
+        "MATPOWER 8.1",
+        "MIPS bundled with MATPOWER"
+      ],
+      "expected_observables": [
+        "MIPS returns success and finite objective",
+        "Bus and generator limits and both branch end ratings pass"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "mp.p4.workflow.ac_opf",
+      "kind": "workflow",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "MATPOWER case9 AC OPF",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "mp-p4-ac-opf-1",
+        "mp-p4-ac-opf-2"
+      ],
+      "title": "MATPOWER case9 AC OPF",
+      "example_ids": [
+        "mp.p4.example.ac_opf"
+      ],
+      "workflow_path": "docs/workflows/p4_core_workflows.md"
+    },
+    {
+      "id": "pp.p4.time_series.1",
+      "kind": "api",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "Runs a controller and power flow sequence over time steps. DFData supplies a profile, and ConstControl writes the load setpoint before each solve.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pp-p4-time-series-1"
+      ],
+      "symbol": "run_timeseries",
+      "example_ids": [
+        "pp.p4.example.time_series"
+      ],
+      "signature": "run_timeseries(net, time_steps=[0, 1], continue_on_divergence=False, ...)"
+    },
+    {
+      "id": "pp.p4.time_series.2",
+      "kind": "result",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "Retrieve recorded outputs by table and variable, then select the time step and element ID.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pp-p4-time-series-2"
+      ],
+      "symbol": "OutputWriter.output",
+      "example_ids": [
+        "pp.p4.example.time_series"
+      ]
+    },
+    {
+      "id": "pp.p4.example.time_series",
+      "kind": "example",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "pandapower controller time series smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pp-p4-time-series-1",
+        "pp-p4-time-series-2"
+      ],
+      "title": "pandapower controller time series",
+      "file": "examples/pandapower/two_step_timeseries.py",
+      "dependencies": [
+        "pandapower 3.5.6"
+      ],
+      "expected_observables": [
+        "Both steps solve",
+        "OutputWriter captures demand and voltage at both steps"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pp.p4.workflow.time_series",
+      "kind": "workflow",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "pandapower controller time series",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "pp-p4-time-series-1",
+        "pp-p4-time-series-2"
+      ],
+      "title": "pandapower controller time series",
+      "example_ids": [
+        "pp.p4.example.time_series"
+      ],
+      "workflow_path": "docs/workflows/p4_core_workflows.md"
+    },
+    {
+      "id": "pp.p4.ac_opf.1",
+      "kind": "api",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "Runs PYPOWER AC OPF using element bounds and costs. Check OPF_converged before reading results.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pp-p4-ac-opf-1"
+      ],
+      "symbol": "runopp",
+      "example_ids": [
+        "pp.p4.example.ac_opf"
+      ],
+      "signature": "runopp(net, ..., numba=False)"
+    },
+    {
+      "id": "pp.p4.ac_opf.2",
+      "kind": "result",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "Read the objective for the supplied cost curves only after successful OPF. Static generation and grid supply are positive in their result tables.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pp-p4-ac-opf-2",
+        "pp-p4-ac-opf-result-extraction"
+      ],
+      "symbol": "net.res_cost",
+      "example_ids": [
+        "pp.p4.example.ac_opf"
+      ]
+    },
+    {
+      "id": "pp.p4.example.ac_opf",
+      "kind": "example",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "pandapower single-bus AC OPF smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pp-p4-ac-opf-1",
+        "pp-p4-ac-opf-2"
+      ],
+      "title": "pandapower single-bus AC OPF",
+      "file": "examples/pandapower/single_bus_acopf.py",
+      "dependencies": [
+        "pandapower 3.5.6"
+      ],
+      "expected_observables": [
+        "OPF converges",
+        "Local and grid supply are 2 and 1 MW and cost is within 0.001 of 50"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pp.p4.workflow.ac_opf",
+      "kind": "workflow",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "pandapower single-bus AC OPF",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "pp-p4-ac-opf-1",
+        "pp-p4-ac-opf-2"
+      ],
+      "title": "pandapower single-bus AC OPF",
+      "example_ids": [
+        "pp.p4.example.ac_opf"
+      ],
+      "workflow_path": "docs/workflows/p4_core_workflows.md"
+    },
+    {
+      "id": "pypsa.p4.storage_dispatch.1",
+      "kind": "schema",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "Specify p_nom in MW and max_hours to constrain stored energy. Set charge and discharge efficiencies, initial energy and whether the state is cyclic.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-p4-storage-dispatch-1"
+      ],
+      "symbol": "StorageUnit",
+      "example_ids": [
+        "pypsa.p4.example.storage_dispatch"
+      ]
+    },
+    {
+      "id": "pypsa.p4.storage_dispatch.2",
+      "kind": "result",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "Stored energy is in MWh. Net storage power is positive for discharge and negative for charge.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-p4-storage-dispatch-2"
+      ],
+      "symbol": "storage_units_t.state_of_charge",
+      "example_ids": [
+        "pypsa.p4.example.storage_dispatch"
+      ]
+    },
+    {
+      "id": "pypsa.p4.example.storage_dispatch",
+      "kind": "example",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "PyPSA two-snapshot storage dispatch smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-p4-storage-dispatch-1",
+        "pypsa-p4-storage-dispatch-2",
+        "pypsa-optimize-140"
+      ],
+      "title": "PyPSA two-snapshot storage dispatch",
+      "file": "examples/pypsa/two_snapshot_storage.py",
+      "dependencies": [
+        "PyPSA 1.4.0",
+        "HiGHS via highspy"
+      ],
+      "expected_observables": [
+        "HiGHS returns ok/optimal",
+        "Battery charges and discharges 4 MW and ends at 0 MWh"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pypsa.p4.workflow.storage_dispatch",
+      "kind": "workflow",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "PyPSA two-snapshot storage dispatch",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "pypsa-p4-storage-dispatch-1",
+        "pypsa-p4-storage-dispatch-2",
+        "pypsa-optimize-140"
+      ],
+      "title": "PyPSA two-snapshot storage dispatch",
+      "example_ids": [
+        "pypsa.p4.example.storage_dispatch"
+      ],
+      "workflow_path": "docs/workflows/p4_core_workflows.md"
+    },
+    {
+      "id": "pypsa.p4.capacity_expansion.1",
+      "kind": "schema",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "Allow a continuous capacity decision and set capacity bounds, available power per unit, and capital cost for the modeled horizon.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-p4-capacity-expansion-1"
+      ],
+      "symbol": "Generator.p_nom_extendable",
+      "example_ids": [
+        "pypsa.p4.example.capacity_expansion"
+      ]
+    },
+    {
+      "id": "pypsa.p4.capacity_expansion.2",
+      "kind": "result",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "Read optimized nominal power in MW after optimal termination. Read generator dispatch for each snapshot separately.",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-p4-capacity-expansion-2"
+      ],
+      "symbol": "generators.p_nom_opt",
+      "example_ids": [
+        "pypsa.p4.example.capacity_expansion"
+      ]
+    },
+    {
+      "id": "pypsa.p4.example.capacity_expansion",
+      "kind": "example",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "PyPSA generation capacity expansion smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-p4-capacity-expansion-1",
+        "pypsa-p4-capacity-expansion-2",
+        "pypsa-optimize-140"
+      ],
+      "title": "PyPSA generation capacity expansion",
+      "file": "examples/pypsa/two_snapshot_capacity_expansion.py",
+      "dependencies": [
+        "PyPSA 1.4.0",
+        "HiGHS via highspy"
+      ],
+      "expected_observables": [
+        "HiGHS returns ok/optimal",
+        "Candidate builds 6 MW and the objective is 30"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pypsa.p4.workflow.capacity_expansion",
+      "kind": "workflow",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "PyPSA generation capacity expansion",
+      "evidence_level": "Example-only",
+      "source_ids": [
+        "pypsa-p4-capacity-expansion-1",
+        "pypsa-p4-capacity-expansion-2",
+        "pypsa-optimize-140"
+      ],
+      "title": "PyPSA generation capacity expansion",
+      "example_ids": [
+        "pypsa.p4.example.capacity_expansion"
+      ],
+      "workflow_path": "docs/workflows/p4_core_workflows.md"
+    }
+  ]
+}

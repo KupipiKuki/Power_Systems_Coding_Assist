@@ -1,58 +1,80 @@
 {
   "name": "power_systems_library",
-  "status": "foundation",
+  "status": "released",
   "schema_version": "0.1.0-draft",
-  "source_check_date": "2026-12-14",
+  "source_check_date": "2026-12-15",
   "plan": "docs/implementation_plan.md",
+  "handoff": "docs/luna_handoff.md",
   "support_targets": {
     "matpower": {
       "documentation": "https://matpower.org/doc/",
-      "package_version": "not runtime-tested",
-      "runtime": "MATLAB or GNU Octave; exact versions not tested"
+      "documentation_version_observed": "8.1",
+      "package_version": "8.1",
+      "runtime": "GNU Octave 11.3.0 on Windows x64 tested for case9 and case33bw; MATLAB execution pending"
     },
     "pandapower": {
-      "documentation": "https://pandapower.readthedocs.io/en/latest/",
-      "documentation_version_observed": "4.0.0",
-      "package_version": "not runtime-tested",
-      "runtime": "Python; exact versions not tested"
+      "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/",
+      "documentation_version_observed": "3.5.6",
+      "package_version": "3.5.6",
+      "runtime": "WinPython 3.14.7 on Windows x64 tested for the P2 two-bus workflow"
     },
     "pypsa": {
-      "documentation": "https://docs.pypsa.org/stable/",
-      "documentation_channel": "stable",
-      "package_version": "not runtime-tested",
-      "runtime": "Python; exact versions not tested"
+      "documentation": "https://docs.pypsa.org/v1.4.0/",
+      "documentation_channel": "1.4.0",
+      "package_version": "1.4.0",
+      "runtime": "WinPython 3.14.7 on Windows x64; HiGHS 1.16.1 via highspy for dispatch"
     }
   },
   "catalogs": {
-    "platforms": "references/platforms.json"
+    "platforms": "references/platforms.json",
+    "matpower_p1": "references/matpower_p1.json",
+    "pandapower_p2": "references/pandapower_p2.json",
+    "pypsa_p3": "references/pypsa_p3.json",
+    "core_p4": "references/core_p4.json",
+    "matpower_distribution": "references/matpower_distribution.json"
   },
   "schemas": {
-    "platforms": "schemas/records/platform.schema.json"
+    "platforms": "schemas/records/platform.schema.json",
+    "matpower_p1": "schemas/catalogs/matpower_p1.schema.json",
+    "pandapower_p2": "schemas/catalogs/pandapower_p2.schema.json",
+    "pypsa_p3": "schemas/catalogs/pypsa_p3.schema.json",
+    "core_p4": "schemas/catalogs/core_p4.schema.json",
+    "matpower_distribution": "schemas/catalogs/matpower_p1.schema.json"
   },
   "validation": {
     "source_review": "Official docs and reference repository metadata inspected on 2026-12-14",
-    "catalog_validation": "not run",
-    "example_execution": "not run",
-    "target_runtime_validation": "not run"
+    "catalog_validation": "P1 package and six negative checks passed on WinPython 3.14.7; see docs/validation/p1_matpower_case9.md",
+    "retrieval_validation": "P1 exact platform, exact runpf and AC power flow concept lookups passed",
+    "example_execution": "P1 passed with handle class deletion warnings on MATPOWER 8.1 and GNU Octave 11.3.0 (Windows x64)",
+    "target_runtime_validation": "P1 passed with handle class deletion warnings on MATPOWER 8.1 and GNU Octave 11.3.0 (Windows x64); see docs/validation/p1_matpower_case9.md",
+    "p2_catalog_and_retrieval": "Catalog checker and five JSON retrieval checks passed on WinPython 3.14.7.",
+    "p2_target_runtime": "pandapower 3.5.6: balanced Newton–Raphson solve and island diagnostic passed. See docs/validation/p2_pandapower_two_bus.md.",
+    "p3_catalog_and_retrieval": "Catalog validation and seven retrieval checks passed on WinPython 3.14.7.",
+    "p3_target_runtime": "PyPSA 1.4.0: both AC snapshots converged. HiGHS dispatch optimal, weighted objective 3300. See docs/validation/p3_pypsa_power_flow_dispatch.md.",
+    "p4_catalog_and_retrieval": "Catalog validation and all 18 API, field and workflow retrieval checks passed.",
+    "p4_target_runtime": "All six core workflow examples passed. See docs/validation/p4_core_workflows.md for versions, results and warnings.",
+    "p5_package_and_retrieval": "Catalog checks, combined filters, three Codex repository skill scenarios, and negative reference checks passed.",
+    "p5_fixture_replay": "Five numerical baselines replayed successfully on Windows x64. See docs/validation/p5_release_checks.md.",
+    "audit_replay": "Fresh source copy on Windows x64 passed 11/11 examples and 5/5 baselines using verified dependency locks and GNU Octave 11.3.0. MATLAB remains pending for the home lab."
   },
   "known_gaps": [
-    "No detailed API, component-field, workflow, example, or troubleshooting catalogs are populated.",
-    "MATPOWER and PyPSA exact package versions are not pinned in the current documentation source scope.",
-    "No package or solver was installed or tested in MATLAB, Octave, or Python.",
-    "The initial skill examples have not been executed in target runtimes."
+    "Release scope is limited to the workflows and runtime versions in docs/release.md.",
+    "MATLAB remains untested. Some MATPOWER examples emit Octave class cleanup or shutdown diagnostics.",
+    "Distribution example covers balanced radial AC power flow on the bundled case33bw input."
   ],
   "phase_status": {
-    "phase_0": "foundation drafted; runtime and distribution inputs open",
-    "phase_1": "initial package and source inventory created",
-    "phase_2": "planned",
-    "phase_3": "initial platform search implemented; full retrieval planned",
-    "phase_4": "planned",
-    "phase_5": "planned"
+    "phase_0": "planning complete; repository distribution selected",
+    "phase_1": "P1 package, retrieval and MATPOWER 8.1 / Octave 11.3.0 target smoke checks passed",
+    "phase_2": "P2 pandapower catalog, retrieval and target-runtime smoke checks passed",
+    "phase_3": "P3 PyPSA catalog, retrieval, AC power flow and dispatch smoke checks passed",
+    "phase_4": "P4 core workflows, quantity mapping and six runtime smoke checks complete",
+    "phase_5": "Complete. Library 0.1.0 packaged in the workspace and checked in Codex."
   },
   "next_actions": [
-    "Confirm intended package/runtime version matrix and whether MATLAB, Octave, or both are in scope.",
-    "Build source-linked API/component catalogs in dependency order for representative tasks.",
-    "Add reproducible examples and target-runtime checks for each selected version.",
-    "Complete retrieval filters, schemas, and validation gates before claiming broad compatibility."
-  ]
+    "Review upstream release notes and replay affected examples when a target version changes."
+  ],
+  "fixtures": "fixtures/baselines.json",
+  "library_version": "0.1.0",
+  "release_record": "docs/release.md",
+  "audit_reproduction": "docs/audit_reproduction.md"
 }

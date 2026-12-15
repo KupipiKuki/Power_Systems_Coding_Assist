@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-A searchable, source-linked reference package for coding and development with MATPOWER, pandapower, and PyPSA. This package is at foundation status. It provides task routing and platform scope; it does not yet claim comprehensive API coverage or runtime-tested examples.
+A searchable, source-linked reference package for coding and development with MATPOWER, pandapower, and PyPSA. Release 0.1.0 provides task routing, source catalogs and runnable examples for the workflows listed in the [release record](../docs/release.md).
 
 ## Contents
 
@@ -13,6 +13,8 @@ A searchable, source-linked reference package for coding and development with MA
 - schemas/: initial JSON Schemas for platform records and manifest
 - tools/search_catalogs.py: local, citation-preserving search over declared catalogs
 - tools/validate_catalogs.py: package integrity checks for catalog paths, IDs, and source links
+- tools/run_audit.py: run every catalogued example with verified runtime pins and five numerical baseline comparisons
+- validation/: exact Python dependency versions for the two audited Windows x64 environments
 
 ## Search
 
@@ -21,6 +23,10 @@ From the repository root:
     python power_systems_library/tools/search_catalogs.py MATPOWER --detail
     python power_systems_library/tools/search_catalogs.py power flow --kind platform
     python power_systems_library/tools/search_catalogs.py PyPSA --json
+    python power_systems_library/tools/search_catalogs.py PQSUM --exact --detail --platform MATPOWER --version 8.1
+    python power_systems_library/tools/search_catalogs.py --kind example --platform PyPSA --evidence Observed-working --json
+
+Filters combine with AND. Matching for platform, evidence, kind and the exact version-scope field is case-insensitive. Use a query without --exact for concept search. A broad platform record may lack a record-level version field and will then be excluded by --version.
 
 Search results include source IDs and URLs. A source link is a research pointer, not evidence that every related behavior has been verified.
 
@@ -28,4 +34,4 @@ Search results include source IDs and URLs. A source link is a research pointer,
 
 The library uses framework evidence labels: Official-current, Official-versioned, Observed-working, Example-only, Inferred, and Unverified.
 
-The current package has no target-runtime execution results. See manifest.json and docs/implementation_plan.md for exact gaps and planned gates.
+Use the [audit setup guide](../docs/audit_reproduction.md) to reproduce all examples and baseline checks from a clean checkout. Use [run_fixtures.py](tools/run_fixtures.py) to replay only the numerical [baselines](fixtures/baselines.json).

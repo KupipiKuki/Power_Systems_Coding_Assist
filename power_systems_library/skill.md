@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-This skill covers coding and development tasks for MATPOWER in MATLAB or GNU Octave, pandapower in Python, and PyPSA in Python. The initial source scope is the official documentation endpoints and repository references in manifest.json. Documentation pages may evolve independently of installed package versions. Establish the user's exact version when an API or result is version-sensitive. This foundation package has not been validated inside any target runtime.
+This skill covers coding and development tasks for MATPOWER in MATLAB or GNU Octave, pandapower in Python, and PyPSA in Python. The initial source scope is the official documentation endpoints and repository references in manifest.json. Documentation pages may evolve independently of installed package versions. Establish the user's exact version when an API or result is version-sensitive. The release record at docs/release.md lists the examples and environments validated for this release.
 
 ## Route the task
 
@@ -16,7 +16,7 @@ This skill covers coding and development tasks for MATPOWER in MATLAB or GNU Oct
 1. Identify platform, task, installed version, language/runtime, and relevant solver when needed.
 2. Search this package for exact API names, fields, concepts, examples, and known issues:
    
-       python power_systems_library/tools/search_catalogs.py QUERY --detail
+       python power_systems_library/tools/search_catalogs.py QUERY --detail --platform PLATFORM --version VERSION
 
 3. Resolve each relevant source_id in references/sources.json. Open primary documentation at the section applicable to the user's version.
 4. If a needed signature or behavior is not catalogued, consult official versioned docs or source. Do not infer it from a similarly named API.

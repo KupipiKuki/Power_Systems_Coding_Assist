@@ -2,6 +2,88 @@
   "schema_version": "0.1.0-draft",
   "records": [
     {
+      "id": "matpower-release-81",
+      "title": "MATPOWER 8.1 release",
+      "publisher": "MATPOWER",
+      "url": "https://github.com/MATPOWER/matpower/releases/tag/8.1",
+      "version_scope": "8.1 tag, commit 1a828c7",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned",
+      "topics": [
+        "release pin"
+      ]
+    },
+    {
+      "id": "matpower-runpf-81",
+      "title": "runpf reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/runpf.html",
+      "version_scope": "MATPOWER Documentation 8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned",
+      "topics": [
+        "AC power flow",
+        "result struct",
+        "success flag"
+      ]
+    },
+    {
+      "id": "matpower-loadcase-81",
+      "title": "loadcase reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/loadcase.html",
+      "version_scope": "MATPOWER Documentation 8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned",
+      "topics": [
+        "load case",
+        "case struct"
+      ]
+    },
+    {
+      "id": "matpower-caseformat-81",
+      "title": "caseformat reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/caseformat.html",
+      "version_scope": "MATPOWER Documentation 8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned",
+      "topics": [
+        "case format",
+        "bus matrix",
+        "generator matrix",
+        "branch matrix",
+        "units"
+      ]
+    },
+    {
+      "id": "matpower-idx-bus-81",
+      "title": "idx_bus constants at MATPOWER 8.1",
+      "publisher": "MATPOWER",
+      "url": "https://github.com/MATPOWER/matpower/blob/8.1/lib/idx_bus.m",
+      "version_scope": "8.1 tag",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned",
+      "topics": [
+        "BUS_I",
+        "VM"
+      ]
+    },
+    {
+      "id": "matpower-case9-81",
+      "title": "case9 data at MATPOWER 8.1",
+      "publisher": "MATPOWER",
+      "url": "https://github.com/MATPOWER/matpower/blob/8.1/data/case9.m",
+      "version_scope": "8.1 tag",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned",
+      "topics": [
+        "case9",
+        "9 bus",
+        "3 generator"
+      ]
+    },
+    {
       "id": "coding-assistant-framework",
       "title": "Coding Assistant Skill Framework Template",
       "publisher": "KupipiKuki",
@@ -9,7 +91,14 @@
       "version_scope": "main branch; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["version scope", "evidence labels", "catalogs", "retrieval", "validation", "release and maintenance"]
+      "topics": [
+        "version scope",
+        "evidence labels",
+        "catalogs",
+        "retrieval",
+        "validation",
+        "release and maintenance"
+      ]
     },
     {
       "id": "opendss-coding-assistant",
@@ -19,7 +108,15 @@
       "version_scope": "main branch; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["manifest", "structured catalogs", "JSON schemas", "retrieval tools", "workflow guides", "fixtures", "audits"]
+      "topics": [
+        "manifest",
+        "structured catalogs",
+        "JSON schemas",
+        "retrieval tools",
+        "workflow guides",
+        "fixtures",
+        "audits"
+      ]
     },
     {
       "id": "windmil-coding-assistant",
@@ -28,7 +125,14 @@
       "url": "https://github.com/KupipiKuki/milsoft_windmil_lua_coding_assist",
       "version_scope": "main branch; accessed 2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["reference catalogs", "lightweight search CLI", "agent instructions", "model examples", "domain-specific rules"]
+      "topics": [
+        "reference catalogs",
+        "lightweight search CLI",
+        "agent instructions",
+        "model examples",
+        "domain-specific rules"
+      ],
+      "accessed": "2026-12-14"
     },
     {
       "id": "matpower-docs",
@@ -38,7 +142,12 @@
       "version_scope": "Documentation identifies MATPOWER 8.1; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["manuals", "reference docs", "how-to guides", "technical notes"]
+      "topics": [
+        "manuals",
+        "reference docs",
+        "how-to guides",
+        "technical notes"
+      ]
     },
     {
       "id": "matpower-repository",
@@ -48,7 +157,11 @@
       "version_scope": "default branch; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["source code", "release notes", "tests"]
+      "topics": [
+        "source code",
+        "release notes",
+        "tests"
+      ]
     },
     {
       "id": "pandapower-docs",
@@ -58,7 +171,14 @@
       "version_scope": "Documentation identifies pandapower 4.0.0; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["elements", "power flow", "OPF", "time series", "diagnostics", "converters"]
+      "topics": [
+        "elements",
+        "power flow",
+        "OPF",
+        "time series",
+        "diagnostics",
+        "converters"
+      ]
     },
     {
       "id": "pandapower-repository",
@@ -68,7 +188,11 @@
       "version_scope": "default branch; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["source code", "release notes", "tests"]
+      "topics": [
+        "source code",
+        "release notes",
+        "tests"
+      ]
     },
     {
       "id": "pypsa-docs",
@@ -78,7 +202,14 @@
       "version_scope": "stable documentation channel; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["user guide", "component types", "power flow", "optimization", "examples", "API reference"]
+      "topics": [
+        "user guide",
+        "component types",
+        "power flow",
+        "optimization",
+        "examples",
+        "API reference"
+      ]
     },
     {
       "id": "pypsa-repository",
@@ -88,7 +219,282 @@
       "version_scope": "default branch; accessed 2026-12-14",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
-      "topics": ["source code", "release notes", "examples", "tests"]
+      "topics": [
+        "source code",
+        "release notes",
+        "examples",
+        "tests"
+      ]
+    },
+    {
+      "id": "pandapower-release-356",
+      "title": "pandapower 3.5.6 distribution",
+      "publisher": "pandapower contributors",
+      "url": "https://pypi.org/project/pandapower/3.5.6/",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-empty-356",
+      "title": "Empty network",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/elements/empty_network.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-bus-356",
+      "title": "Bus creation and results",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/elements/bus.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-external-grid-356",
+      "title": "External grid",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/elements/ext_grid.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-line-356",
+      "title": "Line parameters and results",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/elements/line.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-load-356",
+      "title": "Load parameters",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/elements/load.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-runpf-356",
+      "title": "runpp implementation",
+      "publisher": "pandapower contributors",
+      "url": "https://github.com/e2nIEE/pandapower/blob/v3.5.6/pandapower/run.py",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-topology-356",
+      "title": "Topological searches",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/topology/searches.html#unsupplied-buses",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-release-140",
+      "title": "PyPSA 1.4.0 distribution",
+      "publisher": "PyPSA contributors",
+      "url": "https://pypi.org/project/pypsa/1.4.0/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-pf-140",
+      "title": "Network nonlinear power flow",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/api/networks/power-flow/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-optimize-140",
+      "title": "Network optimization and solver status",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/api/networks/optimize/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-index-140",
+      "title": "Network indexing and snapshot weighting",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/api/networks/indexing/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-bus-140",
+      "title": "Bus inputs and voltage results",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/buses/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-line-140",
+      "title": "Line parameters",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/lines/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-generator-140",
+      "title": "Generator setpoints, dispatch and cost",
+      "publisher": "PyPSA contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/generators/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "mp-p4-dc-power-flow-1",
+      "title": "MATPOWER rundcpf reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/rundcpf.html",
+      "version_scope": "8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "mp-p4-dc-power-flow-2",
+      "title": "MATPOWER PF / PT / VA reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/caseformat.html",
+      "version_scope": "8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "mp-p4-ac-opf-1",
+      "title": "MATPOWER runopf reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/runopf.html",
+      "version_scope": "8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "mp-p4-ac-opf-2",
+      "title": "MATPOWER results.f reference",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/opf.html",
+      "version_scope": "8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pp-p4-time-series-1",
+      "title": "pandapower run_timeseries reference",
+      "publisher": "pandapower",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/timeseries/timeseries_example.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pp-p4-time-series-2",
+      "title": "pandapower OutputWriter.output reference",
+      "publisher": "pandapower",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/timeseries/output_writer.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pp-p4-ac-opf-1",
+      "title": "pandapower runopp reference",
+      "publisher": "pandapower",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/opf/pypower_run.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pp-p4-ac-opf-2",
+      "title": "pandapower net.res_cost reference",
+      "publisher": "pandapower",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/opf/formulation.html",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-p4-storage-dispatch-1",
+      "title": "PyPSA StorageUnit reference",
+      "publisher": "PyPSA",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/storage-units/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-p4-storage-dispatch-2",
+      "title": "PyPSA storage_units_t.state_of_charge reference",
+      "publisher": "PyPSA",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/storage-units/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-p4-capacity-expansion-1",
+      "title": "PyPSA Generator.p_nom_extendable reference",
+      "publisher": "PyPSA",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/generators/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-p4-capacity-expansion-2",
+      "title": "PyPSA generators.p_nom_opt reference",
+      "publisher": "PyPSA",
+      "url": "https://docs.pypsa.org/v1.4.0/user-guide/components/generators/",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pp-p4-ac-opf-result-extraction",
+      "title": "pandapower OPF cost extraction",
+      "publisher": "pandapower contributors",
+      "url": "https://github.com/e2nIEE/pandapower/blob/v3.5.6/pandapower/results.py",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "matpower-case33bw-81",
+      "title": "Baran-Wu case33bw data and unit conversion",
+      "publisher": "MATPOWER",
+      "url": "https://github.com/MATPOWER/matpower/blob/8.1/data/case33bw.m",
+      "version_scope": "8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "matpower-mpoption-81",
+      "title": "MATPOWER power flow algorithm options",
+      "publisher": "MATPOWER",
+      "url": "https://matpower.org/doc/ref-manual/legacy/functions/mpoption.html",
+      "version_scope": "8.1",
+      "accessed": "2026-12-15",
+      "evidence_level": "Official-versioned"
     }
   ]
 }

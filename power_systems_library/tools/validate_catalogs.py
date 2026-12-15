@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -16,11 +17,51 @@ def read_json(path: Path) -> Any:
 
 
 def records(data: Any) -> list[dict[str, Any]]:
-    if isinstance(data, list):
-        return [item for item in data if isinstance(item, dict)]
-    if isinstance(data, dict) and isinstance(data.get("records"), list):
-        return [item for item in data["records"] if isinstance(item, dict)]
-    return []
+    rows = data.get("records") if isinstance(data, dict) else data
+    if not isinstance(rows, list) or any(not isinstance(item, dict) for item in rows):
+        raise ValueError("expected an array of record objects")
+    return rows
+
+
+def validate_record(row: dict[str, Any], schema: dict[str, Any], label: str, problems: list[str]) -> None:
+    required = schema.get("required", [])
+    missing = [field for field in required if field not in row]
+    if missing:
+        problems.append(f"{label}: missing required fields {', '.join(missing)}")
+    if schema.get("additionalProperties") is False:
+        for field in row.keys() - schema.get("properties", {}).keys():
+            problems.append(f"{label}: unexpected field {field}")
+    for rule in schema.get("allOf", []):
+        condition = rule["if"]["properties"]["kind"]["const"]
+        if row.get("kind") == condition:
+            validate_record(row, rule["then"], label, problems)
+    for field, definition in schema.get("properties", {}).items():
+        if field not in row:
+            continue
+        value = row[field]
+        if definition.get("const") is not None and value != definition["const"]:
+            problems.append(f"{label}: {field} must equal {definition['const']}")
+        if "enum" in definition and value not in definition["enum"]:
+            problems.append(f"{label}: invalid {field} {value!r}")
+        if definition.get("type") == "string" and not isinstance(value, str):
+            problems.append(f"{label}: {field} must be a string")
+        if isinstance(value, str):
+            if len(value) < definition.get("minLength", 0):
+                problems.append(f"{label}: {field} is too short")
+            if "pattern" in definition and not re.search(definition["pattern"], value):
+                problems.append(f"{label}: {field} does not match its pattern")
+        if definition.get("type") == "array" and not isinstance(value, list):
+            problems.append(f"{label}: {field} must be an array")
+        if definition.get("type") == "array" and isinstance(value, list) and definition.get("minItems", 0) > len(value):
+            problems.append(f"{label}: {field} must contain at least {definition['minItems']} item(s)")
+        if isinstance(value, list) and definition.get("items", {}).get("type") == "string":
+            if any(not isinstance(item, str) for item in value):
+                problems.append(f"{label}: {field} must contain only strings")
+
+
+def string_ids(row: dict[str, Any], field: str) -> list[str]:
+    values = row.get(field)
+    return [value for value in values if isinstance(value, str)] if isinstance(values, list) else []
 
 
 def main() -> int:
@@ -28,30 +69,88 @@ def main() -> int:
     try:
         manifest = read_json(PACKAGE_ROOT / "manifest.json")
         source_rows = records(read_json(PACKAGE_ROOT / "references" / "sources.json"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"FAIL: cannot load package metadata: {exc}")
         return 1
 
-    source_ids = [row.get("id") for row in source_rows]
+    source_ids = []
+    for row in source_rows:
+        fields = ("id", "title", "publisher", "url", "version_scope", "accessed", "evidence_level")
+        if any(not isinstance(row.get(field), str) or not row[field].strip() for field in fields):
+            problems.append(f"invalid source record: {row.get('id')}")
+        else:
+            source_ids.append(row["id"])
     if len(source_ids) != len(set(source_ids)):
         problems.append("duplicate source IDs")
     known_sources = set(source_ids)
 
+    examples: dict[str, dict[str, Any]] = {}
+    seen_ids: set[str] = set()
+    catalog_rows_by_name: dict[str, list[dict[str, Any]]] = {}
+    schemas = manifest.get("schemas", {})
+    schema_cache: dict[str, dict[str, Any]] = {}
     for catalog_name, relative_path in manifest.get("catalogs", {}).items():
         try:
             catalog_rows = records(read_json(PACKAGE_ROOT / relative_path))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError) as exc:
             problems.append(f"{catalog_name}: cannot read {relative_path}: {exc}")
             continue
-        ids = [row.get("id") for row in catalog_rows]
+        schema_path = schemas.get(catalog_name)
+        if schema_path:
+            try:
+                schema_cache[catalog_name] = read_json(PACKAGE_ROOT / schema_path)
+            except (OSError, json.JSONDecodeError) as exc:
+                problems.append(f"{catalog_name}: cannot read schema {schema_path}: {exc}")
+        ids = [row.get("id") for row in catalog_rows if isinstance(row.get("id"), str)]
+        catalog_rows_by_name[catalog_name] = catalog_rows
         if not catalog_rows:
             problems.append(f"{catalog_name}: catalog has no records")
         if len(ids) != len(set(ids)):
             problems.append(f"{catalog_name}: duplicate record IDs")
+        for repeated_id in sorted(seen_ids.intersection(ids)):
+            problems.append(f"{catalog_name}: duplicate record ID across catalogs: {repeated_id}")
+        seen_ids.update(ids)
         for row in catalog_rows:
-            for source_id in row.get("source_ids", []):
+            label = f"{catalog_name}/{row.get('id')}"
+            schema = schema_cache.get(catalog_name)
+            if schema:
+                records_schema = schema.get("properties", {}).get("records")
+                validate_record(row, records_schema["items"] if records_schema else schema, label, problems)
+            else:
+                problems.append(f"{catalog_name}: no declared record schema")
+            if row.get("kind") == "example":
+                if isinstance(row.get("id"), str):
+                    examples[row["id"]] = row
+            for source_id in string_ids(row, "source_ids"):
                 if source_id not in known_sources:
                     problems.append(f"{catalog_name}/{row.get('id')}: unknown source_id {source_id}")
+            if row.get("kind") == "example" and isinstance(row.get("file"), str):
+                example_file = (PACKAGE_ROOT / row["file"]).resolve()
+                if not example_file.is_relative_to(PACKAGE_ROOT) or not example_file.is_file():
+                    problems.append(f"{label}: example file not found: {row['file']}")
+
+    for catalog_name, catalog_rows in catalog_rows_by_name.items():
+        for row in catalog_rows:
+            for example_id in string_ids(row, "example_ids"):
+                if example_id not in examples:
+                    problems.append(f"{catalog_name}/{row.get('id')}: unknown example_id {example_id}")
+
+    if "fixtures" in manifest:
+        try:
+            fixtures = records(read_json(PACKAGE_ROOT / manifest["fixtures"])["fixtures"])
+            fixture_ids: set[str] = set()
+            for fixture in fixtures:
+                fixture_id = fixture["id"]
+                if fixture_id in fixture_ids:
+                    problems.append(f"duplicate fixture ID: {fixture_id}")
+                fixture_ids.add(fixture_id)
+                example = examples.get(fixture["example_id"])
+                if (not example or fixture["file"] != example.get("file")
+                        or fixture["version"] != example.get("version_scope")
+                        or fixture["platform"] != example.get("platform", "").casefold()):
+                    problems.append(f"{fixture_id}: fixture does not match its catalog example")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            problems.append(f"cannot validate fixture index: {exc}")
 
     if problems:
         print("FAIL")
