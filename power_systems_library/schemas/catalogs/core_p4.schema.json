@@ -33,6 +33,7 @@
               "api",
               "schema",
               "result",
+              "issue",
               "workflow",
               "example"
             ]

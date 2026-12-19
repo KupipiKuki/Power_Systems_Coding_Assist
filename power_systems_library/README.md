@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-A searchable, source-linked reference package for coding and development with MATPOWER, pandapower, and PyPSA. Release 0.1.0 provides task routing, source catalogs and runnable examples for the workflows listed in the [release record](../docs/release.md).
+A searchable, source-linked reference package for coding and development with MATPOWER, pandapower, and PyPSA. Release 0.1.1 provides task routing, source catalogs and runnable examples for the workflows listed in the [release record](../docs/release.md).
 
 ## Contents
 
@@ -25,6 +25,10 @@ From the repository root:
     python power_systems_library/tools/search_catalogs.py PyPSA --json
     python power_systems_library/tools/search_catalogs.py PQSUM --exact --detail --platform MATPOWER --version 8.1
     python power_systems_library/tools/search_catalogs.py --kind example --platform PyPSA --evidence Observed-working --json
+
+For troubleshooting, use the issue catalog with the platform filter.
+
+    python power_systems_library/tools/search_catalogs.py island --kind issue --platform pandapower --json
 
 Filters combine with AND. Matching for platform, evidence, kind and the exact version-scope field is case-insensitive. Use a query without --exact for concept search. A broad platform record may lack a record-level version field and will then be excluded by --version.
 

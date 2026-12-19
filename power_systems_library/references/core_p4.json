@@ -432,6 +432,53 @@
         "pypsa.p4.example.capacity_expansion"
       ],
       "workflow_path": "docs/workflows/p4_core_workflows.md"
+    },
+    {
+      "id": "mp.issue.unsuccessful-runpf",
+      "kind": "issue",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "title": "Unsuccessful AC power flow",
+      "summary": "Check runpf's success flag before using VM, VA, or branch flow fields. Use the case9 example for convergence and result indexing. Verify in-service topology, the reference bus, and units before changing solver settings.",
+      "source_ids": [
+        "matpower-runpf-81"
+      ],
+      "example_ids": [
+        "mp.case9.acpf"
+      ],
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pp.issue.unsupplied-bus",
+      "kind": "issue",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "title": "Supply island after opening a line",
+      "summary": "Check unsupplied_buses before interpreting results. After changing a line's in_service flag, the prior res_bus values belong to the earlier solve. Use bus IDs rather than positional indexing and rerun after restoring supply.",
+      "source_ids": [
+        "pandapower-runpf-356",
+        "pandapower-topology-356"
+      ],
+      "example_ids": [
+        "pp.two_bus.acpf"
+      ],
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa.issue.dispatch-status",
+      "kind": "issue",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "title": "Unsuccessful dispatch optimization",
+      "summary": "Require status ok and termination condition optimal before interpreting dispatch or objective values. Distinguish solver termination from nonlinear power-flow convergence. Compare weighted dispatch with the recorded two-snapshot example.",
+      "source_ids": [
+        "pypsa-optimize-140",
+        "pypsa-pf-140"
+      ],
+      "example_ids": [
+        "pypsa.two_snapshot.dispatch"
+      ],
+      "evidence_level": "Official-versioned"
     }
   ]
 }

@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
+
+- Added source-linked troubleshooting for MATPOWER convergence, pandapower supply islands, and PyPSA dispatch termination.
+- Validate baseline capture names, measurement tolerances and unique example ownership before running the audit.
 
 - Added a replayable pandapower two-bus voltage and islanding baseline for NCM preparation.
 

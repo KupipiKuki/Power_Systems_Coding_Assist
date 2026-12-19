@@ -56,6 +56,7 @@
     "p5_package_and_retrieval": "Catalog checks, combined filters, three Codex repository skill scenarios, and negative reference checks passed.",
     "p5_fixture_replay": "Five numerical baselines replayed successfully on Windows x64. See docs/validation/p5_release_checks.md.",
     "ncm_two_bus_fixture": "Development replay on Windows x64 CPython 3.14.0 with the pandapower 3.5.6 lock passed both registered pandapower baselines.",
+    "release_0_1_1_python_replay": "Windows x64 CPython 3.14.0: 7/7 pandapower and PyPSA examples and 4/4 numerical baselines with the pinned dependency locks.",
     "audit_replay": "Fresh source copy on Windows x64 passed 11/11 examples and 5/5 baselines using verified dependency locks and GNU Octave 11.3.0. MATLAB remains pending for the home lab."
   },
   "known_gaps": [
@@ -75,7 +76,7 @@
     "Review upstream release notes and replay affected examples when a target version changes."
   ],
   "fixtures": "fixtures/baselines.json",
-  "library_version": "0.1.0",
+  "library_version": "0.1.1",
   "release_record": "docs/release.md",
   "audit_reproduction": "docs/audit_reproduction.md"
 }

@@ -12,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from validate_catalogs import validate_fixture_measurements
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -56,12 +58,13 @@ def run_example(row: dict, args: argparse.Namespace) -> subprocess.CompletedProc
 
 
 def check_measurements(row: dict, stdout: str) -> dict[str, float]:
+    validate_fixture_measurements(row)
     actual = {}
     for pattern in row["patterns"]:
-        match = re.search(pattern, stdout, re.MULTILINE)
-        if match is None:
-            raise ValueError(f"measurement line missing: {pattern}\n{stdout}")
-        actual.update({name: float(value) for name, value in match.groupdict().items()})
+        matches = list(re.finditer(pattern, stdout, re.MULTILINE))
+        if len(matches) != 1:
+            raise ValueError(f"expected one measurement line for {pattern}, found {len(matches)}")
+        actual.update({name: float(value) for name, value in matches[0].groupdict().items()})
     if actual.keys() != row["expected"].keys():
         raise ValueError("measurement names differ from the baseline")
     for name, expected in row["expected"].items():

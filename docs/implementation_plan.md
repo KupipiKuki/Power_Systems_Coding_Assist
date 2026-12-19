@@ -69,7 +69,7 @@ The project adapts the linked Coding Assistant Skill Framework: exact platform/v
 - [ ] Define schemas for API, field/component, workflow, example, issue, and source records.
 - [x] Build focused catalogs for each tool, preserving exact namespaces and version boundaries.
 - [x] Add example records with source paths, dependencies, expected outcomes, and execution status.
-- [ ] Add cross-reference and troubleshooting records.
+- [x] Add cross-reference and troubleshooting records for the initial workflows.
 - Gate: retrieve an exact API/field with signature, version, provenance, caveats, and relevant example.
 
 ### Phase 3 — Retrieval and skill behavior
@@ -94,6 +94,10 @@ The project adapts the linked Coding Assistant Skill Framework: exact platform/v
 - [x] Package and load the library in its intended assistant host.
 - [x] Document manual release-note review in the release record.
 - Gate: end-to-end retrieval and a representative task per platform pass at the highest available validation level.
+
+## Release 0.1.1
+
+Catalog troubleshooting records resolve to pinned sources and linked examples. Baseline validation rejects duplicate example ownership, repeated capture names and ambiguous output. The Python examples and four Python numerical baselines passed a fresh replay. The Octave lane carries forward the existing 8.1/11.3.0 evidence. See the [release record](release.md).
 
 ## NCM preparation
 

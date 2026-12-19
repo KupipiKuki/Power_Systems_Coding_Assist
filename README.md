@@ -21,9 +21,9 @@ This project is an evidence-led coding assistant library for MATPOWER, pandapowe
 - [PyPSA guide](skills/pypsa/SKILL.md)
 
 - [MATPOWER radial distribution example](docs/workflows/matpower_distribution.md)
-- [Release 0.1.0](docs/release.md) and [changelog](CHANGELOG.md)
+- [Release 0.1.1](docs/release.md) and [changelog](CHANGELOG.md)
 - [Independent audit setup](docs/audit_reproduction.md) — locked dependencies and the command to run all 11 examples
 
 ## Current status
 
-Version 0.1.0 includes runtime-checked workflows for MATPOWER, pandapower and PyPSA. The release record lists the tested environments and scope. The [P5 validation report](docs/validation/p5_release_checks.md) describes numerical baseline replay and the Codex smoke check.
+Version 0.1.1 includes runtime-checked workflows for MATPOWER, pandapower and PyPSA. The release record lists the tested environments and scope. The [P5 validation report](docs/validation/p5_release_checks.md) describes numerical baseline replay and the Codex smoke check.

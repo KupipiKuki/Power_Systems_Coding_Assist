@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -62,6 +63,31 @@ def validate_record(row: dict[str, Any], schema: dict[str, Any], label: str, pro
 def string_ids(row: dict[str, Any], field: str) -> list[str]:
     values = row.get(field)
     return [value for value in values if isinstance(value, str)] if isinstance(values, list) else []
+
+
+def validate_fixture_measurements(fixture: dict[str, Any]) -> None:
+    patterns = fixture["patterns"]
+    expected = fixture["expected"]
+    if not isinstance(patterns, list) or not patterns or not isinstance(expected, dict) or not expected:
+        raise ValueError("expected non-empty patterns and measurements")
+    captured = set()
+    for pattern in patterns:
+        if not isinstance(pattern, str):
+            raise ValueError("measurement patterns must be strings")
+        compiled = re.compile(pattern)
+        names = set(compiled.groupindex)
+        if not names or len(names) != compiled.groups or captured & names:
+            raise ValueError("patterns must use unique named capture groups")
+        captured.update(names)
+    if captured != set(expected):
+        raise ValueError("named captures must match the expected measurements")
+    for key, measurement in expected.items():
+        if not isinstance(measurement, dict):
+            raise ValueError(f"{key}: expected a measurement object")
+        value, tolerance = measurement["value"], measurement["abs_tol"]
+        if (type(value) not in (int, float) or type(tolerance) not in (int, float)
+                or not math.isfinite(value) or not math.isfinite(tolerance) or tolerance < 0):
+            raise ValueError(f"{key}: expected a finite value and nonnegative finite tolerance")
 
 
 def main() -> int:
@@ -139,12 +165,21 @@ def main() -> int:
         try:
             fixtures = records(read_json(PACKAGE_ROOT / manifest["fixtures"])["fixtures"])
             fixture_ids: set[str] = set()
+            fixture_examples: set[str] = set()
             for fixture in fixtures:
                 fixture_id = fixture["id"]
                 if fixture_id in fixture_ids:
                     problems.append(f"duplicate fixture ID: {fixture_id}")
                 fixture_ids.add(fixture_id)
-                example = examples.get(fixture["example_id"])
+                example_id = fixture["example_id"]
+                if example_id in fixture_examples:
+                    problems.append(f"{fixture_id}: duplicate baseline for example {example_id}")
+                fixture_examples.add(example_id)
+                try:
+                    validate_fixture_measurements(fixture)
+                except (KeyError, TypeError, ValueError, re.error) as exc:
+                    problems.append(f"{fixture_id}: invalid baseline measurements: {exc}")
+                example = examples.get(example_id)
                 if (not example or fixture["file"] != example.get("file")
                         or fixture["version"] != example.get("version_scope")
                         or fixture["platform"] != example.get("platform", "").casefold()):
