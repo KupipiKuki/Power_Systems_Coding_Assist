@@ -1,7 +1,23 @@
 {
-  "revision": 1,
+  "revision": 2,
   "validation_report": "docs/validation/p5_release_checks.md",
   "fixtures": [
+    {
+      "id": "pandapower-two-bus-acpf",
+      "platform": "pandapower",
+      "version": "3.5.6",
+      "file": "examples/pandapower/two_bus_acpf.py",
+      "example_id": "pp.two_bus.acpf",
+      "patterns": [
+        "^bus 10: (?P<source_vm_pu>[\\d.]+) pu; bus 30: (?P<demand_vm_pu>[\\d.]+) pu$",
+        "^Out-of-service line: unsupplied bus IDs \\[(?P<unsupplied_bus>\\d+)\\]$"
+      ],
+      "expected": {
+        "source_vm_pu": { "value": 1.0, "abs_tol": 1e-8 },
+        "demand_vm_pu": { "value": 0.9975435599046674, "abs_tol": 1e-7 },
+        "unsupplied_bus": { "value": 30, "abs_tol": 0 }
+      }
+    },
     {
       "id": "matpower-case33bw",
       "platform": "matpower",

@@ -1,6 +1,6 @@
 # Run the independent audit checks
 
-Use a clean checkout of the submitted revision. The audit tool checks the catalog and fixture references, verifies the recorded runtime and dependency versions, runs every catalogued example, and compares five of the runs with the numerical baselines. It reports each example and returns a nonzero exit code on failure. The catalog checker covers the declared constraints it implements and reference integrity. It is not a general JSON Schema validator.
+Use a clean checkout of the submitted revision. The audit tool checks the catalog and fixture references, verifies the recorded runtime and dependency versions, runs every catalogued example, and compares six of the runs with the numerical baselines. It reports each example and returns a nonzero exit code on failure. The catalog checker covers the declared constraints it implements and reference integrity. It is not a general JSON Schema validator.
 
 ## Set up the Windows x64 audit environment
 
@@ -25,7 +25,7 @@ Extract the [MATPOWER 8.1 tag archive](https://codeload.github.com/MATPOWER/matp
 python power_systems_library/tools/run_audit.py --octave 'C:/path/to/octave-cli.exe' --matpower-root 'C:/path/to/matpower-8.1' --pandapower-python './.audit-env/pandapower/Scripts/python.exe' --pypsa-python './.audit-env/pypsa/Scripts/python.exe'
 ~~~
 
-Expect 11 example passes with five baseline comparisons. Use --platform matpower, --platform pandapower or --platform pypsa to run a single platform. The runner also accepts --pandapower-path and --pypsa-path for separately installed dependency directories, such as those used with portable WinPython.
+The development baseline inventory requests 11 example passes with six comparisons. The release audit recorded five comparisons. Use --platform matpower, --platform pandapower or --platform pypsa to run a single platform. The runner also accepts --pandapower-path and --pypsa-path for separately installed dependency directories, such as those used with portable WinPython.
 
 | Runtime | Examples |
 | --- | --- |

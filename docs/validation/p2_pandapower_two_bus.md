@@ -19,4 +19,16 @@ Use a Python environment with pandapower 3.5.6. Run these from the repository ro
     python power_systems_library/tools/search_catalogs.py unsupplied_buses --exact --detail
     python power_systems_library/examples/pandapower/two_bus_acpf.py
 
-The checks cover one synthetic balanced network and its deliberately disconnected load bus. The voltage comparison is a smoke check for this model.
+The checks cover one synthetic balanced network and its deliberately disconnected load bus.
+
+## Development regression baseline
+
+The public regression fixture asserts both voltages and requires exactly bus 30 in the isolated-bus result. The receiving voltage target is independent of the solver output. At 20 kV and 10 MVA, the series impedance is 0.02 + j0.015 p.u. and the load is 0.10 + j0.03 p.u. With no shunt and the sending phasor fixed at 1 p.u., the receiving phasor and load satisfy V + Z·conj(S/V) = 1.
+
+Let u be the squared receiving-voltage magnitude and a + jb = Z·conj(S). Taking magnitudes after multiplying by conj(V) gives u² + (2a − 1)u + a² + b² = 0. The high-voltage root gives 0.9975435599046674 p.u., which agrees with the recorded P2 value. The fixture allows 1e-7 p.u. absolute error. Replay it in a pinned pandapower environment with:
+
+    python power_systems_library/tools/run_fixtures.py --platform pandapower
+
+Development replay on Windows x64 with CPython 3.14.0 and the repository's pandapower 3.5.6 dependency lock passed both the two-bus and time-series baselines. The two-bus run measured 1.0 p.u. at bus 10 and 0.997543560 p.u. at bus 30. Taking the line out of service identified only bus 30.
+
+Use this public fixture for regression. Keep independently authored NCM evaluation cases in separate project families.

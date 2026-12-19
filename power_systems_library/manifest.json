@@ -55,6 +55,7 @@
     "p4_target_runtime": "All six core workflow examples passed. See docs/validation/p4_core_workflows.md for versions, results and warnings.",
     "p5_package_and_retrieval": "Catalog checks, combined filters, three Codex repository skill scenarios, and negative reference checks passed.",
     "p5_fixture_replay": "Five numerical baselines replayed successfully on Windows x64. See docs/validation/p5_release_checks.md.",
+    "ncm_two_bus_fixture": "Development replay on Windows x64 CPython 3.14.0 with the pandapower 3.5.6 lock passed both registered pandapower baselines.",
     "audit_replay": "Fresh source copy on Windows x64 passed 11/11 examples and 5/5 baselines using verified dependency locks and GNU Octave 11.3.0. MATLAB remains pending for the home lab."
   },
   "known_gaps": [

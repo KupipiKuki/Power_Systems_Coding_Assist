@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a replayable pandapower two-bus voltage and islanding baseline for NCM preparation.
+
 ## 0.1.0
 
 - Added source-linked examples across MATPOWER 8.1, pandapower 3.5.6, and PyPSA 1.4.0.

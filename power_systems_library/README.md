@@ -13,7 +13,7 @@ A searchable, source-linked reference package for coding and development with MA
 - schemas/: initial JSON Schemas for platform records and manifest
 - tools/search_catalogs.py: local, citation-preserving search over declared catalogs
 - tools/validate_catalogs.py: package integrity checks for catalog paths, IDs, and source links
-- tools/run_audit.py: run every catalogued example with verified runtime pins and five numerical baseline comparisons
+- tools/run_audit.py: run every catalogued example with verified runtime pins and the registered numerical baselines
 - validation/: exact Python dependency versions for the two audited Windows x64 environments
 
 ## Search

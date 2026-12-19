@@ -95,6 +95,10 @@ The project adapts the linked Coding Assistant Skill Framework: exact platform/v
 - [x] Document manual release-note review in the release record.
 - Gate: end-to-end retrieval and a representative task per platform pass at the highest available validation level.
 
+## NCM preparation
+
+The pandapower two-bus example has a development regression baseline for source voltage, analytic receiving voltage, and the single isolated bus. Use the published example and baseline for reference and regression. Create independent case families for blind NCM evaluation.
+
 ## Current limits
 
 - Coverage is limited to the named example workflows and the recorded runtime versions.
