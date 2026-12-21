@@ -34,6 +34,15 @@ Filters combine with AND. Matching for platform, evidence, kind and the exact ve
 
 Search results include source IDs and URLs. A source link is a research pointer, not evidence that every related behavior has been verified.
 
+## Python API and Grid contract records
+
+Use `--exact --detail` with a qualified symbol to see the pinned
+documentation and tagged implementation. Use `--kind api_surface` for the
+generated inventory or search the curated API and result records to see
+the usage notes and scoped contracts. A `passed` contract links to its
+executable checks. The [API expansion report](../docs/validation/python_api_expansion.md)
+records the inventory scope and how to reproduce the checks.
+
 ## Evidence and validation
 
 The library uses framework evidence labels: Official-current, Official-versioned, Observed-working, Example-only, Inferred, and Unverified.

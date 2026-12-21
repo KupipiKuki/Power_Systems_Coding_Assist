@@ -22,6 +22,27 @@ This skill covers coding and development tasks for MATPOWER in MATLAB or GNU Oct
 4. If a needed signature or behavior is not catalogued, consult official versioned docs or source. Do not infer it from a similarly named API.
 5. State evidence level and unresolved gaps. Until an example has a recorded target run, label it example-only or unverified rather than observed-working.
 
+## Python API lookup and I/O
+
+Start with the exact qualified symbol for the pinned pandapower or PyPSA
+release. An `api_surface` row provides a documentation anchor and a source
+resolution status, with a tagged implementation link when resolved. A curated row with a passed
+`io_contract` adds executable evidence for its declared profile.
+
+Use the record's import path, signature, defaults, and usage note. Write
+the inputs and outputs into the function header or docstring with their
+types, shapes, units, labels, and sign conventions. State what to do when
+an argument or result is omitted, empty, explicitly `None`, or `NaN`.
+Tie error and convergence checks to the point where results are read.
+Treat caller checks and observed library defaults as separate obligations.
+
+Examples include the integer identifier returned by
+`pandapower.create_switch`, the labeled result written by
+`pypsa.Network.lpf`, and the singleton Bus profile of `pypsa.Network.add`.
+Read the contract scope and its receipt before extending the behavior
+claim. The [API inventory and executable checks](../docs/validation/python_api_expansion.md)
+identify the verified profiles and the unresolved source entries.
+
 ## Modeling and code rules
 
 - Preserve the requested tool's native syntax and data model.

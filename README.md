@@ -24,6 +24,14 @@ This project is an evidence-led coding assistant library for MATPOWER, pandapowe
 - [Release 0.1.1](docs/release.md) and [changelog](CHANGELOG.md)
 - [Independent audit setup](docs/audit_reproduction.md) — locked dependencies and the command to run all 11 examples
 
+## Python API and Grid I/O documentation
+
+The Python catalogs index 403 pandapower 3.5.6 symbols and 681 PyPSA 1.4.0
+symbols. The 17 scoped Grid contracts carry usage notes and their Windows
+CPU and WSL Bubblewrap receipts. Use the qualified symbol or record ID
+with `search_catalogs.py --exact --detail`.
+[Inventory and I/O verification](docs/validation/python_api_expansion.md)
+
 ## Current status
 
 Version 0.1.1 includes runtime-checked workflows for MATPOWER, pandapower and PyPSA. The release record lists the tested environments and scope. The [P5 validation report](docs/validation/p5_release_checks.md) describes numerical baseline replay and the Codex smoke check.
