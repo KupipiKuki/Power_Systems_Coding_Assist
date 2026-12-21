@@ -15,7 +15,122 @@
       "signature": "create_empty_network(name='', f_hz=50.0, sn_mva=1, add_stdtypes=True)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.create_empty_network",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "f_hz",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "Hz",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "sn_mva",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "MVA",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "name",
+            "type": "str",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "accept", "behavior": "An empty string is the default."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "add_stdtypes",
+            "type": "bool for each named option",
+            "shape": "scalar per option",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "accept", "behavior": "Empty element tables are expected on creation."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "errors": "Use positive frequency and base power. Validate before creating the network.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe confirmed 60 Hz, 10 MVA, and an initially empty bus table. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_empty_network:interface.normal"},
+            {"target": "inputs.f_hz", "scenario": "missing", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.missing"},
+            {"target": "inputs.f_hz", "scenario": "empty", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.empty"},
+            {"target": "inputs.f_hz", "scenario": "none", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.none"},
+            {"target": "inputs.f_hz", "scenario": "nan", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.nan"},
+            {"target": "inputs.f_hz", "scenario": "type", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.type"},
+            {"target": "inputs.f_hz", "scenario": "shape", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.shape"},
+            {"target": "inputs.f_hz", "scenario": "units", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.units"},
+            {"target": "inputs.sn_mva", "scenario": "missing", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.missing"},
+            {"target": "inputs.sn_mva", "scenario": "empty", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.empty"},
+            {"target": "inputs.sn_mva", "scenario": "none", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.none"},
+            {"target": "inputs.sn_mva", "scenario": "nan", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.nan"},
+            {"target": "inputs.sn_mva", "scenario": "type", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.type"},
+            {"target": "inputs.sn_mva", "scenario": "shape", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.shape"},
+            {"target": "inputs.sn_mva", "scenario": "units", "test": "run_contracts:pp.create_empty_network:inputs.sn_mva.units"},
+            {"target": "inputs.name", "scenario": "missing", "test": "run_contracts:pp.create_empty_network:inputs.name.missing"},
+            {"target": "inputs.name", "scenario": "empty", "test": "run_contracts:pp.create_empty_network:inputs.name.empty"},
+            {"target": "inputs.name", "scenario": "none", "test": "run_contracts:pp.create_empty_network:inputs.name.none"},
+            {"target": "inputs.name", "scenario": "nan", "test": "run_contracts:pp.create_empty_network:inputs.name.nan"},
+            {"target": "inputs.name", "scenario": "type", "test": "run_contracts:pp.create_empty_network:inputs.name.type"},
+            {"target": "inputs.name", "scenario": "shape", "test": "run_contracts:pp.create_empty_network:inputs.name.shape"},
+            {"target": "inputs.add_stdtypes", "scenario": "missing", "test": "run_contracts:pp.create_empty_network:inputs.add_stdtypes.missing"},
+            {"target": "inputs.add_stdtypes", "scenario": "none", "test": "run_contracts:pp.create_empty_network:inputs.add_stdtypes.none"},
+            {"target": "inputs.add_stdtypes", "scenario": "nan", "test": "run_contracts:pp.create_empty_network:inputs.add_stdtypes.nan"},
+            {"target": "inputs.add_stdtypes", "scenario": "type", "test": "run_contracts:pp.create_empty_network:inputs.add_stdtypes.type"},
+            {"target": "inputs.add_stdtypes", "scenario": "shape", "test": "run_contracts:pp.create_empty_network:inputs.add_stdtypes.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.create_empty_network:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "empty", "test": "run_contracts:pp.create_empty_network:outputs.return.empty"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.create_empty_network:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.create_empty_network:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_empty_network:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.create_bus",
@@ -31,7 +146,120 @@
       "signature": "create_bus(net, vn_kv, name=None, index=None, ...)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.create_bus",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "accept", "behavior": "A new empty network is valid while building its element tables."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "vn_kv",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "kV",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "index",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "name",
+            "type": "str or None",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "accept", "behavior": "An empty label may be stored."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Use a positive nominal voltage and a unique explicit index.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe created explicit and automatic integer IDs and checked nominal kV. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_bus:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_bus:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.create_bus:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.create_bus:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.create_bus:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.create_bus:inputs.net.shape"},
+            {"target": "inputs.vn_kv", "scenario": "missing", "test": "run_contracts:pp.create_bus:inputs.vn_kv.missing"},
+            {"target": "inputs.vn_kv", "scenario": "empty", "test": "run_contracts:pp.create_bus:inputs.vn_kv.empty"},
+            {"target": "inputs.vn_kv", "scenario": "none", "test": "run_contracts:pp.create_bus:inputs.vn_kv.none"},
+            {"target": "inputs.vn_kv", "scenario": "nan", "test": "run_contracts:pp.create_bus:inputs.vn_kv.nan"},
+            {"target": "inputs.vn_kv", "scenario": "type", "test": "run_contracts:pp.create_bus:inputs.vn_kv.type"},
+            {"target": "inputs.vn_kv", "scenario": "shape", "test": "run_contracts:pp.create_bus:inputs.vn_kv.shape"},
+            {"target": "inputs.vn_kv", "scenario": "units", "test": "run_contracts:pp.create_bus:inputs.vn_kv.units"},
+            {"target": "inputs.index", "scenario": "missing", "test": "run_contracts:pp.create_bus:inputs.index.missing"},
+            {"target": "inputs.index", "scenario": "none", "test": "run_contracts:pp.create_bus:inputs.index.none"},
+            {"target": "inputs.index", "scenario": "nan", "test": "run_contracts:pp.create_bus:inputs.index.nan"},
+            {"target": "inputs.index", "scenario": "type", "test": "run_contracts:pp.create_bus:inputs.index.type"},
+            {"target": "inputs.index", "scenario": "shape", "test": "run_contracts:pp.create_bus:inputs.index.shape"},
+            {"target": "inputs.name", "scenario": "missing", "test": "run_contracts:pp.create_bus:inputs.name.missing"},
+            {"target": "inputs.name", "scenario": "empty", "test": "run_contracts:pp.create_bus:inputs.name.empty"},
+            {"target": "inputs.name", "scenario": "none", "test": "run_contracts:pp.create_bus:inputs.name.none"},
+            {"target": "inputs.name", "scenario": "nan", "test": "run_contracts:pp.create_bus:inputs.name.nan"},
+            {"target": "inputs.name", "scenario": "type", "test": "run_contracts:pp.create_bus:inputs.name.type"},
+            {"target": "inputs.name", "scenario": "shape", "test": "run_contracts:pp.create_bus:inputs.name.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.create_bus:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.create_bus:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "nan", "test": "run_contracts:pp.create_bus:outputs.return.nan"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.create_bus:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_bus:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.create_ext_grid",
@@ -47,7 +275,138 @@
       "signature": "create_ext_grid(net, bus, vm_pu=1.0, va_degree=0.0, ...)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.create_ext_grid",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "bus",
+            "type": "integer bus index already in net.bus",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "vm_pu",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "p.u.",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "va_degree",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "degrees",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "index",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Use an existing bus and a finite reference setpoint. An AC island needs a valid reference.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe checked the stored 1.0 p.u. and 0-degree setpoints. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_ext_grid:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.create_ext_grid:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.create_ext_grid:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.create_ext_grid:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:inputs.net.shape"},
+            {"target": "inputs.bus", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:inputs.bus.missing"},
+            {"target": "inputs.bus", "scenario": "none", "test": "run_contracts:pp.create_ext_grid:inputs.bus.none"},
+            {"target": "inputs.bus", "scenario": "nan", "test": "run_contracts:pp.create_ext_grid:inputs.bus.nan"},
+            {"target": "inputs.bus", "scenario": "type", "test": "run_contracts:pp.create_ext_grid:inputs.bus.type"},
+            {"target": "inputs.bus", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:inputs.bus.shape"},
+            {"target": "inputs.vm_pu", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.missing"},
+            {"target": "inputs.vm_pu", "scenario": "empty", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.empty"},
+            {"target": "inputs.vm_pu", "scenario": "none", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.none"},
+            {"target": "inputs.vm_pu", "scenario": "nan", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.nan"},
+            {"target": "inputs.vm_pu", "scenario": "type", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.type"},
+            {"target": "inputs.vm_pu", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.shape"},
+            {"target": "inputs.vm_pu", "scenario": "units", "test": "run_contracts:pp.create_ext_grid:inputs.vm_pu.units"},
+            {"target": "inputs.va_degree", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.missing"},
+            {"target": "inputs.va_degree", "scenario": "empty", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.empty"},
+            {"target": "inputs.va_degree", "scenario": "none", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.none"},
+            {"target": "inputs.va_degree", "scenario": "nan", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.nan"},
+            {"target": "inputs.va_degree", "scenario": "type", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.type"},
+            {"target": "inputs.va_degree", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.shape"},
+            {"target": "inputs.va_degree", "scenario": "units", "test": "run_contracts:pp.create_ext_grid:inputs.va_degree.units"},
+            {"target": "inputs.index", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:inputs.index.missing"},
+            {"target": "inputs.index", "scenario": "none", "test": "run_contracts:pp.create_ext_grid:inputs.index.none"},
+            {"target": "inputs.index", "scenario": "nan", "test": "run_contracts:pp.create_ext_grid:inputs.index.nan"},
+            {"target": "inputs.index", "scenario": "type", "test": "run_contracts:pp.create_ext_grid:inputs.index.type"},
+            {"target": "inputs.index", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:inputs.index.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.create_ext_grid:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "nan", "test": "run_contracts:pp.create_ext_grid:outputs.return.nan"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.create_ext_grid:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.create_line_from_parameters",
@@ -63,7 +422,212 @@
       "signature": "create_line_from_parameters(net, from_bus, to_bus, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km, max_i_ka, ...)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.create_line_from_parameters",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "from_bus",
+            "type": "integer bus index already in net.bus",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "to_bus",
+            "type": "integer bus index already in net.bus",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "length_km",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "km",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "r_ohm_per_km",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "ohm/km",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "x_ohm_per_km",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "ohm/km",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "c_nf_per_km",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "nF/km",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "max_i_ka",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "kA",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "index",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Use existing endpoints, positive length and current rating, and finite branch parameters.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe checked the integer row ID and each stored line value in its named column. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_line_from_parameters:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.create_line_from_parameters:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.net.shape"},
+            {"target": "inputs.from_bus", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.from_bus.missing"},
+            {"target": "inputs.from_bus", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.from_bus.none"},
+            {"target": "inputs.from_bus", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.from_bus.nan"},
+            {"target": "inputs.from_bus", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.from_bus.type"},
+            {"target": "inputs.from_bus", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.from_bus.shape"},
+            {"target": "inputs.to_bus", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.to_bus.missing"},
+            {"target": "inputs.to_bus", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.to_bus.none"},
+            {"target": "inputs.to_bus", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.to_bus.nan"},
+            {"target": "inputs.to_bus", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.to_bus.type"},
+            {"target": "inputs.to_bus", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.to_bus.shape"},
+            {"target": "inputs.length_km", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.missing"},
+            {"target": "inputs.length_km", "scenario": "empty", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.empty"},
+            {"target": "inputs.length_km", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.none"},
+            {"target": "inputs.length_km", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.nan"},
+            {"target": "inputs.length_km", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.type"},
+            {"target": "inputs.length_km", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.shape"},
+            {"target": "inputs.length_km", "scenario": "units", "test": "run_contracts:pp.create_line_from_parameters:inputs.length_km.units"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.missing"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "empty", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.empty"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.none"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.nan"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.type"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.shape"},
+            {"target": "inputs.r_ohm_per_km", "scenario": "units", "test": "run_contracts:pp.create_line_from_parameters:inputs.r_ohm_per_km.units"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.missing"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "empty", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.empty"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.none"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.nan"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.type"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.shape"},
+            {"target": "inputs.x_ohm_per_km", "scenario": "units", "test": "run_contracts:pp.create_line_from_parameters:inputs.x_ohm_per_km.units"},
+            {"target": "inputs.c_nf_per_km", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.missing"},
+            {"target": "inputs.c_nf_per_km", "scenario": "empty", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.empty"},
+            {"target": "inputs.c_nf_per_km", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.none"},
+            {"target": "inputs.c_nf_per_km", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.nan"},
+            {"target": "inputs.c_nf_per_km", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.type"},
+            {"target": "inputs.c_nf_per_km", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.shape"},
+            {"target": "inputs.c_nf_per_km", "scenario": "units", "test": "run_contracts:pp.create_line_from_parameters:inputs.c_nf_per_km.units"},
+            {"target": "inputs.max_i_ka", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.missing"},
+            {"target": "inputs.max_i_ka", "scenario": "empty", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.empty"},
+            {"target": "inputs.max_i_ka", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.none"},
+            {"target": "inputs.max_i_ka", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.nan"},
+            {"target": "inputs.max_i_ka", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.type"},
+            {"target": "inputs.max_i_ka", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.shape"},
+            {"target": "inputs.max_i_ka", "scenario": "units", "test": "run_contracts:pp.create_line_from_parameters:inputs.max_i_ka.units"},
+            {"target": "inputs.index", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.index.missing"},
+            {"target": "inputs.index", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:inputs.index.none"},
+            {"target": "inputs.index", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:inputs.index.nan"},
+            {"target": "inputs.index", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:inputs.index.type"},
+            {"target": "inputs.index", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:inputs.index.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.create_line_from_parameters:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "nan", "test": "run_contracts:pp.create_line_from_parameters:outputs.return.nan"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.create_line_from_parameters:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.create_load",
@@ -79,7 +643,157 @@
       "signature": "create_load(net, bus, p_mw, q_mvar=0, ...)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.create_load",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "bus",
+            "type": "integer bus index already in net.bus",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "p_mw",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "MW (positive demand)",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "q_mvar",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "MVAr",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "sn_mva",
+            "type": "real number or NaN",
+            "shape": "scalar",
+            "units": "MVA",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "accept", "behavior": "NaN means no apparent-power rating was specified."}
+            }
+          },
+          {
+            "name": "index",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "integer element-table index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Supply finite setpoints and an existing bus. Preserve optional rating NaN independently of required setpoints.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe checked positive 1 MW demand, the default 0 MVAr, and the optional NaN rating. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_load:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.create_load:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.create_load:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.create_load:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.create_load:inputs.net.shape"},
+            {"target": "inputs.bus", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.bus.missing"},
+            {"target": "inputs.bus", "scenario": "none", "test": "run_contracts:pp.create_load:inputs.bus.none"},
+            {"target": "inputs.bus", "scenario": "nan", "test": "run_contracts:pp.create_load:inputs.bus.nan"},
+            {"target": "inputs.bus", "scenario": "type", "test": "run_contracts:pp.create_load:inputs.bus.type"},
+            {"target": "inputs.bus", "scenario": "shape", "test": "run_contracts:pp.create_load:inputs.bus.shape"},
+            {"target": "inputs.p_mw", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.p_mw.missing"},
+            {"target": "inputs.p_mw", "scenario": "empty", "test": "run_contracts:pp.create_load:inputs.p_mw.empty"},
+            {"target": "inputs.p_mw", "scenario": "none", "test": "run_contracts:pp.create_load:inputs.p_mw.none"},
+            {"target": "inputs.p_mw", "scenario": "nan", "test": "run_contracts:pp.create_load:inputs.p_mw.nan"},
+            {"target": "inputs.p_mw", "scenario": "type", "test": "run_contracts:pp.create_load:inputs.p_mw.type"},
+            {"target": "inputs.p_mw", "scenario": "shape", "test": "run_contracts:pp.create_load:inputs.p_mw.shape"},
+            {"target": "inputs.p_mw", "scenario": "units", "test": "run_contracts:pp.create_load:inputs.p_mw.units"},
+            {"target": "inputs.q_mvar", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.q_mvar.missing"},
+            {"target": "inputs.q_mvar", "scenario": "empty", "test": "run_contracts:pp.create_load:inputs.q_mvar.empty"},
+            {"target": "inputs.q_mvar", "scenario": "none", "test": "run_contracts:pp.create_load:inputs.q_mvar.none"},
+            {"target": "inputs.q_mvar", "scenario": "nan", "test": "run_contracts:pp.create_load:inputs.q_mvar.nan"},
+            {"target": "inputs.q_mvar", "scenario": "type", "test": "run_contracts:pp.create_load:inputs.q_mvar.type"},
+            {"target": "inputs.q_mvar", "scenario": "shape", "test": "run_contracts:pp.create_load:inputs.q_mvar.shape"},
+            {"target": "inputs.q_mvar", "scenario": "units", "test": "run_contracts:pp.create_load:inputs.q_mvar.units"},
+            {"target": "inputs.sn_mva", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.sn_mva.missing"},
+            {"target": "inputs.sn_mva", "scenario": "empty", "test": "run_contracts:pp.create_load:inputs.sn_mva.empty"},
+            {"target": "inputs.sn_mva", "scenario": "none", "test": "run_contracts:pp.create_load:inputs.sn_mva.none"},
+            {"target": "inputs.sn_mva", "scenario": "nan", "test": "run_contracts:pp.create_load:inputs.sn_mva.nan"},
+            {"target": "inputs.sn_mva", "scenario": "type", "test": "run_contracts:pp.create_load:inputs.sn_mva.type"},
+            {"target": "inputs.sn_mva", "scenario": "shape", "test": "run_contracts:pp.create_load:inputs.sn_mva.shape"},
+            {"target": "inputs.sn_mva", "scenario": "units", "test": "run_contracts:pp.create_load:inputs.sn_mva.units"},
+            {"target": "inputs.index", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.index.missing"},
+            {"target": "inputs.index", "scenario": "none", "test": "run_contracts:pp.create_load:inputs.index.none"},
+            {"target": "inputs.index", "scenario": "nan", "test": "run_contracts:pp.create_load:inputs.index.nan"},
+            {"target": "inputs.index", "scenario": "type", "test": "run_contracts:pp.create_load:inputs.index.type"},
+            {"target": "inputs.index", "scenario": "shape", "test": "run_contracts:pp.create_load:inputs.index.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.create_load:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.create_load:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "nan", "test": "run_contracts:pp.create_load:outputs.return.nan"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.create_load:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_load:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.runpp",
@@ -95,7 +809,131 @@
       "signature": "runpp(net, algorithm='nr', ...)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.runpp",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "algorithm",
+            "type": "str (nr for this workflow)",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "check_connectivity",
+            "type": "bool for each named option",
+            "shape": "scalar per option",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "numba",
+            "type": "bool for each named option",
+            "shape": "scalar per option",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "NoneType",
+            "shape": "not_applicable",
+            "units": "not_applicable",
+            "handling": {
+              "missing": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "accept", "behavior": "The return value is intentionally None. Read network state."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "net.converged",
+            "type": "bool",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "errors": "Handle load flow nonconvergence or setup exceptions. Read result tables only if convergence and connectivity checks support the selected buses.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe observed a None return and true convergence for a supplied feeder. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.runpp:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.runpp:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.runpp:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.runpp:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.runpp:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.runpp:inputs.net.shape"},
+            {"target": "inputs.algorithm", "scenario": "missing", "test": "run_contracts:pp.runpp:inputs.algorithm.missing"},
+            {"target": "inputs.algorithm", "scenario": "empty", "test": "run_contracts:pp.runpp:inputs.algorithm.empty"},
+            {"target": "inputs.algorithm", "scenario": "none", "test": "run_contracts:pp.runpp:inputs.algorithm.none"},
+            {"target": "inputs.algorithm", "scenario": "nan", "test": "run_contracts:pp.runpp:inputs.algorithm.nan"},
+            {"target": "inputs.algorithm", "scenario": "type", "test": "run_contracts:pp.runpp:inputs.algorithm.type"},
+            {"target": "inputs.algorithm", "scenario": "shape", "test": "run_contracts:pp.runpp:inputs.algorithm.shape"},
+            {"target": "inputs.check_connectivity", "scenario": "missing", "test": "run_contracts:pp.runpp:inputs.check_connectivity.missing"},
+            {"target": "inputs.check_connectivity", "scenario": "none", "test": "run_contracts:pp.runpp:inputs.check_connectivity.none"},
+            {"target": "inputs.check_connectivity", "scenario": "nan", "test": "run_contracts:pp.runpp:inputs.check_connectivity.nan"},
+            {"target": "inputs.check_connectivity", "scenario": "type", "test": "run_contracts:pp.runpp:inputs.check_connectivity.type"},
+            {"target": "inputs.check_connectivity", "scenario": "shape", "test": "run_contracts:pp.runpp:inputs.check_connectivity.shape"},
+            {"target": "inputs.numba", "scenario": "missing", "test": "run_contracts:pp.runpp:inputs.numba.missing"},
+            {"target": "inputs.numba", "scenario": "none", "test": "run_contracts:pp.runpp:inputs.numba.none"},
+            {"target": "inputs.numba", "scenario": "nan", "test": "run_contracts:pp.runpp:inputs.numba.nan"},
+            {"target": "inputs.numba", "scenario": "type", "test": "run_contracts:pp.runpp:inputs.numba.type"},
+            {"target": "inputs.numba", "scenario": "shape", "test": "run_contracts:pp.runpp:inputs.numba.shape"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.runpp:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.runpp:outputs.return.type"},
+            {"target": "outputs.net.converged", "scenario": "missing", "test": "run_contracts:pp.runpp:outputs.net.converged.missing"},
+            {"target": "outputs.net.converged", "scenario": "none", "test": "run_contracts:pp.runpp:outputs.net.converged.none"},
+            {"target": "outputs.net.converged", "scenario": "type", "test": "run_contracts:pp.runpp:outputs.net.converged.type"},
+            {"target": "outputs.net.converged", "scenario": "shape", "test": "run_contracts:pp.runpp:outputs.net.converged.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.unsupplied_buses",
@@ -111,7 +949,117 @@
       "signature": "unsupplied_buses(net, mg=None, slacks=None, respect_switches=True)",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.topology.unsupplied_buses",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "mg",
+            "type": "NetworkX graph or None",
+            "shape": "graph with bus IDs as nodes",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "slacks",
+            "type": "set of bus IDs or None",
+            "shape": "one-dimensional unordered set",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "accept", "behavior": "Use None to have the library choose the default."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "respect_switches",
+            "type": "bool for each named option",
+            "shape": "scalar per option",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "set of integer bus IDs",
+            "shape": "one-dimensional unordered set",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "accept", "behavior": "An empty set means every in-service bus is supplied."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "errors": "Use graph nodes and supplied slack IDs belonging to the same network.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe got an empty set for the connected feeder and {30} after adding an in-service island. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.unsupplied_buses:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.unsupplied_buses:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.unsupplied_buses:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.unsupplied_buses:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.unsupplied_buses:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.unsupplied_buses:inputs.net.shape"},
+            {"target": "inputs.mg", "scenario": "missing", "test": "run_contracts:pp.unsupplied_buses:inputs.mg.missing"},
+            {"target": "inputs.mg", "scenario": "empty", "test": "run_contracts:pp.unsupplied_buses:inputs.mg.empty"},
+            {"target": "inputs.mg", "scenario": "none", "test": "run_contracts:pp.unsupplied_buses:inputs.mg.none"},
+            {"target": "inputs.mg", "scenario": "type", "test": "run_contracts:pp.unsupplied_buses:inputs.mg.type"},
+            {"target": "inputs.mg", "scenario": "shape", "test": "run_contracts:pp.unsupplied_buses:inputs.mg.shape"},
+            {"target": "inputs.slacks", "scenario": "missing", "test": "run_contracts:pp.unsupplied_buses:inputs.slacks.missing"},
+            {"target": "inputs.slacks", "scenario": "empty", "test": "run_contracts:pp.unsupplied_buses:inputs.slacks.empty"},
+            {"target": "inputs.slacks", "scenario": "none", "test": "run_contracts:pp.unsupplied_buses:inputs.slacks.none"},
+            {"target": "inputs.slacks", "scenario": "type", "test": "run_contracts:pp.unsupplied_buses:inputs.slacks.type"},
+            {"target": "inputs.slacks", "scenario": "shape", "test": "run_contracts:pp.unsupplied_buses:inputs.slacks.shape"},
+            {"target": "inputs.respect_switches", "scenario": "missing", "test": "run_contracts:pp.unsupplied_buses:inputs.respect_switches.missing"},
+            {"target": "inputs.respect_switches", "scenario": "none", "test": "run_contracts:pp.unsupplied_buses:inputs.respect_switches.none"},
+            {"target": "inputs.respect_switches", "scenario": "nan", "test": "run_contracts:pp.unsupplied_buses:inputs.respect_switches.nan"},
+            {"target": "inputs.respect_switches", "scenario": "type", "test": "run_contracts:pp.unsupplied_buses:inputs.respect_switches.type"},
+            {"target": "inputs.respect_switches", "scenario": "shape", "test": "run_contracts:pp.unsupplied_buses:inputs.respect_switches.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.unsupplied_buses:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "empty", "test": "run_contracts:pp.unsupplied_buses:outputs.return.empty"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.unsupplied_buses:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.unsupplied_buses:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.unsupplied_buses:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.result.bus.vm",
@@ -126,7 +1074,68 @@
       "symbol": "net.res_bus.vm_pu",
       "example_ids": [
         "pp.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "net.res_bus[\"vm_pu\"]",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "accept", "behavior": "Before solving, the result table exists but has zero rows."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "vm_pu",
+            "type": "pandas.Series with numeric values",
+            "shape": "one entry per bus row, indexed by bus ID",
+            "units": "p.u.",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "accept", "behavior": "An empty series is an unsolved result. Stop before using it as voltage data."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "accept", "behavior": "An unsupplied bus can have a NaN voltage after connectivity checks. Preserve it as unavailable."}
+            }
+          }
+        ],
+        "errors": "Select by bus ID. Check net.converged and flag missing labels or non-finite voltages before interpreting values.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe saw empty pre-solve results, finite supplied voltages, and NaN for the island. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.result.bus.vm:interface.normal"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.result.bus.vm:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.result.bus.vm:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.result.bus.vm:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.result.bus.vm:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.result.bus.vm:inputs.net.shape"},
+            {"target": "outputs.vm_pu", "scenario": "missing", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.missing"},
+            {"target": "outputs.vm_pu", "scenario": "empty", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.empty"},
+            {"target": "outputs.vm_pu", "scenario": "none", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.none"},
+            {"target": "outputs.vm_pu", "scenario": "nan", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.nan"},
+            {"target": "outputs.vm_pu", "scenario": "type", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.type"},
+            {"target": "outputs.vm_pu", "scenario": "shape", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.shape"},
+            {"target": "outputs.vm_pu", "scenario": "units", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.units"}
+          ]
+        }
+      }
     },
     {
       "id": "pp.workflow.two_bus.acpf",

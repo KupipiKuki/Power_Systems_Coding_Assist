@@ -15,7 +15,142 @@
       "signature": "result = n.pf(snapshots=None, skip_pre=False, x_tol=1e-6, use_seed=False, distribute_slack=False, slack_weights='p_set')",
       "example_ids": [
         "pypsa.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pypsa.Network.pf",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "configured snapshots and an AC network with slack",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "snapshots",
+            "type": "pandas.Index of configured snapshot labels in the requested order",
+            "shape": "one-dimensional sequence of one or more labels",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "accept", "behavior": "None selects the network's configured snapshots."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "x_tol",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "p.u. mismatch tolerance",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "converged",
+            "type": "pandas.DataFrame of bool",
+            "shape": "snapshot × subnetwork",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "n_iter",
+            "type": "pandas.DataFrame of integer iteration counts",
+            "shape": "snapshot × subnetwork",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "error",
+            "type": "pandas.DataFrame of real mismatch values",
+            "shape": "snapshot × subnetwork",
+            "units": "p.u. mismatch",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Check convergence and finite mismatch for every selected snapshot/subnetwork before using voltages.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe passed snapshots=None and checked three two-by-one tables with populated entries. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.pf:interface.normal"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.network.pf:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.network.pf:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.network.pf:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.network.pf:inputs.network.shape"},
+            {"target": "inputs.snapshots", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:inputs.snapshots.missing"},
+            {"target": "inputs.snapshots", "scenario": "empty", "test": "run_contracts:pypsa.network.pf:inputs.snapshots.empty"},
+            {"target": "inputs.snapshots", "scenario": "none", "test": "run_contracts:pypsa.network.pf:inputs.snapshots.none"},
+            {"target": "inputs.snapshots", "scenario": "nan", "test": "run_contracts:pypsa.network.pf:inputs.snapshots.nan"},
+            {"target": "inputs.snapshots", "scenario": "type", "test": "run_contracts:pypsa.network.pf:inputs.snapshots.type"},
+            {"target": "inputs.snapshots", "scenario": "shape", "test": "run_contracts:pypsa.network.pf:inputs.snapshots.shape"},
+            {"target": "inputs.x_tol", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.missing"},
+            {"target": "inputs.x_tol", "scenario": "empty", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.empty"},
+            {"target": "inputs.x_tol", "scenario": "none", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.none"},
+            {"target": "inputs.x_tol", "scenario": "nan", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.nan"},
+            {"target": "inputs.x_tol", "scenario": "type", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.type"},
+            {"target": "inputs.x_tol", "scenario": "shape", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.shape"},
+            {"target": "inputs.x_tol", "scenario": "units", "test": "run_contracts:pypsa.network.pf:inputs.x_tol.units"},
+            {"target": "outputs.converged", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:outputs.converged.missing"},
+            {"target": "outputs.converged", "scenario": "empty", "test": "run_contracts:pypsa.network.pf:outputs.converged.empty"},
+            {"target": "outputs.converged", "scenario": "none", "test": "run_contracts:pypsa.network.pf:outputs.converged.none"},
+            {"target": "outputs.converged", "scenario": "nan", "test": "run_contracts:pypsa.network.pf:outputs.converged.nan"},
+            {"target": "outputs.converged", "scenario": "type", "test": "run_contracts:pypsa.network.pf:outputs.converged.type"},
+            {"target": "outputs.converged", "scenario": "shape", "test": "run_contracts:pypsa.network.pf:outputs.converged.shape"},
+            {"target": "outputs.n_iter", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:outputs.n_iter.missing"},
+            {"target": "outputs.n_iter", "scenario": "empty", "test": "run_contracts:pypsa.network.pf:outputs.n_iter.empty"},
+            {"target": "outputs.n_iter", "scenario": "none", "test": "run_contracts:pypsa.network.pf:outputs.n_iter.none"},
+            {"target": "outputs.n_iter", "scenario": "nan", "test": "run_contracts:pypsa.network.pf:outputs.n_iter.nan"},
+            {"target": "outputs.n_iter", "scenario": "type", "test": "run_contracts:pypsa.network.pf:outputs.n_iter.type"},
+            {"target": "outputs.n_iter", "scenario": "shape", "test": "run_contracts:pypsa.network.pf:outputs.n_iter.shape"},
+            {"target": "outputs.error", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:outputs.error.missing"},
+            {"target": "outputs.error", "scenario": "empty", "test": "run_contracts:pypsa.network.pf:outputs.error.empty"},
+            {"target": "outputs.error", "scenario": "none", "test": "run_contracts:pypsa.network.pf:outputs.error.none"},
+            {"target": "outputs.error", "scenario": "nan", "test": "run_contracts:pypsa.network.pf:outputs.error.nan"},
+            {"target": "outputs.error", "scenario": "type", "test": "run_contracts:pypsa.network.pf:outputs.error.type"},
+            {"target": "outputs.error", "scenario": "shape", "test": "run_contracts:pypsa.network.pf:outputs.error.shape"},
+            {"target": "outputs.error", "scenario": "units", "test": "run_contracts:pypsa.network.pf:outputs.error.units"}
+          ]
+        }
+      }
     },
     {
       "id": "pypsa.network.optimize",
@@ -31,7 +166,121 @@
       "signature": "status, condition = n.optimize(snapshots=None, solver_name='highs', ...) [call pattern]",
       "example_ids": [
         "pypsa.two_snapshot.dispatch"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pypsa.Network.optimize",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "configured snapshots and a consistent optimization model",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "snapshots",
+            "type": "pandas.Index of configured snapshot labels in the requested order",
+            "shape": "one-dimensional sequence of one or more labels",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "accept", "behavior": "None selects the network's configured snapshots."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "solver_name",
+            "type": "str for installed solver (highs in this probe)",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          },
+          {
+            "name": "threads",
+            "type": "positive integer HiGHS option",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Omit to use the documented default."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "tuple[str, str]",
+            "shape": "two entries ordered (status, termination condition)",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "errors": "Read dispatch only after an accepted termination condition. Handle unavailable solvers, infeasibility and non-optimal returns.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe verified the exact ('ok', 'optimal') tuple and a weighted objective of 100 with HiGHS. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.optimize:interface.normal"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.optimize:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.network.optimize:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.network.optimize:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.network.optimize:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.network.optimize:inputs.network.shape"},
+            {"target": "inputs.snapshots", "scenario": "missing", "test": "run_contracts:pypsa.network.optimize:inputs.snapshots.missing"},
+            {"target": "inputs.snapshots", "scenario": "empty", "test": "run_contracts:pypsa.network.optimize:inputs.snapshots.empty"},
+            {"target": "inputs.snapshots", "scenario": "none", "test": "run_contracts:pypsa.network.optimize:inputs.snapshots.none"},
+            {"target": "inputs.snapshots", "scenario": "nan", "test": "run_contracts:pypsa.network.optimize:inputs.snapshots.nan"},
+            {"target": "inputs.snapshots", "scenario": "type", "test": "run_contracts:pypsa.network.optimize:inputs.snapshots.type"},
+            {"target": "inputs.snapshots", "scenario": "shape", "test": "run_contracts:pypsa.network.optimize:inputs.snapshots.shape"},
+            {"target": "inputs.solver_name", "scenario": "missing", "test": "run_contracts:pypsa.network.optimize:inputs.solver_name.missing"},
+            {"target": "inputs.solver_name", "scenario": "empty", "test": "run_contracts:pypsa.network.optimize:inputs.solver_name.empty"},
+            {"target": "inputs.solver_name", "scenario": "none", "test": "run_contracts:pypsa.network.optimize:inputs.solver_name.none"},
+            {"target": "inputs.solver_name", "scenario": "nan", "test": "run_contracts:pypsa.network.optimize:inputs.solver_name.nan"},
+            {"target": "inputs.solver_name", "scenario": "type", "test": "run_contracts:pypsa.network.optimize:inputs.solver_name.type"},
+            {"target": "inputs.solver_name", "scenario": "shape", "test": "run_contracts:pypsa.network.optimize:inputs.solver_name.shape"},
+            {"target": "inputs.threads", "scenario": "missing", "test": "run_contracts:pypsa.network.optimize:inputs.threads.missing"},
+            {"target": "inputs.threads", "scenario": "empty", "test": "run_contracts:pypsa.network.optimize:inputs.threads.empty"},
+            {"target": "inputs.threads", "scenario": "none", "test": "run_contracts:pypsa.network.optimize:inputs.threads.none"},
+            {"target": "inputs.threads", "scenario": "nan", "test": "run_contracts:pypsa.network.optimize:inputs.threads.nan"},
+            {"target": "inputs.threads", "scenario": "type", "test": "run_contracts:pypsa.network.optimize:inputs.threads.type"},
+            {"target": "inputs.threads", "scenario": "shape", "test": "run_contracts:pypsa.network.optimize:inputs.threads.shape"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pypsa.network.optimize:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "empty", "test": "run_contracts:pypsa.network.optimize:outputs.return.empty"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pypsa.network.optimize:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pypsa.network.optimize:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pypsa.network.optimize:outputs.return.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pypsa.network.set_snapshots",
@@ -48,7 +297,100 @@
       "example_ids": [
         "pypsa.two_bus.acpf",
         "pypsa.two_snapshot.dispatch"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pypsa.Network.set_snapshots",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "network whose time-dependent tables are indexed by snapshots",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "snapshots",
+            "type": "pandas.Index of unique labels for this workflow",
+            "shape": "one-dimensional ordered sequence",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "NoneType",
+            "shape": "not_applicable",
+            "units": "not_applicable",
+            "handling": {
+              "missing": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "empty": {"policy": "not_applicable", "behavior": "No independent value for this scenario."},
+              "none": {"policy": "accept", "behavior": "The return value is intentionally None. Read network state."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          },
+          {
+            "name": "network.snapshots",
+            "type": "pandas.Index",
+            "shape": "one label per snapshot",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Set snapshots before submitting time-series data. Keep input series aligned with the exact new labels and order.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe checked ordering and default objective weights. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.set_snapshots:interface.normal"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.set_snapshots:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.network.set_snapshots:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.network.set_snapshots:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.network.set_snapshots:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.network.set_snapshots:inputs.network.shape"},
+            {"target": "inputs.snapshots", "scenario": "missing", "test": "run_contracts:pypsa.network.set_snapshots:inputs.snapshots.missing"},
+            {"target": "inputs.snapshots", "scenario": "empty", "test": "run_contracts:pypsa.network.set_snapshots:inputs.snapshots.empty"},
+            {"target": "inputs.snapshots", "scenario": "none", "test": "run_contracts:pypsa.network.set_snapshots:inputs.snapshots.none"},
+            {"target": "inputs.snapshots", "scenario": "nan", "test": "run_contracts:pypsa.network.set_snapshots:inputs.snapshots.nan"},
+            {"target": "inputs.snapshots", "scenario": "type", "test": "run_contracts:pypsa.network.set_snapshots:inputs.snapshots.type"},
+            {"target": "inputs.snapshots", "scenario": "shape", "test": "run_contracts:pypsa.network.set_snapshots:inputs.snapshots.shape"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pypsa.network.set_snapshots:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pypsa.network.set_snapshots:outputs.return.type"},
+            {"target": "outputs.network.snapshots", "scenario": "missing", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.missing"},
+            {"target": "outputs.network.snapshots", "scenario": "empty", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.empty"},
+            {"target": "outputs.network.snapshots", "scenario": "none", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.none"},
+            {"target": "outputs.network.snapshots", "scenario": "nan", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.nan"},
+            {"target": "outputs.network.snapshots", "scenario": "type", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.type"},
+            {"target": "outputs.network.snapshots", "scenario": "shape", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.shape"}
+          ]
+        }
+      }
     },
     {
       "id": "pypsa.snapshot_weightings.objective",
@@ -63,7 +405,69 @@
       "symbol": "snapshot_weightings.objective",
       "example_ids": [
         "pypsa.two_snapshot.dispatch"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "network.snapshot_weightings[\"objective\"]",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "network with configured snapshots",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "objective",
+            "type": "numeric pandas.Series",
+            "shape": "one weight per snapshot, indexed by snapshot",
+            "units": "objective multiplier",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Reindex explicit weights to the complete snapshot index and reject non-finite entries. Replace the column with an indexed float Series for fractional weights instead of assigning floats in place to an integer column.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe checked default unit weights, float column replacement, and the resulting weighted objective. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.snapshot_weightings.objective:interface.normal"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.snapshot_weightings.objective:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.snapshot_weightings.objective:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.snapshot_weightings.objective:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.snapshot_weightings.objective:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.snapshot_weightings.objective:inputs.network.shape"},
+            {"target": "outputs.objective", "scenario": "missing", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.missing"},
+            {"target": "outputs.objective", "scenario": "empty", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.empty"},
+            {"target": "outputs.objective", "scenario": "none", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.none"},
+            {"target": "outputs.objective", "scenario": "nan", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.nan"},
+            {"target": "outputs.objective", "scenario": "type", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.type"},
+            {"target": "outputs.objective", "scenario": "shape", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.shape"},
+            {"target": "outputs.objective", "scenario": "units", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.units"}
+          ]
+        }
+      }
     },
     {
       "id": "pypsa.buses_t.v_mag_pu",
@@ -79,7 +483,69 @@
       "symbol": "buses_t.v_mag_pu",
       "example_ids": [
         "pypsa.two_bus.acpf"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "network.buses_t.v_mag_pu",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "network with matching bus or component IDs and converged nonlinear power flow",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "v_mag_pu",
+            "type": "numeric pandas.DataFrame",
+            "shape": "snapshot × bus name",
+            "units": "p.u.",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Reject empty or non-finite selected results and verify solver convergence for those snapshots and buses.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe confirmed the pre-solve table was empty and checked both solved voltages and axes. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.buses_t.v_mag_pu:interface.normal"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.buses_t.v_mag_pu:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.buses_t.v_mag_pu:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.buses_t.v_mag_pu:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.buses_t.v_mag_pu:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.buses_t.v_mag_pu:inputs.network.shape"},
+            {"target": "outputs.v_mag_pu", "scenario": "missing", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.missing"},
+            {"target": "outputs.v_mag_pu", "scenario": "empty", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.empty"},
+            {"target": "outputs.v_mag_pu", "scenario": "none", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.none"},
+            {"target": "outputs.v_mag_pu", "scenario": "nan", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.nan"},
+            {"target": "outputs.v_mag_pu", "scenario": "type", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.type"},
+            {"target": "outputs.v_mag_pu", "scenario": "shape", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.shape"},
+            {"target": "outputs.v_mag_pu", "scenario": "units", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.units"}
+          ]
+        }
+      }
     },
     {
       "id": "pypsa.generators_t.p",
@@ -95,7 +561,69 @@
       "symbol": "generators_t.p",
       "example_ids": [
         "pypsa.two_snapshot.dispatch"
-      ]
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "network.generators_t.p",
+        "environment": {
+          "runtime": "CPython 3.14.0 on Windows x64 (CPU)",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "scope": "Catalogued workflow only. Reject policies describe caller validation and result gates unless a native exception is named.",
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "network with matching bus or component IDs and optimal dispatch termination",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this value explicitly."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "not_applicable", "behavior": "No independent value for this scenario."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "p",
+            "type": "numeric pandas.DataFrame",
+            "shape": "snapshot × generator name",
+            "units": "MW (positive for generation in this workflow)",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Require this result after a successful solve."},
+              "empty": {"policy": "reject", "behavior": "An empty value is outside this workflow's input or result contract."},
+              "none": {"policy": "reject", "behavior": "None is outside this workflow's input or result contract."},
+              "nan": {"policy": "reject", "behavior": "Require finite submitted or selected values for this workflow."}
+            }
+          }
+        ],
+        "errors": "Check the selected labels and solver status. Missing dispatch cannot be interpreted as zero.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "The CPU probe checked exact 1 MW and 2 MW dispatch for the two snapshot labels. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.generators_t.p:interface.normal"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.generators_t.p:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.generators_t.p:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.generators_t.p:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.generators_t.p:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.generators_t.p:inputs.network.shape"},
+            {"target": "outputs.p", "scenario": "missing", "test": "run_contracts:pypsa.generators_t.p:outputs.p.missing"},
+            {"target": "outputs.p", "scenario": "empty", "test": "run_contracts:pypsa.generators_t.p:outputs.p.empty"},
+            {"target": "outputs.p", "scenario": "none", "test": "run_contracts:pypsa.generators_t.p:outputs.p.none"},
+            {"target": "outputs.p", "scenario": "nan", "test": "run_contracts:pypsa.generators_t.p:outputs.p.nan"},
+            {"target": "outputs.p", "scenario": "type", "test": "run_contracts:pypsa.generators_t.p:outputs.p.type"},
+            {"target": "outputs.p", "scenario": "shape", "test": "run_contracts:pypsa.generators_t.p:outputs.p.shape"},
+            {"target": "outputs.p", "scenario": "units", "test": "run_contracts:pypsa.generators_t.p:outputs.p.units"}
+          ]
+        }
+      }
     },
     {
       "id": "pypsa.workflow.power_flow_dispatch",

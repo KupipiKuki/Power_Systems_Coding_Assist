@@ -40,3 +40,13 @@ Example shape:
         raise RuntimeError("pandapower power flow did not converge")
 
 Confirm parameter and option requirements against the installed version before using this as a template.
+
+## I/O contracts
+
+Use `search_catalogs.py QUERY --detail` and read the version-matched `io_contract`
+for the requested API or result. Carry its type, axes, units, and separate rules
+for omitted, empty, None, and NaN values into generated code. A reject policy
+is a caller validation rule unless the record specifies a native exception.
+Check solver outcomes before using results. See the
+[CPU verification record](../../docs/validation/ncm_io_contract_cpu.md) for
+executed probes and outstanding contract checks.

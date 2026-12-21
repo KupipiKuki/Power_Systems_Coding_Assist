@@ -99,6 +99,24 @@
               "passed",
               "failed"
             ]
+          },
+          "io_contract": {
+            "type": "object",
+            "description": "Optional ncm-io/1 contract for the catalogued workflow.",
+            "required": [
+              "standard",
+              "interface",
+              "environment",
+              "inputs",
+              "outputs",
+              "errors",
+              "verification"
+            ],
+            "properties": {
+              "standard": {
+                "const": "ncm-io/1"
+              }
+            }
           }
         },
         "additionalProperties": true,
