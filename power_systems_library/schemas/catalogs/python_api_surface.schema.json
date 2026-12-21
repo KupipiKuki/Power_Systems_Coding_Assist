@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Versioned Python API source inventory",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "python-api-surface/1"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "symbol",
+          "symbol_type",
+          "platform",
+          "summary",
+          "version_scope",
+          "evidence_level",
+          "source_ids",
+          "documentation",
+          "source_match",
+          "implementation",
+          "behavior_verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "const": "api_surface"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "symbol_type": {
+            "enum": [
+              "function",
+              "method",
+              "class",
+              "attr",
+              "property"
+            ]
+          },
+          "platform": {
+            "enum": [
+              "pandapower",
+              "pypsa"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "version_scope": {
+            "type": "string"
+          },
+          "evidence_level": {
+            "const": "Official-versioned"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "documentation": {
+            "type": "string"
+          },
+          "source_match": {
+            "enum": [
+              "installed_export",
+              "documented_name",
+              "documentation_anchor",
+              "unresolved"
+            ]
+          },
+          "implementation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "behavior_verification": {
+            "enum": [
+              "not_covered_by_inventory",
+              "passed_scoped_contract"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

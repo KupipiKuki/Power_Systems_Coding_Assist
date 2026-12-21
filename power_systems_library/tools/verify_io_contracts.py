@@ -245,6 +245,12 @@ def pp_fixtures():
     assert connected == set() and unsupported == {30}
     assert unsupplied_buses(net, mg=None, slacks=None) == {30}
     assert math.isnan(net.res_bus.at[island, "vm_pu"])
+    switched = deepcopy(net)
+    switch = pp.create_switch(switched, source, branch, et="l", closed=False)
+    assert switched.switch.loc[switch, ["bus", "element", "et", "closed"]].tolist() == [source, branch, "l", False]
+    assert demand in unsupplied_buses(switched, respect_switches=True)
+    assert demand not in unsupplied_buses(switched, respect_switches=False)
+    default_switch = pp.create_switch(switched, demand, branch, et="l")
 
     def fixture(inputs, outputs, accepted=None):
         return Fixture(inputs, outputs, accepted or {})
@@ -256,6 +262,11 @@ def pp_fixtures():
         }
 
     return {
+        "pp.create_switch": fixture(unitless({
+            "net": switched, "bus": source, "element": branch, "et": "l", "closed": False,
+        }), unitless({"return": switch}), {
+            "inputs.closed": {"missing": lambda: bool(switched.switch.at[default_switch, "closed"])},
+        }),
         "pp.create_empty_network": fixture({
             **unitless({"name": "study", "add_stdtypes": True}),
             "f_hz": (net.f_hz, "Hz"), "sn_mva": (net.sn_mva, "MVA"),
@@ -337,6 +348,17 @@ def pypsa_fixtures():
         return net, snapshots, returned
 
     net, snapshots, returned = case()
+    added = pypsa.Network()
+    names = added.add("Bus", "annex", return_names=True, v_nom=33.0)
+    assert names.tolist() == ["annex"] and added.buses.at["annex", "v_nom"] == 33.0
+    assert added.add("Bus", "default-return", v_nom=20.0) is None
+    linear, _, _ = case()
+    lpf_return = linear.lpf(snapshots=snapshots[-1:], skip_pre=False)
+    assert lpf_return is None and math.isclose(linear.lines_t.p0.at["late", "branch"], 2.0)
+    full_linear, _, _ = case()
+    assert full_linear.lpf() is None
+    assert full_linear.lines_t.p0.index.equals(full_linear.snapshots)
+    assert full_linear.lines_t.p0["branch"].tolist() == [1.0, 2.0]
     defaults = net.snapshot_weightings.objective.copy()
     assert defaults.index.equals(net.snapshots) and defaults.tolist() == [1, 1]
     pf = net.pf(snapshots=snapshots, x_tol=1e-6)
@@ -376,6 +398,22 @@ def pypsa_fixtures():
         return result == ("ok", "optimal") and model.generators_t.p.index.equals(model.snapshots)
 
     return {
+        "pypsa.network.add": Fixture({
+            **unitless({"network": added, "class_name": "Bus", "name": "annex", "return_names": True}),
+            "v_nom": (33.0, "kV"),
+        }, unitless({"return": names}), {
+            "inputs.network": {"empty": lambda: pypsa.Network().add("Bus", "first", return_names=True, v_nom=10.0).tolist() == ["first"]},
+        }),
+        "pypsa.network.lpf": Fixture(unitless({
+            "network": linear, "snapshots": snapshots[-1:], "skip_pre": False,
+        }), {"return": (lpf_return, "not_applicable"), "lines_t.p0": (full_linear.lines_t.p0, "MW")}, {
+            "inputs.snapshots": {
+                "missing": lambda: full_linear.lines_t.p0["branch"].tolist() == [1.0, 2.0],
+                "none": lambda: full_linear.lpf(snapshots=None) is None and full_linear.lines_t.p0["branch"].tolist() == [1.0, 2.0],
+            },
+            "inputs.skip_pre": {"missing": lambda: full_linear.lines_t.p0["branch"].tolist() == [1.0, 2.0]},
+            "outputs.return": {"none": lambda: lpf_return is None},
+        }),
         "pypsa.network.pf": Fixture({
             **unitless({"network": net, "snapshots": snapshots}), "x_tol": (1e-6, "p.u. mismatch tolerance"),
         }, {

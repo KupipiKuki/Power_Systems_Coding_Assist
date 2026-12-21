@@ -108,3 +108,7 @@ The pandapower two-bus example has a development regression baseline for source 
 - Coverage is limited to the named example workflows and the recorded runtime versions.
 - MATLAB remains untested. MATPOWER runs may emit Octave cleanup diagnostics.
 - The distribution example covers a balanced radial feeder. Three-phase and protection studies remain outside the release scope.
+
+## Python API coverage extension
+
+The [API expansion](validation/python_api_expansion.md) adds versioned source inventories and executable Grid contract coverage. Expand behavioral coverage only with targeted fixtures and keep source-only rows labeled in the inventory.

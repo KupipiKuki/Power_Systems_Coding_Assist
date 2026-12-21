@@ -495,6 +495,24 @@
       "version_scope": "8.1",
       "accessed": "2026-12-15",
       "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pandapower-upstream-doc-inventory",
+      "title": "pandapower API inventory",
+      "publisher": "pandapower contributors",
+      "url": "https://pandapower.readthedocs.io/en/v3.5.6/objects.inv",
+      "version_scope": "3.5.6",
+      "accessed": "2026-12-20",
+      "evidence_level": "Official-versioned"
+    },
+    {
+      "id": "pypsa-upstream-doc-inventory",
+      "title": "PyPSA API inventory",
+      "publisher": "pypsa contributors",
+      "url": "https://docs.pypsa.org/v1.4.0/objects.inv",
+      "version_scope": "1.4.0",
+      "accessed": "2026-12-20",
+      "evidence_level": "Official-versioned"
     }
   ]
 }

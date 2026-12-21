@@ -31,7 +31,9 @@
     "pandapower_p2": "references/pandapower_p2.json",
     "pypsa_p3": "references/pypsa_p3.json",
     "core_p4": "references/core_p4.json",
-    "matpower_distribution": "references/matpower_distribution.json"
+    "matpower_distribution": "references/matpower_distribution.json",
+    "pandapower_api_surface": "references/pandapower_api_surface.json",
+    "pypsa_api_surface": "references/pypsa_api_surface.json"
   },
   "schemas": {
     "platforms": "schemas/records/platform.schema.json",
@@ -39,7 +41,9 @@
     "pandapower_p2": "schemas/catalogs/pandapower_p2.schema.json",
     "pypsa_p3": "schemas/catalogs/pypsa_p3.schema.json",
     "core_p4": "schemas/catalogs/core_p4.schema.json",
-    "matpower_distribution": "schemas/catalogs/matpower_p1.schema.json"
+    "matpower_distribution": "schemas/catalogs/matpower_p1.schema.json",
+    "pandapower_api_surface": "schemas/catalogs/python_api_surface.schema.json",
+    "pypsa_api_surface": "schemas/catalogs/python_api_surface.schema.json"
   },
   "validation": {
     "source_review": "Official docs and reference repository metadata inspected on 2026-12-14",
@@ -58,7 +62,9 @@
     "ncm_two_bus_fixture": "Development replay on Windows x64 CPython 3.14.0 with the pandapower 3.5.6 lock passed both registered pandapower baselines.",
     "release_0_1_1_python_replay": "Windows x64 CPython 3.14.0: 7/7 pandapower and PyPSA examples and 4/4 numerical baselines with the pinned dependency locks.",
     "audit_replay": "Fresh source copy on Windows x64 passed 11/11 examples and 5/5 baselines using verified dependency locks and GNU Octave 11.3.0. MATLAB remains pending for the home lab.",
-    "ncm_python_io_cpu": "All 14 NCM I/O contracts and 391 declared obligations passed on Windows CPU and WSL Bubblewrap with pinned pandapower and PyPSA dependencies. See docs/validation/ncm_io_contract_cpu.md."
+    "ncm_python_io_cpu": "All 14 NCM I/O contracts and 391 declared obligations passed on Windows CPU and WSL Bubblewrap with pinned pandapower and PyPSA dependencies. See docs/validation/ncm_io_contract_cpu.md.",
+    "python_api_inventory": "The pinned documentation and source cross-check indexed 403 pandapower and 681 PyPSA symbols. See docs/validation/python_api_expansion.md for remaining coverage and resolution gaps.",
+    "expanded_python_io_cpu": "17 scoped I/O contracts and 485 obligations passed on Windows CPU and WSL Bubblewrap. See docs/validation/python_api_expansion.md."
   },
   "known_gaps": [
     "Release scope is limited to the workflows and runtime versions in docs/release.md.",

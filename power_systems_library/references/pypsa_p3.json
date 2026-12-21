@@ -12,7 +12,7 @@
         "pypsa-pf-140"
       ],
       "symbol": "Network.pf",
-      "signature": "result = n.pf(snapshots=None, skip_pre=False, x_tol=1e-6, use_seed=False, distribute_slack=False, slack_weights='p_set')",
+      "signature": "pypsa.Network.pf(n: 'Network', snapshots: 'Sequence | None' = None, skip_pre: 'bool' = False, x_tol: 'float' = 1e-06, use_seed: 'bool' = False, distribute_slack: 'bool' = False, slack_weights: 'str' = 'p_set') -> 'Dict'",
       "example_ids": [
         "pypsa.two_bus.acpf"
       ],
@@ -108,7 +108,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe passed snapshots=None and checked three two-by-one tables with populated entries. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.pf:interface.normal"},
             {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.pf:inputs.network.missing"},
@@ -150,6 +150,17 @@
             {"target": "outputs.error", "scenario": "units", "test": "run_contracts:pypsa.network.pf:outputs.error.units"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pypsa",
+        "call": "result = n.pf(snapshots=labels)",
+        "guidance": "Run nonlinear AC on explicit snapshot labels or None for configured snapshots. Gate voltage reads on result['converged'] for the selected snapshots and subnetworks."
+      },
+      "api_reference": {
+        "qualified_name": "pypsa.Network.pf",
+        "documentation": "https://docs.pypsa.org/v1.4.0/api/networks/power-flow/#pypsa.network.power_flow.NetworkPowerFlowMixin.pf",
+        "source": "https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/network/power_flow.py#L887",
+        "tagged_signature": "pf(n: Network, snapshots: Sequence | None=None, skip_pre: bool=False, x_tol: float=1e-06, use_seed: bool=False, distribute_slack: bool=False, slack_weights: str='p_set') -> Dict"
       }
     },
     {
@@ -163,7 +174,7 @@
         "pypsa-optimize-140"
       ],
       "symbol": "Network.optimize",
-      "signature": "status, condition = n.optimize(snapshots=None, solver_name='highs', ...) [call pattern]",
+      "signature": "pypsa.Network.optimize(snapshots: 'Sequence | None' = None, multi_investment_periods: 'bool' = False, transmission_losses: 'bool | int | dict' = False, linearized_unit_commitment: 'bool' = False, model_kwargs: 'dict | None' = None, extra_functionality: 'Callable | None' = None, assign_all_duals: 'bool' = False, solver_name: 'str | None' = None, solver_options: 'dict | None' = None, log_to_console: 'bool | None' = None, compute_infeasibilities: 'bool' = False, include_objective_constant: 'bool | None' = None, committable_big_m: 'float | None' = None, meshed_thresholds: 'Sequence[int] | None' = None, piecewise_options: 'list[PiecewiseOptions | dict] | None' = None, cycle_basis_method: 'str' = 'bfs-refined', **kwargs: 'Any') -> 'tuple[str, str]'",
       "example_ids": [
         "pypsa.two_snapshot.dispatch"
       ],
@@ -247,7 +258,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe verified the exact ('ok', 'optimal') tuple and a weighted objective of 100 with HiGHS. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.optimize:interface.normal"},
             {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.optimize:inputs.network.missing"},
@@ -280,6 +291,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pypsa.network.optimize:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pypsa",
+        "call": "status, condition = n.optimize(solver_name='highs', threads=1)",
+        "guidance": "Gate on ('ok', 'optimal') before reading generator MW or objective. The Network call is optimize, and generator results are in n.generators_t.p."
+      },
+      "api_reference": {
+        "qualified_name": "pypsa.Network.optimize",
+        "documentation": "https://docs.pypsa.org/v1.4.0/api/networks/network/#pypsa.Network.optimize",
+        "source": "https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/optimization/optimize.py#L535",
+        "tagged_signature": "__call__(self, snapshots: Sequence | None=None, multi_investment_periods: bool=False, transmission_losses: bool | int | dict=False, linearized_unit_commitment: bool=False, model_kwargs: dict | None=None, extra_functionality: Callable | None=None, assign_all_duals: bool=False, solver_name: str | None=None, solver_options: dict | None=None, log_to_console: bool | None=None, compute_infeasibilities: bool=False, include_objective_constant: bool | None=None, committable_big_m: float | None=None, meshed_thresholds: Sequence[int] | None=None, piecewise_options: list[PiecewiseOptions | dict] | None=None, cycle_basis_method: str='bfs-refined', **kwargs: Any) -> tuple[str, str]"
       }
     },
     {
@@ -293,7 +315,7 @@
         "pypsa-index-140"
       ],
       "symbol": "Network.set_snapshots",
-      "signature": "n.set_snapshots(snapshots, ...) [call pattern]",
+      "signature": "pypsa.Network.set_snapshots(self, snapshots: 'Sequence', default_snapshot_weightings: 'float' = 1.0, weightings_from_timedelta: 'bool' = False) -> 'None'",
       "example_ids": [
         "pypsa.two_bus.acpf",
         "pypsa.two_snapshot.dispatch"
@@ -366,7 +388,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe checked ordering and default objective weights. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.set_snapshots:interface.normal"},
             {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.set_snapshots:inputs.network.missing"},
@@ -390,6 +412,17 @@
             {"target": "outputs.network.snapshots", "scenario": "shape", "test": "run_contracts:pypsa.network.set_snapshots:outputs.network.snapshots.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pypsa",
+        "call": "n.set_snapshots(pd.Index(labels))",
+        "guidance": "Set unique, ordered, non-null labels before time series. The call returns None. Read back n.snapshots and align series by those labels."
+      },
+      "api_reference": {
+        "qualified_name": "pypsa.Network.set_snapshots",
+        "documentation": "https://docs.pypsa.org/v1.4.0/api/networks/indexing/#pypsa.network.index.NetworkIndexMixin.set_snapshots",
+        "source": "https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/network/index.py#L48",
+        "tagged_signature": "set_snapshots(self, snapshots: Sequence, default_snapshot_weightings: float=1.0, weightings_from_timedelta: bool=False) -> None"
       }
     },
     {
@@ -450,7 +483,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe checked default unit weights, float column replacement, and the resulting weighted objective. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.snapshot_weightings.objective:interface.normal"},
             {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.snapshot_weightings.objective:inputs.network.missing"},
@@ -467,6 +500,11 @@
             {"target": "outputs.objective", "scenario": "units", "test": "run_contracts:pypsa.snapshot_weightings.objective:outputs.objective.units"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandas as pd",
+        "call": "n.snapshot_weightings['objective'] = pd.Series(weights, index=n.snapshots, dtype=float)",
+        "guidance": "An objective multiplier applies per snapshot. Align by the complete snapshot index. Replace the column with a float Series to retain fractional weights."
       }
     },
     {
@@ -528,7 +566,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe confirmed the pre-solve table was empty and checked both solved voltages and axes. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.buses_t.v_mag_pu:interface.normal"},
             {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.buses_t.v_mag_pu:inputs.network.missing"},
@@ -545,6 +583,11 @@
             {"target": "outputs.v_mag_pu", "scenario": "units", "test": "run_contracts:pypsa.buses_t.v_mag_pu:outputs.v_mag_pu.units"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "",
+        "call": "value = n.buses_t.v_mag_pu.at[snapshot, bus]",
+        "guidance": "Snapshot and bus axes are labels. Read after nonlinear convergence and keep a missing or NaN value separate from zero."
       }
     },
     {
@@ -606,7 +649,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe checked exact 1 MW and 2 MW dispatch for the two snapshot labels. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.generators_t.p:interface.normal"},
             {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.generators_t.p:inputs.network.missing"},
@@ -623,6 +666,11 @@
             {"target": "outputs.p", "scenario": "units", "test": "run_contracts:pypsa.generators_t.p:outputs.p.units"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "",
+        "call": "values = n.generators_t.p.loc[snapshot_labels, generator]",
+        "guidance": "Read solved MW after optimal termination. Select by labels in requested order. A missing value differs from a real zero dispatch."
       }
     },
     {
@@ -695,6 +743,302 @@
       ],
       "execution_status": "passed",
       "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
+    },
+    {
+      "id": "pypsa.network.add",
+      "kind": "api",
+      "platform": "PyPSA",
+      "symbol": "pypsa.Network.add",
+      "summary": "Use a component class name and valid attributes. For the singleton Bus workflow, return_names=True returns a pandas Index and omission returns None.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-upstream-doc-inventory"
+      ],
+      "example_ids": [
+        "pypsa.two_bus.acpf"
+      ],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pypsa.Network.add",
+        "scope": "Singleton Bus addition with return_names=True and explicit positive nominal kV. Rejections are caller checks.",
+        "environment": {
+          "runtime": "CPython 3.14 on Windows x64 or Ubuntu WSL CPU",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "network with configured snapshots",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "accept", "behavior": "Adding the first bus to an empty network is valid."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."}
+            }
+          },
+          {
+            "name": "class_name",
+            "type": "str literal Bus",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "name",
+            "type": "str unique bus label",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "return_names",
+            "type": "bool",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "v_nom",
+            "type": "finite real number",
+            "shape": "scalar",
+            "units": "kV",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "pandas.Index",
+            "shape": "one-dimensional index of one bus label",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          }
+        ],
+        "errors": "Use a unique label and check the returned names. Omitting return_names is outside this profile and returns None for the singleton example.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.add:interface.normal"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.network.add:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.add:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.network.add:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.network.add:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.network.add:inputs.network.shape"},
+            {"target": "inputs.class_name", "scenario": "type", "test": "run_contracts:pypsa.network.add:inputs.class_name.type"},
+            {"target": "inputs.class_name", "scenario": "missing", "test": "run_contracts:pypsa.network.add:inputs.class_name.missing"},
+            {"target": "inputs.class_name", "scenario": "empty", "test": "run_contracts:pypsa.network.add:inputs.class_name.empty"},
+            {"target": "inputs.class_name", "scenario": "none", "test": "run_contracts:pypsa.network.add:inputs.class_name.none"},
+            {"target": "inputs.class_name", "scenario": "nan", "test": "run_contracts:pypsa.network.add:inputs.class_name.nan"},
+            {"target": "inputs.class_name", "scenario": "shape", "test": "run_contracts:pypsa.network.add:inputs.class_name.shape"},
+            {"target": "inputs.name", "scenario": "type", "test": "run_contracts:pypsa.network.add:inputs.name.type"},
+            {"target": "inputs.name", "scenario": "missing", "test": "run_contracts:pypsa.network.add:inputs.name.missing"},
+            {"target": "inputs.name", "scenario": "empty", "test": "run_contracts:pypsa.network.add:inputs.name.empty"},
+            {"target": "inputs.name", "scenario": "none", "test": "run_contracts:pypsa.network.add:inputs.name.none"},
+            {"target": "inputs.name", "scenario": "nan", "test": "run_contracts:pypsa.network.add:inputs.name.nan"},
+            {"target": "inputs.name", "scenario": "shape", "test": "run_contracts:pypsa.network.add:inputs.name.shape"},
+            {"target": "inputs.return_names", "scenario": "type", "test": "run_contracts:pypsa.network.add:inputs.return_names.type"},
+            {"target": "inputs.return_names", "scenario": "missing", "test": "run_contracts:pypsa.network.add:inputs.return_names.missing"},
+            {"target": "inputs.return_names", "scenario": "none", "test": "run_contracts:pypsa.network.add:inputs.return_names.none"},
+            {"target": "inputs.return_names", "scenario": "nan", "test": "run_contracts:pypsa.network.add:inputs.return_names.nan"},
+            {"target": "inputs.return_names", "scenario": "shape", "test": "run_contracts:pypsa.network.add:inputs.return_names.shape"},
+            {"target": "inputs.v_nom", "scenario": "type", "test": "run_contracts:pypsa.network.add:inputs.v_nom.type"},
+            {"target": "inputs.v_nom", "scenario": "missing", "test": "run_contracts:pypsa.network.add:inputs.v_nom.missing"},
+            {"target": "inputs.v_nom", "scenario": "empty", "test": "run_contracts:pypsa.network.add:inputs.v_nom.empty"},
+            {"target": "inputs.v_nom", "scenario": "none", "test": "run_contracts:pypsa.network.add:inputs.v_nom.none"},
+            {"target": "inputs.v_nom", "scenario": "nan", "test": "run_contracts:pypsa.network.add:inputs.v_nom.nan"},
+            {"target": "inputs.v_nom", "scenario": "shape", "test": "run_contracts:pypsa.network.add:inputs.v_nom.shape"},
+            {"target": "inputs.v_nom", "scenario": "units", "test": "run_contracts:pypsa.network.add:inputs.v_nom.units"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pypsa.network.add:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pypsa.network.add:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "empty", "test": "run_contracts:pypsa.network.add:outputs.return.empty"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pypsa.network.add:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "nan", "test": "run_contracts:pypsa.network.add:outputs.return.nan"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pypsa.network.add:outputs.return.shape"}
+          ]
+        }
+      },
+      "usage_note": {
+        "import": "import pypsa",
+        "call": "ids = n.add('Bus', label, v_nom=nominal_kv, return_names=True)",
+        "guidance": "Use a component class name and valid attributes. For the singleton Bus workflow, return_names=True returns a pandas Index and omission returns None."
+      },
+      "api_reference": {
+        "qualified_name": "pypsa.Network.add",
+        "documentation": "https://docs.pypsa.org/v1.4.0/api/networks/transform/#pypsa.network.transform.NetworkTransformMixin.add",
+        "source": "https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/network/transform.py#L116",
+        "tagged_signature": "add(self, class_name: str, name: str | int | Sequence[int | str], suffix: str | Sequence[str]='', overwrite: bool=False, return_names: bool | None=None, **kwargs: Any) -> pd.Index | None"
+      },
+      "signature": "pypsa.Network.add(self, class_name: 'str', name: 'str | int | Sequence[int | str]', suffix: 'str | Sequence[str]' = '', overwrite: 'bool' = False, return_names: 'bool | None' = None, **kwargs: 'Any') -> 'pd.Index | None'"
+    },
+    {
+      "id": "pypsa.network.lpf",
+      "kind": "api",
+      "platform": "PyPSA",
+      "symbol": "pypsa.Network.lpf",
+      "summary": "Runs linear power flow, returns None, and writes result tables. Read selected rows of n.lines_t.p0 for branch MW. Use pf for nonlinear AC.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pypsa-upstream-doc-inventory"
+      ],
+      "example_ids": [],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pypsa.Network.lpf",
+        "scope": "Linear AC flow with a valid reference and labeled branch result. Rejections are caller checks.",
+        "environment": {
+          "runtime": "CPython 3.14 on Windows x64 or Ubuntu WSL CPU",
+          "dependencies": {
+            "pypsa": "1.4.0",
+            "pandas": "3.1.2",
+            "highspy": "1.16.1"
+          }
+        },
+        "inputs": [
+          {
+            "name": "network",
+            "type": "pypsa.Network",
+            "shape": "configured snapshots and a linear AC network with slack",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."}
+            }
+          },
+          {
+            "name": "snapshots",
+            "type": "pandas.Index of configured labels",
+            "shape": "one-dimensional ordered subset",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Use configured snapshots."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "accept", "behavior": "Use configured snapshots."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "skip_pre",
+            "type": "bool",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Default is False."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "NoneType",
+            "shape": "not_applicable",
+            "units": "not_applicable",
+            "handling": {
+              "missing": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "accept", "behavior": "Reads use the result tables."},
+              "nan": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."}
+            }
+          },
+          {
+            "name": "lines_t.p0",
+            "type": "numeric pandas.DataFrame",
+            "shape": "snapshot × line",
+            "units": "MW",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          }
+        ],
+        "errors": "Read only solved snapshot rows and verify labels. A zero outside the selected subset is not a solved flow.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pypsa-api-expansion-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pypsa.network.lpf:interface.normal"},
+            {"target": "inputs.network", "scenario": "type", "test": "run_contracts:pypsa.network.lpf:inputs.network.type"},
+            {"target": "inputs.network", "scenario": "missing", "test": "run_contracts:pypsa.network.lpf:inputs.network.missing"},
+            {"target": "inputs.network", "scenario": "empty", "test": "run_contracts:pypsa.network.lpf:inputs.network.empty"},
+            {"target": "inputs.network", "scenario": "none", "test": "run_contracts:pypsa.network.lpf:inputs.network.none"},
+            {"target": "inputs.network", "scenario": "shape", "test": "run_contracts:pypsa.network.lpf:inputs.network.shape"},
+            {"target": "inputs.snapshots", "scenario": "type", "test": "run_contracts:pypsa.network.lpf:inputs.snapshots.type"},
+            {"target": "inputs.snapshots", "scenario": "missing", "test": "run_contracts:pypsa.network.lpf:inputs.snapshots.missing"},
+            {"target": "inputs.snapshots", "scenario": "empty", "test": "run_contracts:pypsa.network.lpf:inputs.snapshots.empty"},
+            {"target": "inputs.snapshots", "scenario": "none", "test": "run_contracts:pypsa.network.lpf:inputs.snapshots.none"},
+            {"target": "inputs.snapshots", "scenario": "nan", "test": "run_contracts:pypsa.network.lpf:inputs.snapshots.nan"},
+            {"target": "inputs.snapshots", "scenario": "shape", "test": "run_contracts:pypsa.network.lpf:inputs.snapshots.shape"},
+            {"target": "inputs.skip_pre", "scenario": "type", "test": "run_contracts:pypsa.network.lpf:inputs.skip_pre.type"},
+            {"target": "inputs.skip_pre", "scenario": "missing", "test": "run_contracts:pypsa.network.lpf:inputs.skip_pre.missing"},
+            {"target": "inputs.skip_pre", "scenario": "none", "test": "run_contracts:pypsa.network.lpf:inputs.skip_pre.none"},
+            {"target": "inputs.skip_pre", "scenario": "nan", "test": "run_contracts:pypsa.network.lpf:inputs.skip_pre.nan"},
+            {"target": "inputs.skip_pre", "scenario": "shape", "test": "run_contracts:pypsa.network.lpf:inputs.skip_pre.shape"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pypsa.network.lpf:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pypsa.network.lpf:outputs.return.none"},
+            {"target": "outputs.lines_t.p0", "scenario": "type", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.type"},
+            {"target": "outputs.lines_t.p0", "scenario": "missing", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.missing"},
+            {"target": "outputs.lines_t.p0", "scenario": "empty", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.empty"},
+            {"target": "outputs.lines_t.p0", "scenario": "none", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.none"},
+            {"target": "outputs.lines_t.p0", "scenario": "nan", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.nan"},
+            {"target": "outputs.lines_t.p0", "scenario": "shape", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.shape"},
+            {"target": "outputs.lines_t.p0", "scenario": "units", "test": "run_contracts:pypsa.network.lpf:outputs.lines_t.p0.units"}
+          ]
+        }
+      },
+      "usage_note": {
+        "import": "import pypsa",
+        "call": "n.lpf(snapshots=labels)",
+        "guidance": "Runs linear power flow, returns None, and writes result tables. Read selected rows of n.lines_t.p0 for branch MW. Use pf for nonlinear AC."
+      },
+      "api_reference": {
+        "qualified_name": "pypsa.Network.lpf",
+        "documentation": "https://docs.pypsa.org/v1.4.0/api/networks/power-flow/#pypsa.network.power_flow.NetworkPowerFlowMixin.lpf",
+        "source": "https://github.com/PyPSA/PyPSA/blob/6c45594596cbc5612511ee9202a9e269e5001d88/pypsa/network/power_flow.py#L867",
+        "tagged_signature": "lpf(n: Network, snapshots: Sequence | None=None, skip_pre: bool=False) -> None"
+      },
+      "signature": "pypsa.Network.lpf(n: 'Network', snapshots: 'Sequence | None' = None, skip_pre: 'bool' = False) -> 'None'"
     }
   ]
 }

@@ -12,7 +12,7 @@
         "pandapower-empty-356"
       ],
       "symbol": "create_empty_network",
-      "signature": "create_empty_network(name='', f_hz=50.0, sn_mva=1, add_stdtypes=True)",
+      "signature": "pandapower.create_empty_network(name: 'str' = '', f_hz: 'float' = 50.0, sn_mva: 'float' = 1, add_stdtypes: 'bool' = True) -> 'pandapowerNet'",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -95,7 +95,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe confirmed 60 Hz, 10 MVA, and an initially empty bus table. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_empty_network:interface.normal"},
             {"target": "inputs.f_hz", "scenario": "missing", "test": "run_contracts:pp.create_empty_network:inputs.f_hz.missing"},
@@ -130,6 +130,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_empty_network:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "net = pp.create_empty_network(f_hz=50.0, sn_mva=1.0)",
+        "guidance": "Build tables on the returned pandapowerNet. Frequency is Hz and base power is MVA."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.create_empty_network",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/elements/empty_network.html",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/create/network_create.py#L18",
+        "tagged_signature": "create_empty_network(name: str='', f_hz: float=50.0, sn_mva: float=1, add_stdtypes: bool=True) -> pandapowerNet"
       }
     },
     {
@@ -143,7 +154,7 @@
         "pandapower-bus-356"
       ],
       "symbol": "create_bus",
-      "signature": "create_bus(net, vn_kv, name=None, index=None, ...)",
+      "signature": "pandapower.create_bus(net: 'pandapowerNet', vn_kv: 'float', name: 'str | None' = None, index: 'Int | None' = None, geodata: 'tuple[float, float] | None' = None, type: 'BusType' = 'b', zone: 'str | None' = None, in_service: 'bool' = True, max_vm_pu: 'float' = nan, min_vm_pu: 'float' = nan, coords: 'list[list[float]] | None' = None, **kwargs) -> 'Int'",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -226,7 +237,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe created explicit and automatic integer IDs and checked nominal kV. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_bus:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_bus:inputs.net.missing"},
@@ -259,6 +270,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_bus:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "bus_id = pp.create_bus(net, vn_kv=20.0)",
+        "guidance": "Use the returned integer bus ID for subsequent element creation. Nominal voltage is kV."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.create_bus",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/elements/bus.html",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/create/bus_create.py#L67",
+        "tagged_signature": "create_bus(net: pandapowerNet, vn_kv: float, name: str | None=None, index: Int | None=None, geodata: tuple[float, float] | None=None, type: BusType='b', zone: str | None=None, in_service: bool=True, max_vm_pu: float=nan, min_vm_pu: float=nan, coords: list[list[float]] | None=None, **kwargs) -> Int"
       }
     },
     {
@@ -272,7 +294,7 @@
         "pandapower-external-grid-356"
       ],
       "symbol": "create_ext_grid",
-      "signature": "create_ext_grid(net, bus, vm_pu=1.0, va_degree=0.0, ...)",
+      "signature": "pandapower.create_ext_grid(net: 'pandapowerNet', bus: 'Int', vm_pu: 'float' = 1.0, va_degree: 'float' = 0.0, name: 'str | None' = None, in_service: 'bool' = True, s_sc_max_mva: 'float' = nan, s_sc_min_mva: 'float' = nan, rx_max: 'float' = nan, rx_min: 'float' = nan, max_p_mw: 'float' = nan, min_p_mw: 'float' = nan, max_q_mvar: 'float' = nan, min_q_mvar: 'float' = nan, index: 'Int | None' = None, r0x0_max: 'float' = nan, x0x_max: 'float' = nan, controllable: 'bool | float' = nan, slack_weight: 'float' = 1.0, **kwargs) -> 'Int'",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -367,7 +389,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe checked the stored 1.0 p.u. and 0-degree setpoints. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_ext_grid:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_ext_grid:inputs.net.missing"},
@@ -406,6 +428,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_ext_grid:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "element_id = pp.create_ext_grid(net, bus=bus_id, vm_pu=1.0, va_degree=0.0)",
+        "guidance": "Pass an existing bus ID. Convert an angle in radians to degrees before calling. Read the integer element ID from the return value."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.create_ext_grid",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/elements/ext_grid.html",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/create/ext_grid_create.py#L24",
+        "tagged_signature": "create_ext_grid(net: pandapowerNet, bus: Int, vm_pu: float=1.0, va_degree: float=0.0, name: str | None=None, in_service: bool=True, s_sc_max_mva: float=nan, s_sc_min_mva: float=nan, rx_max: float=nan, rx_min: float=nan, max_p_mw: float=nan, min_p_mw: float=nan, max_q_mvar: float=nan, min_q_mvar: float=nan, index: Int | None=None, r0x0_max: float=nan, x0x_max: float=nan, controllable: bool | float=nan, slack_weight: float=1.0, **kwargs) -> Int"
       }
     },
     {
@@ -419,7 +452,7 @@
         "pandapower-line-356"
       ],
       "symbol": "create_line_from_parameters",
-      "signature": "create_line_from_parameters(net, from_bus, to_bus, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km, max_i_ka, ...)",
+      "signature": "pandapower.create_line_from_parameters(net: 'pandapowerNet', from_bus: 'Int', to_bus: 'Int', length_km: 'float', r_ohm_per_km: 'float', x_ohm_per_km: 'float', c_nf_per_km: 'float', max_i_ka: 'float', name: 'str | None' = None, index: 'Int | None' = None, type: 'LineType | None' = None, geodata: 'Iterable[tuple[float, float]] | None' = None, in_service: 'bool' = True, df: 'float' = 1.0, parallel: 'int' = 1, g_us_per_km: 'float' = 0.0, max_loading_percent: 'float' = nan, alpha: 'float' = nan, temperature_degree_celsius: 'float' = nan, r0_ohm_per_km: 'float' = nan, x0_ohm_per_km: 'float' = nan, c0_nf_per_km: 'float' = nan, g0_us_per_km: 'float' = 0, endtemp_degree: 'float' = nan, **kwargs) -> 'Int'",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -562,7 +595,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe checked the integer row ID and each stored line value in its named column. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_line_from_parameters:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_line_from_parameters:inputs.net.missing"},
@@ -627,6 +660,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_line_from_parameters:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "element_id = pp.create_line_from_parameters(net, bus_a, bus_b, length_km, r_ohm_per_km, x_ohm_per_km, c_nf_per_km, max_i_ka)",
+        "guidance": "Use kilometres, ohms/km, nF/km, and kA in that order. Convert amperes to kA and retain the integer row ID."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.create_line_from_parameters",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/elements/line.html#pandapower.create_line_from_parameters",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/create/line_create.py#L536",
+        "tagged_signature": "create_line_from_parameters(net: pandapowerNet, from_bus: Int, to_bus: Int, length_km: float, r_ohm_per_km: float, x_ohm_per_km: float, c_nf_per_km: float, max_i_ka: float, name: str | None=None, index: Int | None=None, type: LineType | None=None, geodata: Iterable[tuple[float, float]] | None=None, in_service: bool=True, df: float=1.0, parallel: int=1, g_us_per_km: float=0.0, max_loading_percent: float=nan, alpha: float=nan, temperature_degree_celsius: float=nan, r0_ohm_per_km: float=nan, x0_ohm_per_km: float=nan, c0_nf_per_km: float=nan, g0_us_per_km: float=0, endtemp_degree: float=nan, **kwargs) -> Int"
       }
     },
     {
@@ -640,7 +684,7 @@
         "pandapower-load-356"
       ],
       "symbol": "create_load",
-      "signature": "create_load(net, bus, p_mw, q_mvar=0, ...)",
+      "signature": "pandapower.create_load(net: 'pandapowerNet', bus: 'Int', p_mw: 'float', q_mvar: 'float' = 0, const_z_p_percent: 'float' = 0, const_i_p_percent: 'float' = 0, const_z_q_percent: 'float' = 0, const_i_q_percent: 'float' = 0, sn_mva: 'float' = nan, name: 'str | None' = None, scaling: 'float' = 1.0, index: 'Int | None' = None, in_service: 'bool' = True, type: 'WyeDeltaType' = 'wye', max_p_mw: 'float' = nan, min_p_mw: 'float' = nan, max_q_mvar: 'float' = nan, min_q_mvar: 'float' = nan, controllable: 'bool | float' = nan, **kwargs) -> 'Int'",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -747,7 +791,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe checked positive 1 MW demand, the default 0 MVAr, and the optional NaN rating. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_load:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_load:inputs.net.missing"},
@@ -793,6 +837,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_load:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "element_id = pp.create_load(net, bus=bus_id, p_mw=active_mw, q_mvar=reactive_mvar)",
+        "guidance": "Positive MW is demand. Validate finite setpoints before mutation. Optional sn_mva uses NaN when unspecified. Use the returned integer row ID."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.create_load",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/elements/load.html",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/create/load_create.py#L31",
+        "tagged_signature": "create_load(net: pandapowerNet, bus: Int, p_mw: float, q_mvar: float=0, const_z_p_percent: float=0, const_i_p_percent: float=0, const_z_q_percent: float=0, const_i_q_percent: float=0, sn_mva: float=nan, name: str | None=None, scaling: float=1.0, index: Int | None=None, in_service: bool=True, type: WyeDeltaType='wye', max_p_mw: float=nan, min_p_mw: float=nan, max_q_mvar: float=nan, min_q_mvar: float=nan, controllable: bool | float=nan, **kwargs) -> Int"
       }
     },
     {
@@ -806,7 +861,7 @@
         "pandapower-runpf-356"
       ],
       "symbol": "runpp",
-      "signature": "runpp(net, algorithm='nr', ...)",
+      "signature": "pandapower.runpp(net, algorithm='nr', calculate_voltage_angles=True, init='auto', max_iteration='auto', tolerance_mva=1e-08, trafo_model='t', trafo_loading='current', enforce_p_lims=False, enforce_q_lims=False, check_connectivity=True, voltage_depend_loads=True, consider_line_temperature=False, run_control=False, distributed_slack=False, tdpf=False, tdpf_delay_s=None, **kwargs)",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -901,7 +956,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe observed a None return and true convergence for a supplied feeder. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.runpp:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.runpp:inputs.net.missing"},
@@ -933,6 +988,17 @@
             {"target": "outputs.net.converged", "scenario": "shape", "test": "run_contracts:pp.runpp:outputs.net.converged.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "pp.runpp(net, algorithm='nr', check_connectivity=True, numba=False)",
+        "guidance": "The module-level call mutates net and returns None. Check net.converged, then select labeled net.res_bus rows. Unavailable bus voltage can be NaN."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.runpp",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/powerflow/run.html",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/run.py#L68",
+        "tagged_signature": "runpp(net, algorithm='nr', calculate_voltage_angles=True, init='auto', max_iteration='auto', tolerance_mva=1e-08, trafo_model='t', trafo_loading='current', enforce_p_lims=False, enforce_q_lims=False, check_connectivity=True, voltage_depend_loads=True, consider_line_temperature=False, run_control=False, distributed_slack=False, tdpf=False, tdpf_delay_s=None, **kwargs)"
       }
     },
     {
@@ -946,7 +1012,7 @@
         "pandapower-topology-356"
       ],
       "symbol": "unsupplied_buses",
-      "signature": "unsupplied_buses(net, mg=None, slacks=None, respect_switches=True)",
+      "signature": "pandapower.topology.unsupplied_buses(net, mg=None, slacks=None, respect_switches=True)",
       "example_ids": [
         "pp.two_bus.acpf"
       ],
@@ -1029,7 +1095,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe got an empty set for the connected feeder and {30} after adding an in-service island. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.unsupplied_buses:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.unsupplied_buses:inputs.net.missing"},
@@ -1059,6 +1125,17 @@
             {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.unsupplied_buses:outputs.return.shape"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "from pandapower.topology import unsupplied_buses",
+        "call": "bus_ids = unsupplied_buses(net, respect_switches=True)",
+        "guidance": "Returns an unordered set of unsupplied in-service bus IDs. Sort if an ordered list is required. An empty set is valid."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.topology.unsupplied_buses",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/topology/searches.html#pandapower.topology.unsupplied_buses",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/topology/graph_searches.py#L111",
+        "tagged_signature": "unsupplied_buses(net, mg=None, slacks=None, respect_switches=True)"
       }
     },
     {
@@ -1118,7 +1195,7 @@
         "verification": {
           "status": "passed",
           "verifier": "power_systems_library/tools/verify_io_contracts.py",
-          "evidence": "The CPU probe saw empty pre-solve results, finite supplied voltages, and NaN for the island. All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-io-receipt.json.",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
           "checks": [
             {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.result.bus.vm:interface.normal"},
             {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.result.bus.vm:inputs.net.missing"},
@@ -1135,6 +1212,11 @@
             {"target": "outputs.vm_pu", "scenario": "units", "test": "run_contracts:pp.result.bus.vm:outputs.vm_pu.units"}
           ]
         }
+      },
+      "usage_note": {
+        "import": "",
+        "call": "values = net.res_bus.loc[bus_ids, 'vm_pu']",
+        "guidance": "Index by bus label. Check an empty result table before reading and preserve NaN as unavailable for unsupplied buses."
       }
     },
     {
@@ -1179,6 +1261,159 @@
       ],
       "execution_status": "passed",
       "validation_report": "docs/validation/p2_pandapower_two_bus.md"
+    },
+    {
+      "id": "pp.create_switch",
+      "kind": "api",
+      "platform": "pandapower",
+      "symbol": "pandapower.create_switch",
+      "summary": "For a line switch, et='l' and element is a line ID. The default is closed. Open switches change connectivity.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Official-versioned",
+      "source_ids": [
+        "pandapower-upstream-doc-inventory"
+      ],
+      "example_ids": [],
+      "io_contract": {
+        "standard": "ncm-io/1",
+        "interface": "pandapower.create_switch",
+        "scope": "Line switches with et='l' on an existing line. Rejections are caller checks.",
+        "environment": {
+          "runtime": "CPython 3.14 on Windows x64 or Ubuntu WSL CPU",
+          "dependencies": {
+            "pandapower": "3.5.6",
+            "pandas": "2.3.3"
+          }
+        },
+        "inputs": [
+          {
+            "name": "net",
+            "type": "pandapowerNet",
+            "shape": "network with labeled element/result tables",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."}
+            }
+          },
+          {
+            "name": "bus",
+            "type": "integer bus ID",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "element",
+            "type": "integer line ID",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "et",
+            "type": "str literal l",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          },
+          {
+            "name": "closed",
+            "type": "bool",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "accept", "behavior": "Default is True."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "return",
+            "type": "integer switch index",
+            "shape": "scalar",
+            "units": "unitless",
+            "handling": {
+              "missing": {"policy": "reject", "behavior": "Supply this required input or result."},
+              "empty": {"policy": "not_applicable", "behavior": "The scenario has no independent value for this port."},
+              "none": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."},
+              "nan": {"policy": "reject", "behavior": "Reject this value at the study boundary before using the package result or argument."}
+            }
+          }
+        ],
+        "errors": "Use an existing endpoint bus and line. Check topology with respect_switches=True.",
+        "verification": {
+          "status": "passed",
+          "verifier": "power_systems_library/tools/verify_io_contracts.py",
+          "evidence": "All declared checks passed on Windows CPU and WSL Bubblewrap. See docs/validation/pandapower-api-expansion-receipt.json.",
+          "checks": [
+            {"target": "interface", "scenario": "normal", "test": "run_contracts:pp.create_switch:interface.normal"},
+            {"target": "inputs.net", "scenario": "type", "test": "run_contracts:pp.create_switch:inputs.net.type"},
+            {"target": "inputs.net", "scenario": "missing", "test": "run_contracts:pp.create_switch:inputs.net.missing"},
+            {"target": "inputs.net", "scenario": "empty", "test": "run_contracts:pp.create_switch:inputs.net.empty"},
+            {"target": "inputs.net", "scenario": "none", "test": "run_contracts:pp.create_switch:inputs.net.none"},
+            {"target": "inputs.net", "scenario": "shape", "test": "run_contracts:pp.create_switch:inputs.net.shape"},
+            {"target": "inputs.bus", "scenario": "type", "test": "run_contracts:pp.create_switch:inputs.bus.type"},
+            {"target": "inputs.bus", "scenario": "missing", "test": "run_contracts:pp.create_switch:inputs.bus.missing"},
+            {"target": "inputs.bus", "scenario": "none", "test": "run_contracts:pp.create_switch:inputs.bus.none"},
+            {"target": "inputs.bus", "scenario": "nan", "test": "run_contracts:pp.create_switch:inputs.bus.nan"},
+            {"target": "inputs.bus", "scenario": "shape", "test": "run_contracts:pp.create_switch:inputs.bus.shape"},
+            {"target": "inputs.element", "scenario": "type", "test": "run_contracts:pp.create_switch:inputs.element.type"},
+            {"target": "inputs.element", "scenario": "missing", "test": "run_contracts:pp.create_switch:inputs.element.missing"},
+            {"target": "inputs.element", "scenario": "none", "test": "run_contracts:pp.create_switch:inputs.element.none"},
+            {"target": "inputs.element", "scenario": "nan", "test": "run_contracts:pp.create_switch:inputs.element.nan"},
+            {"target": "inputs.element", "scenario": "shape", "test": "run_contracts:pp.create_switch:inputs.element.shape"},
+            {"target": "inputs.et", "scenario": "type", "test": "run_contracts:pp.create_switch:inputs.et.type"},
+            {"target": "inputs.et", "scenario": "missing", "test": "run_contracts:pp.create_switch:inputs.et.missing"},
+            {"target": "inputs.et", "scenario": "empty", "test": "run_contracts:pp.create_switch:inputs.et.empty"},
+            {"target": "inputs.et", "scenario": "none", "test": "run_contracts:pp.create_switch:inputs.et.none"},
+            {"target": "inputs.et", "scenario": "nan", "test": "run_contracts:pp.create_switch:inputs.et.nan"},
+            {"target": "inputs.et", "scenario": "shape", "test": "run_contracts:pp.create_switch:inputs.et.shape"},
+            {"target": "inputs.closed", "scenario": "type", "test": "run_contracts:pp.create_switch:inputs.closed.type"},
+            {"target": "inputs.closed", "scenario": "missing", "test": "run_contracts:pp.create_switch:inputs.closed.missing"},
+            {"target": "inputs.closed", "scenario": "none", "test": "run_contracts:pp.create_switch:inputs.closed.none"},
+            {"target": "inputs.closed", "scenario": "nan", "test": "run_contracts:pp.create_switch:inputs.closed.nan"},
+            {"target": "inputs.closed", "scenario": "shape", "test": "run_contracts:pp.create_switch:inputs.closed.shape"},
+            {"target": "outputs.return", "scenario": "type", "test": "run_contracts:pp.create_switch:outputs.return.type"},
+            {"target": "outputs.return", "scenario": "missing", "test": "run_contracts:pp.create_switch:outputs.return.missing"},
+            {"target": "outputs.return", "scenario": "none", "test": "run_contracts:pp.create_switch:outputs.return.none"},
+            {"target": "outputs.return", "scenario": "nan", "test": "run_contracts:pp.create_switch:outputs.return.nan"},
+            {"target": "outputs.return", "scenario": "shape", "test": "run_contracts:pp.create_switch:outputs.return.shape"}
+          ]
+        }
+      },
+      "usage_note": {
+        "import": "import pandapower as pp",
+        "call": "element_id = pp.create_switch(net, bus=bus_id, element=line_id, et='l', closed=False)",
+        "guidance": "For a line switch, et='l' and element is a line ID. The default is closed. Open switches change connectivity."
+      },
+      "api_reference": {
+        "qualified_name": "pandapower.create_switch",
+        "documentation": "https://pandapower.readthedocs.io/en/v3.5.6/elements/switch.html",
+        "source": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/create/switch_create.py#L28",
+        "tagged_signature": "create_switch(net: pandapowerNet, bus: Int, element: Int, et: SwitchElementType, closed: bool=True, type: SwitchType | None=None, name: str | None=None, index: Int | None=None, z_ohm: float=0, in_ka: float=nan, **kwargs) -> Int"
+      },
+      "signature": "pandapower.create_switch(net: 'pandapowerNet', bus: 'Int', element: 'Int', et: 'SwitchElementType', closed: 'bool' = True, type: 'SwitchType | None' = None, name: 'str | None' = None, index: 'Int | None' = None, z_ohm: 'float' = 0, in_ka: 'float' = nan, **kwargs) -> 'Int'"
     }
   ]
 }

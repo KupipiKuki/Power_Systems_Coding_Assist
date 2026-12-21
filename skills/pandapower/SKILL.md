@@ -50,3 +50,7 @@ is a caller validation rule unless the record specifies a native exception.
 Check solver outcomes before using results. See the
 [CPU verification record](../../docs/validation/ncm_io_contract_cpu.md) for
 executed probes and outstanding contract checks.
+
+## Public API inventory
+
+Use `search_catalogs.py 'pandapower.create_switch' --exact --detail` to inspect the pinned documentation and implementation, then use the Grid usage notes and scoped I/O contract. The [Python API expansion](../../docs/validation/python_api_expansion.md) records the difference between source and behavioral evidence.
