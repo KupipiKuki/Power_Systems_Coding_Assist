@@ -13,7 +13,7 @@ A searchable, source-linked reference package for coding and development with MA
 - references/examples.json: runnable example records (dependencies, expected observables, execution status)
 - references/troubleshooting.json: known-issue records linked to sources and tested examples
 - schemas/: initial JSON Schemas for platform records and manifest
-- tools/search_catalogs.py: local, citation-preserving search over declared catalogs
+- tools/search_catalogs.py: local, citation-preserving search over declared catalogs; `--check` runs the integrity checks (delegates to validate_catalogs.py)
 - tools/validate_catalogs.py: package integrity checks for catalog paths, IDs, and source links
 - tools/run_audit.py: run every catalogued example with verified runtime pins and the registered numerical baselines
 - validation/: exact Python dependency versions for the two audited Windows x64 environments

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Search JSON catalogs from the power_systems_library manifest."""
+"""Search JSON catalogs from the power_systems_library manifest.
+
+With ``--check``, run the catalog integrity checks instead of searching. The
+checks are delegated to ``validate_catalogs.py`` so there is a single source of
+truth for integrity; this tool exits non-zero when drift is detected.
+"""
 
 from __future__ import annotations
 
@@ -61,9 +66,35 @@ def main() -> int:
     parser.add_argument("--detail", action="store_true", help="show complete matching records")
     parser.add_argument("--json", action="store_true", help="emit structured JSON")
     parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--check", action="store_true",
+                        help="run catalog integrity checks (delegates to validate_catalogs.py) and exit")
     args = parser.parse_args()
     if args.limit < 1:
         parser.error("--limit must be positive")
+    if args.check:
+        # Integrity mode is pure: it takes no query filters, mirroring the
+        # reference tool's "--check does not accept query filters" rule.
+        rejected = []
+        if args.query:
+            rejected.append("QUERY")
+        for flag, value in (("--kind", args.kind), ("--platform", args.platform),
+                            ("--version", args.version), ("--evidence", args.evidence)):
+            if value is not None:
+                rejected.append(flag)
+        for flag, value in (("--exact", args.exact), ("--detail", args.detail), ("--json", args.json)):
+            if value:
+                rejected.append(flag)
+        if rejected:
+            parser.error("--check does not accept query filters: " + ", ".join(rejected))
+        tools_dir = str(Path(__file__).resolve().parent)
+        if tools_dir not in sys.path:
+            sys.path.insert(0, tools_dir)
+        try:
+            import validate_catalogs
+        except ImportError as exc:
+            print(f"--check unavailable: cannot import validate_catalogs: {exc}", file=sys.stderr)
+            return 2
+        return validate_catalogs.main()
     if args.exact and not args.query:
         parser.error("--exact requires a query")
 

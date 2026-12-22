@@ -23,6 +23,9 @@ This project is an evidence-led coding assistant library for MATPOWER, pandapowe
 - [MATPOWER radial distribution example](docs/workflows/matpower_distribution.md)
 - [Release 0.1.1](docs/release.md) and [changelog](CHANGELOG.md)
 - [Independent audit setup](docs/audit_reproduction.md) — locked dependencies and the command to run all 11 examples
+- [Review gate](docs/review_gate.md) — independent review process, roles, and evidence levels
+- [Owner decision log](docs/decisions.md) — numbered, citable owner decisions
+- [Audits](docs/audits/README.md) — independent QA/QC and architect review artifacts
 
 ## Python API and Grid I/O documentation
 
