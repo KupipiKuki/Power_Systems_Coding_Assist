@@ -122,7 +122,8 @@ Please return your findings as `docs/handoffs/QA_QC_Round1_Report.md` (or reply 
 using this shape:
 
 ```
-Reviewer:
+Reviewer (name/handle):
+Model (loaded) — REQUIRED: exact loaded model name/ID, not just the CLI/host.
 Date:
 Commits reviewed: 3fade05, 11c4472
 Checks run and results (pass/fail per check in section 4):
@@ -130,6 +131,15 @@ Defects found (id, severity, file:line, description):
 Verdict: PASS / PASS WITH FINDINGS / FAIL
 Required corrections (if any):
 ```
+
+**Model identification (required):** on the `Model (loaded)` line, state the exact
+loaded model name/ID — do **not** write only the CLI/host name (e.g. "Mistral Vibe").
+The host CLI and the loaded model are different things, and writing only the host
+makes it impossible to tell which model actually performed the review. In Mistral
+Vibe the loaded model is shown in the session-header line `Applied: model <id>`
+(also available via `/help` or `/model`); copy that identifier verbatim
+(e.g. `deepseek-v4-1-flash-1017`). Recording it makes cross-model independence
+verifiable and prevents a host name being mistaken for the model.
 
 A "PASS" requires every check in section 4 to succeed and no new defect introduced
 by these two commits. Record any discrepancy as a finding rather than editing files
