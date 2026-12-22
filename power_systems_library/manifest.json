@@ -66,7 +66,8 @@
     "audit_replay": "Fresh source copy on Windows x64 passed 11/11 examples and 5/5 baselines using verified dependency locks and GNU Octave 11.3.0. MATLAB remains pending for the home lab.",
     "ncm_python_io_cpu": "All 14 NCM I/O contracts and 391 declared obligations passed on Windows CPU and WSL Bubblewrap with pinned pandapower and PyPSA dependencies. See docs/validation/ncm_io_contract_cpu.md.",
     "python_api_inventory": "The pinned documentation and source cross-check indexed 403 pandapower and 681 PyPSA symbols. See docs/validation/python_api_expansion.md for remaining coverage and resolution gaps.",
-    "expanded_python_io_cpu": "17 scoped I/O contracts and 485 obligations passed on Windows CPU and WSL Bubblewrap. See docs/validation/python_api_expansion.md."
+    "expanded_python_io_cpu": "17 scoped I/O contracts and 485 obligations passed on Windows CPU and WSL Bubblewrap. See docs/validation/python_api_expansion.md.",
+    "schema_governance": "sources.json, fixtures/baselines.json, and manifest.json are validated against their declared schemas in validate_catalogs.py (stdlib custom validator); negative tests confirm malformed records are rejected."
   },
   "known_gaps": [
     "Release scope is limited to the workflows and runtime versions in docs/release.md.",
@@ -85,6 +86,9 @@
     "Review upstream release notes and replay affected examples when a target version changes."
   ],
   "fixtures": "fixtures/baselines.json",
+  "fixtures_schema": "schemas/catalogs/fixtures.schema.json",
+  "sources": "references/sources.json",
+  "sources_schema": "schemas/catalogs/sources.schema.json",
   "library_version": "0.1.1",
   "release_record": "docs/release.md",
   "audit_reproduction": "docs/audit_reproduction.md"

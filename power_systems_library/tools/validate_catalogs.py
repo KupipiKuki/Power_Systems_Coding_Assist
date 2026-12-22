@@ -94,10 +94,26 @@ def main() -> int:
     problems: list[str] = []
     try:
         manifest = read_json(PACKAGE_ROOT / "manifest.json")
-        source_rows = records(read_json(PACKAGE_ROOT / "references" / "sources.json"))
+        manifest_schema = read_json(PACKAGE_ROOT / "schemas" / "catalogs" / "manifest.schema.json")
+        sources_path = manifest.get("sources", "references/sources.json")
+        source_rows = records(read_json(PACKAGE_ROOT / sources_path))
     except (OSError, ValueError) as exc:
         print(f"FAIL: cannot load package metadata: {exc}")
         return 1
+
+    # Enforce the manifest's own schema (core constraints via the shared validator).
+    validate_record(manifest, manifest_schema, "manifest", problems)
+
+    # Validate each source record against its declared schema.
+    sources_record_schema = None
+    sources_schema_path = manifest.get("sources_schema")
+    if sources_schema_path:
+        try:
+            sources_schema = read_json(PACKAGE_ROOT / sources_schema_path)
+            records_prop = sources_schema.get("properties", {}).get("records")
+            sources_record_schema = records_prop["items"] if records_prop else sources_schema
+        except (OSError, json.JSONDecodeError) as exc:
+            problems.append(f"sources: cannot read schema {sources_schema_path}: {exc}")
 
     source_ids = []
     for row in source_rows:
@@ -106,6 +122,8 @@ def main() -> int:
             problems.append(f"invalid source record: {row.get('id')}")
         else:
             source_ids.append(row["id"])
+        if sources_record_schema is not None:
+            validate_record(row, sources_record_schema, f"sources/{row.get('id')}", problems)
     if len(source_ids) != len(set(source_ids)):
         problems.append("duplicate source IDs")
     known_sources = set(source_ids)
@@ -163,7 +181,20 @@ def main() -> int:
 
     if "fixtures" in manifest:
         try:
-            fixtures = records(read_json(PACKAGE_ROOT / manifest["fixtures"])["fixtures"])
+            fixtures_doc = read_json(PACKAGE_ROOT / manifest["fixtures"])
+            fixtures = records(fixtures_doc["fixtures"])
+            # Validate the fixtures file against its declared schema.
+            fixtures_schema_path = manifest.get("fixtures_schema")
+            if fixtures_schema_path:
+                try:
+                    fixtures_schema = read_json(PACKAGE_ROOT / fixtures_schema_path)
+                    validate_record(fixtures_doc, fixtures_schema, "fixtures", problems)
+                    fx_items = fixtures_schema.get("properties", {}).get("fixtures", {}).get("items")
+                    if fx_items:
+                        for fx in fixtures:
+                            validate_record(fx, fx_items, f"fixtures/{fx.get('id')}", problems)
+                except (OSError, json.JSONDecodeError) as exc:
+                    problems.append(f"fixtures: cannot read schema {fixtures_schema_path}: {exc}")
             fixture_ids: set[str] = set()
             fixture_examples: set[str] = set()
             for fixture in fixtures:
