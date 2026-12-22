@@ -65,11 +65,12 @@ def main() -> int:
     parser.add_argument("--exact", action="store_true", help="match canonical identifiers or titles")
     parser.add_argument("--detail", action="store_true", help="show complete matching records")
     parser.add_argument("--json", action="store_true", help="emit structured JSON")
-    parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--limit", type=int, default=None,
+                        help="cap the number of results (default 10); not allowed with --check")
     parser.add_argument("--check", action="store_true",
                         help="run catalog integrity checks (delegates to validate_catalogs.py) and exit")
     args = parser.parse_args()
-    if args.limit < 1:
+    if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if args.check:
         # Integrity mode is pure: it takes no query filters, mirroring the
@@ -84,6 +85,8 @@ def main() -> int:
         for flag, value in (("--exact", args.exact), ("--detail", args.detail), ("--json", args.json)):
             if value:
                 rejected.append(flag)
+        if args.limit is not None:
+            rejected.append("--limit")
         if rejected:
             parser.error("--check does not accept query filters: " + ", ".join(rejected))
         tools_dir = str(Path(__file__).resolve().parent)
@@ -97,6 +100,8 @@ def main() -> int:
         return validate_catalogs.main()
     if args.exact and not args.query:
         parser.error("--exact requires a query")
+
+    limit = args.limit if args.limit is not None else 10
 
     try:
         manifest = load_json(PACKAGE_ROOT / "manifest.json")
@@ -133,7 +138,7 @@ def main() -> int:
                     if example_id in examples
                 ]
                 results.append(result)
-        results = results[: args.limit]
+        results = results[: limit]
     except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
         print(f"library read error: {exc}", file=sys.stderr)
         return 2

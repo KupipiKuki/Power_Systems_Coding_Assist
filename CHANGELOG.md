@@ -12,6 +12,7 @@
 - Applied QA/QC round-2 hardening (findings QA6, QA7): removed the four now-dead example-only properties (`file`, `dependencies`, `expected_observables`, `execution_status`) from the items schemas of the five source catalogs (example data lives in `examples.schema.json`), and documented the dedicated `references/examples.json` and `references/troubleshooting.json` catalogs in the package README Contents list.
 - Added `search_catalogs.py --check` (Rec 3): an integrity mode that delegates to `validate_catalogs.py` (single source of truth) and exits non-zero naming stale records; it rejects query filters. Unlike the OpenDSS reference, this repository has no denormalized derived index for a check to re-derive, so the existing validator remains the authority.
 - Established the review-gate process artifacts (Rec 2): new `docs/audits/README.md` (audit artifact naming convention), `docs/decisions.md` (numbered owner decision log, seeded D1–D14), and `docs/review_gate.md` (roles, flow, and evidence levels), linked from the root README project map.
+- Applied QA/QC round-3 findings (verdict PASS; decision D15): R3-3 — `search_catalogs.py --check` now rejects an explicit `--limit` (previously tolerated silently); R3-2 — clarified the `docs/audits/README.md` vs `docs/review_gate.md` report-location wording. R3-1 (Round-1 report model note + slug confirmation) deferred pending owner `/model` check.
 
 ## 0.1.1
 

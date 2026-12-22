@@ -98,3 +98,13 @@ Format: `D<n>` · date · decision · rationale · references.
   (rounds 1–2 used `deepseek-v4-1-flash-1017`); the coding agent commits locally
   and the owner runs `git push` (the agent's push is gated). Rationale: keeps
   review independent and the diff reviewable. References: `docs/handoffs/`.
+
+- **D15** · 2026-12-22 · Round-3 QA/QC (`docs/handoffs/QA_QC_Round3_Report.md`)
+  returned **PASS** with three optional findings. Owner disposition: **applied**
+  R3-2 (clarified the `docs/audits/README.md` vs `docs/review_gate.md`
+  report-location wording) and R3-3 (reject `--limit` in `--check` mode);
+  **deferred** R3-1 (owner model-note on the Round-1 base report, plus confirming
+  the exact model slug via `/model` — pending owner action, as the agent cannot
+  see its own loaded model). Rationale: R3-2/R3-3 are safe in-scope fixes; R3-1
+  touches a base review artifact and needs an owner-side model check.
+  References: `docs/handoffs/QA_QC_Round3_Report.md`.

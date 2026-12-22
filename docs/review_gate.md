@@ -41,9 +41,11 @@ code + self-audit  →  handoff  →  independent QA/QC report  →  architect r
    deferred-items list, and caveats. `docs/handoffs/QA_QC_Template.md` is the
    standing template for QA rounds.
 3. **Independent QA/QC.** The reviewer runs the commands, adds their own negative
-   tests, and returns a report (`..._qaqc.md` in `docs/audits/` or
-   `docs/handoffs/`) with a verdict: PASS / PASS WITH FINDINGS / FAIL. The reviewer
-   records findings, not edits — reviewers do not modify source files.
+   tests, and returns a report with a verdict: PASS / PASS WITH FINDINGS / FAIL.
+   Round-based QA/QC reports (`QA_QC_Round<N>_Report.md`) are filed in
+   `docs/handoffs/`; package-level reports (`..._qaqc.md`) are filed in
+   `docs/audits/` per its naming convention. The reviewer records findings, not
+   edits — reviewers do not modify source files.
 4. **Architect re-derivation.** For release-significant packages, an architect
    independently recomputes the claims (`..._architect_audit.md`).
 5. **Disposition + acceptance.** The owner dispositions each finding (accept /

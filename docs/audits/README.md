@@ -1,9 +1,15 @@
 # Audits
 
-This directory holds the independent review artifacts produced under the
-[review gate](../review_gate.md). It is distinct from `docs/handoffs/`, which
-holds the *instructions sent to* a reviewer; this directory holds the *reports a
-reviewer returns*.
+This directory holds package-level independent review artifacts produced under the
+[review gate](../review_gate.md): self-audits, independent QA/QC reports, and
+architect re-derivations, filed per the naming convention below.
+
+> **Relationship to `docs/handoffs/`.** `docs/handoffs/` holds the *instructions
+> sent to* a reviewer (handoffs) and the round-based `QA_QC_Round<N>_Report.md`
+> files (Rounds 1–3), which predate this directory and remain there alongside
+> their handoffs. This directory is for package-level `..._audit.md` /
+> `..._qaqc.md` / `..._architect_audit.md` reports; new package reviews file their
+> reports here.
 
 ## Artifact types
 
