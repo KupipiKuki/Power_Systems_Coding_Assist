@@ -80,31 +80,6 @@
       "example_ids": [
         "mp.case9.acpf"
       ]
-    },
-    {
-      "id": "mp.case9.acpf",
-      "kind": "example",
-      "platform": "MATPOWER",
-      "title": "MATPOWER 8.1 case9 AC power flow smoke example",
-      "summary": "Loads bundled case9, runs the default AC power flow, checks success and voltage magnitudes, and prints each external bus ID with its voltage magnitude.",
-      "file": "examples/matpower/case9_acpf.m",
-      "dependencies": [
-        "MATPOWER 8.1 on MATLAB or GNU Octave"
-      ],
-      "expected_observables": [
-        "success flag is true",
-        "nine finite positive bus voltage magnitudes",
-        "tabular bus ID and voltage magnitude output"
-      ],
-      "execution_status": "passed",
-      "version_scope": "8.1",
-      "evidence_level": "Observed-working",
-      "source_ids": [
-        "matpower-case9-81",
-        "matpower-runpf-81",
-        "matpower-caseformat-81"
-      ],
-      "validation_report": "docs/validation/p1_matpower_case9.md"
     }
   ]
 }

@@ -32,8 +32,7 @@
             "enum": [
               "api",
               "schema",
-              "workflow",
-              "example"
+              "workflow"
             ]
           },
           "platform": {
@@ -154,27 +153,6 @@
               "required": [
                 "title",
                 "example_ids"
-              ]
-            }
-          },
-          {
-            "if": {
-              "properties": {
-                "kind": {
-                  "const": "example"
-                }
-              },
-              "required": [
-                "kind"
-              ]
-            },
-            "then": {
-              "required": [
-                "title",
-                "file",
-                "dependencies",
-                "expected_observables",
-                "execution_status"
               ]
             }
           }

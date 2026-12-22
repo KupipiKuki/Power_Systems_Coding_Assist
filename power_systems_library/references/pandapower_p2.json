@@ -1238,31 +1238,6 @@
       "workflow_path": "docs/workflows/pandapower_two_bus_acpf.md"
     },
     {
-      "id": "pp.two_bus.acpf",
-      "kind": "example",
-      "platform": "pandapower",
-      "summary": "Build a two-bus network, verify keyed voltage readback, and identify the isolated load bus.",
-      "version_scope": "3.5.6",
-      "evidence_level": "Observed-working",
-      "source_ids": [
-        "pandapower-release-356",
-        "pandapower-runpf-356",
-        "pandapower-topology-356"
-      ],
-      "title": "Two-bus AC power flow example",
-      "file": "examples/pandapower/two_bus_acpf.py",
-      "dependencies": [
-        "pandapower==3.5.6"
-      ],
-      "expected_observables": [
-        "Converged Newton–Raphson solve",
-        "Positive receiving voltage below source voltage",
-        "Only bus 30 is unsupplied after taking the line out of service"
-      ],
-      "execution_status": "passed",
-      "validation_report": "docs/validation/p2_pandapower_two_bus.md"
-    },
-    {
       "id": "pp.create_switch",
       "kind": "api",
       "platform": "pandapower",

@@ -50,31 +50,6 @@
       ],
       "evidence_level": "Example-only",
       "workflow_path": "docs/workflows/matpower_distribution.md"
-    },
-    {
-      "id": "mp.p5.example.case33bw",
-      "kind": "example",
-      "platform": "MATPOWER",
-      "version_scope": "8.1",
-      "summary": "Run the 33-bus distribution feeder with PQSUM and inspect the worst bus voltage and total line losses.",
-      "source_ids": [
-        "matpower-case33bw-81",
-        "matpower-mpoption-81",
-        "matpower-runpf-81"
-      ],
-      "title": "MATPOWER case33bw distribution AC power flow",
-      "evidence_level": "Observed-working",
-      "execution_status": "passed",
-      "file": "examples/matpower/case33bw_distribution_acpf.m",
-      "dependencies": [
-        "MATPOWER 8.1"
-      ],
-      "expected_observables": [
-        "Connected radial topology with 32 active branches",
-        "Convergence and active-power balance",
-        "Minimum voltage at bus 18"
-      ],
-      "validation_report": "docs/validation/p5_release_checks.md"
     }
   ]
 }

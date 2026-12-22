@@ -1,0 +1,275 @@
+{
+  "schema_version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "mp.p4.example.dc_power_flow",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "MATPOWER case9 DC power flow smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "mp-p4-dc-power-flow-1",
+        "mp-p4-dc-power-flow-2"
+      ],
+      "title": "MATPOWER case9 DC power flow",
+      "file": "examples/matpower/case9_dcpf.m",
+      "dependencies": [
+        "MATPOWER 8.1"
+      ],
+      "expected_observables": [
+        "Case9 converges",
+        "DC generation equals load and end flows sum to zero"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "mp.p4.example.ac_opf",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "MATPOWER case9 AC OPF smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "mp-p4-ac-opf-1",
+        "mp-p4-ac-opf-2"
+      ],
+      "title": "MATPOWER case9 AC OPF",
+      "file": "examples/matpower/case9_acopf.m",
+      "dependencies": [
+        "MATPOWER 8.1",
+        "MIPS bundled with MATPOWER"
+      ],
+      "expected_observables": [
+        "MIPS returns success and finite objective",
+        "Bus and generator limits and both branch end ratings pass"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pp.p4.example.time_series",
+      "kind": "example",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "pandapower controller time series smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pp-p4-time-series-1",
+        "pp-p4-time-series-2"
+      ],
+      "title": "pandapower controller time series",
+      "file": "examples/pandapower/two_step_timeseries.py",
+      "dependencies": [
+        "pandapower 3.5.6"
+      ],
+      "expected_observables": [
+        "Both steps solve",
+        "OutputWriter captures demand and voltage at both steps"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pp.p4.example.ac_opf",
+      "kind": "example",
+      "platform": "pandapower",
+      "version_scope": "3.5.6",
+      "summary": "pandapower single-bus AC OPF smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pp-p4-ac-opf-1",
+        "pp-p4-ac-opf-2"
+      ],
+      "title": "pandapower single-bus AC OPF",
+      "file": "examples/pandapower/single_bus_acopf.py",
+      "dependencies": [
+        "pandapower 3.5.6"
+      ],
+      "expected_observables": [
+        "OPF converges",
+        "Local and grid supply are 2 and 1 MW and cost is within 0.001 of 50"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pypsa.p4.example.storage_dispatch",
+      "kind": "example",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "PyPSA two-snapshot storage dispatch smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-p4-storage-dispatch-1",
+        "pypsa-p4-storage-dispatch-2",
+        "pypsa-optimize-140"
+      ],
+      "title": "PyPSA two-snapshot storage dispatch",
+      "file": "examples/pypsa/two_snapshot_storage.py",
+      "dependencies": [
+        "PyPSA 1.4.0",
+        "HiGHS via highspy"
+      ],
+      "expected_observables": [
+        "HiGHS returns ok/optimal",
+        "Battery charges and discharges 4 MW and ends at 0 MWh"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "pypsa.p4.example.capacity_expansion",
+      "kind": "example",
+      "platform": "PyPSA",
+      "version_scope": "1.4.0",
+      "summary": "PyPSA generation capacity expansion smoke check.",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-p4-capacity-expansion-1",
+        "pypsa-p4-capacity-expansion-2",
+        "pypsa-optimize-140"
+      ],
+      "title": "PyPSA generation capacity expansion",
+      "file": "examples/pypsa/two_snapshot_capacity_expansion.py",
+      "dependencies": [
+        "PyPSA 1.4.0",
+        "HiGHS via highspy"
+      ],
+      "expected_observables": [
+        "HiGHS returns ok/optimal",
+        "Candidate builds 6 MW and the objective is 30"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p4_core_workflows.md"
+    },
+    {
+      "id": "mp.p5.example.case33bw",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "version_scope": "8.1",
+      "summary": "Run the 33-bus distribution feeder with PQSUM and inspect the worst bus voltage and total line losses.",
+      "source_ids": [
+        "matpower-case33bw-81",
+        "matpower-mpoption-81",
+        "matpower-runpf-81"
+      ],
+      "title": "MATPOWER case33bw distribution AC power flow",
+      "evidence_level": "Observed-working",
+      "execution_status": "passed",
+      "file": "examples/matpower/case33bw_distribution_acpf.m",
+      "dependencies": [
+        "MATPOWER 8.1"
+      ],
+      "expected_observables": [
+        "Connected radial topology with 32 active branches",
+        "Convergence and active-power balance",
+        "Minimum voltage at bus 18"
+      ],
+      "validation_report": "docs/validation/p5_release_checks.md"
+    },
+    {
+      "id": "mp.case9.acpf",
+      "kind": "example",
+      "platform": "MATPOWER",
+      "title": "MATPOWER 8.1 case9 AC power flow smoke example",
+      "summary": "Loads bundled case9, runs the default AC power flow, checks success and voltage magnitudes, and prints each external bus ID with its voltage magnitude.",
+      "file": "examples/matpower/case9_acpf.m",
+      "dependencies": [
+        "MATPOWER 8.1 on MATLAB or GNU Octave"
+      ],
+      "expected_observables": [
+        "success flag is true",
+        "nine finite positive bus voltage magnitudes",
+        "tabular bus ID and voltage magnitude output"
+      ],
+      "execution_status": "passed",
+      "version_scope": "8.1",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "matpower-case9-81",
+        "matpower-runpf-81",
+        "matpower-caseformat-81"
+      ],
+      "validation_report": "docs/validation/p1_matpower_case9.md"
+    },
+    {
+      "id": "pp.two_bus.acpf",
+      "kind": "example",
+      "platform": "pandapower",
+      "summary": "Build a two-bus network, verify keyed voltage readback, and identify the isolated load bus.",
+      "version_scope": "3.5.6",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pandapower-release-356",
+        "pandapower-runpf-356",
+        "pandapower-topology-356"
+      ],
+      "title": "Two-bus AC power flow example",
+      "file": "examples/pandapower/two_bus_acpf.py",
+      "dependencies": [
+        "pandapower==3.5.6"
+      ],
+      "expected_observables": [
+        "Converged Newton–Raphson solve",
+        "Positive receiving voltage below source voltage",
+        "Only bus 30 is unsupplied after taking the line out of service"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p2_pandapower_two_bus.md"
+    },
+    {
+      "id": "pypsa.two_bus.acpf",
+      "kind": "example",
+      "platform": "PyPSA",
+      "summary": "Check per-snapshot AC convergence and read voltages by bus name.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-release-140",
+        "pypsa-pf-140",
+        "pypsa-bus-140",
+        "pypsa-line-140"
+      ],
+      "title": "PyPSA two-bus AC power flow",
+      "file": "examples/pypsa/two_bus_acpf.py",
+      "dependencies": [
+        "pypsa==1.4.0"
+      ],
+      "expected_observables": [
+        "Convergence for both snapshots",
+        "Demand bus voltage decreases at peak load"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
+    },
+    {
+      "id": "pypsa.two_snapshot.dispatch",
+      "kind": "example",
+      "platform": "PyPSA",
+      "summary": "Check fixed-capacity dispatch and the weighted running cost.",
+      "version_scope": "1.4.0",
+      "evidence_level": "Observed-working",
+      "source_ids": [
+        "pypsa-release-140",
+        "pypsa-optimize-140",
+        "pypsa-index-140",
+        "pypsa-generator-140"
+      ],
+      "title": "PyPSA two-snapshot dispatch",
+      "file": "examples/pypsa/two_snapshot_dispatch.py",
+      "dependencies": [
+        "pypsa==1.4.0",
+        "HiGHS via highspy"
+      ],
+      "expected_observables": [
+        "Status ok and termination optimal",
+        "Generator dispatch 30/0 MW and 40/20 MW",
+        "Weighted objective 3300"
+      ],
+      "execution_status": "passed",
+      "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
+    }
+  ]
+}

@@ -693,58 +693,6 @@
       "workflow_path": "docs/workflows/pypsa_power_flow_dispatch.md"
     },
     {
-      "id": "pypsa.two_bus.acpf",
-      "kind": "example",
-      "platform": "PyPSA",
-      "summary": "Check per-snapshot AC convergence and read voltages by bus name.",
-      "version_scope": "1.4.0",
-      "evidence_level": "Observed-working",
-      "source_ids": [
-        "pypsa-release-140",
-        "pypsa-pf-140",
-        "pypsa-bus-140",
-        "pypsa-line-140"
-      ],
-      "title": "PyPSA two-bus AC power flow",
-      "file": "examples/pypsa/two_bus_acpf.py",
-      "dependencies": [
-        "pypsa==1.4.0"
-      ],
-      "expected_observables": [
-        "Convergence for both snapshots",
-        "Demand bus voltage decreases at peak load"
-      ],
-      "execution_status": "passed",
-      "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
-    },
-    {
-      "id": "pypsa.two_snapshot.dispatch",
-      "kind": "example",
-      "platform": "PyPSA",
-      "summary": "Check fixed-capacity dispatch and the weighted running cost.",
-      "version_scope": "1.4.0",
-      "evidence_level": "Observed-working",
-      "source_ids": [
-        "pypsa-release-140",
-        "pypsa-optimize-140",
-        "pypsa-index-140",
-        "pypsa-generator-140"
-      ],
-      "title": "PyPSA two-snapshot dispatch",
-      "file": "examples/pypsa/two_snapshot_dispatch.py",
-      "dependencies": [
-        "pypsa==1.4.0",
-        "HiGHS via highspy"
-      ],
-      "expected_observables": [
-        "Status ok and termination optimal",
-        "Generator dispatch 30/0 MW and 40/20 MW",
-        "Weighted objective 3300"
-      ],
-      "execution_status": "passed",
-      "validation_report": "docs/validation/p3_pypsa_power_flow_dispatch.md"
-    },
-    {
       "id": "pypsa.network.add",
       "kind": "api",
       "platform": "PyPSA",
