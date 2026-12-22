@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Schema record kind layer (composable over a catalog base schema)",
+  "description": "Platform-agnostic constraints for kind=schema records (case/data file descriptors). Applied by validate_catalogs.py on top of the owning catalog's base record schema. additionalProperties is true because catalogs are heterogeneous.",
+  "type": "object",
+  "required": ["symbol", "example_ids"],
+  "properties": {
+    "kind": { "const": "schema" },
+    "symbol": { "type": "string" },
+    "example_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

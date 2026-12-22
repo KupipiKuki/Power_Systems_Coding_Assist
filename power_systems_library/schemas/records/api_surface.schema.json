@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API-surface record (self-contained, platform-agnostic)",
+  "description": "Platform-agnostic definition of a kind=api_surface record. The owning catalog schema supplies only the platform const (pandapower/pypsa) and the records wrapper. additionalProperties is true because records carry catalog-specific extras (e.g. installed_signature). Note: implementation uses a type list (object/null) that the stdlib validator does not enforce; it is documented here for completeness.",
+  "type": "object",
+  "required": ["id", "kind", "symbol", "symbol_type", "summary", "version_scope", "evidence_level", "source_ids", "documentation", "source_match", "implementation", "behavior_verification"],
+  "properties": {
+    "id": { "type": "string" },
+    "kind": { "const": "api_surface" },
+    "symbol": { "type": "string" },
+    "symbol_type": { "enum": ["function", "method", "class", "attr", "property"] },
+    "summary": { "type": "string" },
+    "version_scope": { "type": "string" },
+    "evidence_level": { "const": "Official-versioned" },
+    "source_ids": { "type": "array", "items": { "type": "string" } },
+    "documentation": { "type": "string" },
+    "source_match": { "enum": ["installed_export", "documented_name", "documentation_anchor", "unresolved"] },
+    "implementation": { "type": ["object", "null"] },
+    "behavior_verification": { "enum": ["not_covered_by_inventory", "passed_scoped_contract"] }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow record kind layer (composable over a catalog base schema)",
+  "description": "Platform-agnostic constraints for kind=workflow records. Applied by validate_catalogs.py on top of the owning catalog's base record schema. additionalProperties is true because catalogs are heterogeneous.",
+  "type": "object",
+  "required": ["title", "example_ids"],
+  "properties": {
+    "kind": { "const": "workflow" },
+    "title": { "type": "string" },
+    "example_ids": { "type": "array", "items": { "type": "string" } },
+    "workflow_path": { "type": "string" }
+  },
+  "additionalProperties": true
+}

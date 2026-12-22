@@ -133,6 +133,13 @@ def main() -> int:
     catalog_rows_by_name: dict[str, list[dict[str, Any]]] = {}
     schemas = manifest.get("schemas", {})
     schema_cache: dict[str, dict[str, Any]] = {}
+    record_schemas = manifest.get("record_schemas", {})
+    record_schema_cache: dict[str, dict[str, Any]] = {}
+    for kind, rs_path in record_schemas.items():
+        try:
+            record_schema_cache[kind] = read_json(PACKAGE_ROOT / rs_path)
+        except (OSError, json.JSONDecodeError) as exc:
+            problems.append(f"record schema {kind}: cannot read {rs_path}: {exc}")
     for catalog_name, relative_path in manifest.get("catalogs", {}).items():
         try:
             catalog_rows = records(read_json(PACKAGE_ROOT / relative_path))
@@ -162,6 +169,9 @@ def main() -> int:
                 validate_record(row, records_schema["items"] if records_schema else schema, label, problems)
             else:
                 problems.append(f"{catalog_name}: no declared record schema")
+            kind_schema = record_schema_cache.get(row.get("kind"))
+            if kind_schema is not None:
+                validate_record(row, kind_schema, label, problems)
             if row.get("kind") == "example":
                 if isinstance(row.get("id"), str):
                     examples[row["id"]] = row

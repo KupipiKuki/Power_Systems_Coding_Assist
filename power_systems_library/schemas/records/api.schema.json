@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API record kind layer (composable over a catalog base schema)",
+  "description": "Platform-agnostic constraints for kind=api records. Applied by validate_catalogs.py on top of the owning catalog's base record schema, which supplies the common fields (id, platform, summary, version_scope, evidence_level, source_ids) and the platform const. additionalProperties is true because catalogs are heterogeneous (e.g. io_contract).",
+  "type": "object",
+  "required": ["symbol", "signature", "example_ids"],
+  "properties": {
+    "kind": { "const": "api" },
+    "symbol": { "type": "string" },
+    "signature": { "type": "string" },
+    "example_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

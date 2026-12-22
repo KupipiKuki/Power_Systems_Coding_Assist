@@ -49,6 +49,13 @@
     "troubleshooting": "schemas/catalogs/troubleshooting.schema.json",
     "examples": "schemas/catalogs/examples.schema.json"
   },
+  "record_schemas": {
+    "api": "schemas/records/api.schema.json",
+    "result": "schemas/records/result.schema.json",
+    "schema": "schemas/records/schema.schema.json",
+    "workflow": "schemas/records/workflow.schema.json",
+    "api_surface": "schemas/records/api_surface.schema.json"
+  },
   "validation": {
     "source_review": "Official docs and reference repository metadata inspected on 2026-12-14",
     "catalog_validation": "P1 package and six negative checks passed on WinPython 3.14.7; see docs/validation/p1_matpower_case9.md",
