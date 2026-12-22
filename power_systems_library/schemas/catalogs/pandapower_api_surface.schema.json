@@ -16,79 +16,11 @@
       "items": {
         "type": "object",
         "required": [
-          "id",
-          "kind",
-          "symbol",
-          "symbol_type",
-          "platform",
-          "summary",
-          "version_scope",
-          "evidence_level",
-          "source_ids",
-          "documentation",
-          "source_match",
-          "implementation",
-          "behavior_verification"
+          "platform"
         ],
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "kind": {
-            "const": "api_surface"
-          },
-          "symbol": {
-            "type": "string"
-          },
-          "symbol_type": {
-            "enum": [
-              "function",
-              "method",
-              "class",
-              "attr",
-              "property"
-            ]
-          },
           "platform": {
             "const": "pandapower"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "version_scope": {
-            "type": "string"
-          },
-          "evidence_level": {
-            "const": "Official-versioned"
-          },
-          "source_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "documentation": {
-            "type": "string"
-          },
-          "source_match": {
-            "enum": [
-              "installed_export",
-              "documented_name",
-              "documentation_anchor",
-              "unresolved"
-            ]
-          },
-          "implementation": {
-            "type": [
-              "object",
-              "null"
-            ]
-          },
-          "behavior_verification": {
-            "enum": [
-              "not_covered_by_inventory",
-              "passed_scoped_contract"
-            ]
           }
         }
       }

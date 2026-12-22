@@ -12,7 +12,8 @@ A searchable, source-linked reference package for coding and development with MA
 - references/platforms.json: platform descriptions, primary source IDs, and coverage status
 - references/examples.json: runnable example records (dependencies, expected observables, execution status)
 - references/troubleshooting.json: known-issue records linked to sources and tested examples
-- schemas/: initial JSON Schemas for platform records and manifest
+- schemas/records/: reusable record-kind schemas (platform, api, result, schema, workflow, api_surface)
+- schemas/catalogs/: per-catalog schemas (platform catalogs, examples, troubleshooting, sources, fixtures, manifest)
 - tools/search_catalogs.py: local, citation-preserving search over declared catalogs; `--check` runs the integrity checks (delegates to validate_catalogs.py)
 - tools/validate_catalogs.py: package integrity checks for catalog paths, IDs, and source links
 - tools/run_audit.py: run every catalogued example with verified runtime pins and the registered numerical baselines

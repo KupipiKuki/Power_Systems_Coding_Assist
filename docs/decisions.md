@@ -108,3 +108,19 @@ Format: `D<n>` · date · decision · rationale · references.
   see its own loaded model). Rationale: R3-2/R3-3 are safe in-scope fixes; R3-1
   touches a base review artifact and needs an owner-side model check.
   References: `docs/handoffs/QA_QC_Round3_Report.md`.
+
+- **D16** · 2026-12-22 · Rec 8 (record-level schemas) implemented as centralized,
+  platform-agnostic, composable record schemas plus validator kind-dispatch.
+  Record schemas live in `schemas/records/` and are **platform-agnostic** (no
+  `platform` const — a shared kind schema spans platforms; the const stays in each
+  catalog) and **composable** (`additionalProperties: true` — catalogs are
+  heterogeneous, e.g. `io_contract`/`installed_signature`, so a strict
+  `platform.schema.json` clone would reject valid fields). Mixed-kind catalogs
+  got a thin kind layer (distinctive fields); single-kind `api_surface` got a
+  self-contained schema. The validator applies a record's kind-schema on top of
+  its catalog base via a manifest `record_schemas` mapping; the duplicated inline
+  `allOf` blocks were removed from the five platform catalogs and the two
+  `api_surface` catalogs were slimmed to their `platform` const. This also
+  reduces the schema duplication noted in QA3 (without `$ref`, which the stdlib
+  validator does not support). Done in two verified commits (additive checkpoint,
+  then dedup). References: defect report B5, Rec 8; commits `8f6a1b4` + dedup.
