@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Versioned Python API source inventory",
+  "title": "PyPSA versioned Python API source inventory",
   "type": "object",
   "required": [
     "schema_version",
@@ -50,10 +50,7 @@
             ]
           },
           "platform": {
-            "enum": [
-              "pandapower",
-              "pypsa"
-            ]
+            "const": "pypsa"
           },
           "summary": {
             "type": "string"

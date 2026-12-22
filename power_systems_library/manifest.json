@@ -33,7 +33,8 @@
     "core_p4": "references/core_p4.json",
     "matpower_distribution": "references/matpower_distribution.json",
     "pandapower_api_surface": "references/pandapower_api_surface.json",
-    "pypsa_api_surface": "references/pypsa_api_surface.json"
+    "pypsa_api_surface": "references/pypsa_api_surface.json",
+    "troubleshooting": "references/troubleshooting.json"
   },
   "schemas": {
     "platforms": "schemas/records/platform.schema.json",
@@ -41,9 +42,10 @@
     "pandapower_p2": "schemas/catalogs/pandapower_p2.schema.json",
     "pypsa_p3": "schemas/catalogs/pypsa_p3.schema.json",
     "core_p4": "schemas/catalogs/core_p4.schema.json",
-    "matpower_distribution": "schemas/catalogs/matpower_p1.schema.json",
-    "pandapower_api_surface": "schemas/catalogs/python_api_surface.schema.json",
-    "pypsa_api_surface": "schemas/catalogs/python_api_surface.schema.json"
+    "matpower_distribution": "schemas/catalogs/matpower_distribution.schema.json",
+    "pandapower_api_surface": "schemas/catalogs/pandapower_api_surface.schema.json",
+    "pypsa_api_surface": "schemas/catalogs/pypsa_api_surface.schema.json",
+    "troubleshooting": "schemas/catalogs/troubleshooting.schema.json"
   },
   "validation": {
     "source_review": "Official docs and reference repository metadata inspected on 2026-12-14",

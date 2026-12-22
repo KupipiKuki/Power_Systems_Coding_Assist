@@ -14,7 +14,7 @@ The [audit setup guide](audit_reproduction.md) pins the validation environments 
 
 On Windows x64 with CPython 3.14.0 and separate environments installed from the repository locks, all seven pandapower and PyPSA examples passed with four numerical baseline comparisons. The fixture parser regression suite rejects duplicate output lines and repeated measurement names. MATPOWER examples and their two baselines carry forward the recorded Octave 11.3.0 release audit. The MATLAB lane remains separate.
 
-The issue catalog links convergence, supply-island and dispatch-termination findings to their tested examples. These published cases are suitable for retrieval and regression. Preserve distinct problem families for blind NCM tests.
+The troubleshooting catalog (`power_systems_library/references/troubleshooting.json`) links convergence, supply-island and dispatch-termination findings to their tested examples. These published cases are suitable for retrieval and regression. Preserve distinct problem families for blind NCM tests.
 
 ## Maintenance
 
