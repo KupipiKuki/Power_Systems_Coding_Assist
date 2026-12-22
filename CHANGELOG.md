@@ -5,6 +5,7 @@
 - Decoupled shared catalog schemas: `matpower_distribution`, `pandapower_api_surface`, and `pypsa_api_surface` now each have a dedicated schema (the api_surface schemas enforce their own `platform` as a constant); removed the shared `python_api_surface.schema.json`.
 - Extracted the three `issue` records from `core_p4.json` into a dedicated `references/troubleshooting.json` catalog with its own `troubleshooting.schema.json`, registered in `manifest.json`.
 - Added `.gitattributes` (`* text=auto`) and normalized all text files to LF line endings in the repository, matching the OpenDSS/AltDSS reference convention.
+- Applied QA/QC round-1 hardening (findings QA1, QA2): constrained `troubleshooting.schema.json` `platform` to the `MATPOWER`/`pandapower`/`PyPSA` enum, and removed the dead `issue` kind from `core_p4.schema.json` now that issue records live in `troubleshooting.json`.
 
 ## 0.1.1
 

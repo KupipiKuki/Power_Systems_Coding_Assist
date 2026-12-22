@@ -34,7 +34,11 @@
             "const": "issue"
           },
           "platform": {
-            "type": "string"
+            "enum": [
+              "MATPOWER",
+              "pandapower",
+              "PyPSA"
+            ]
           },
           "version_scope": {
             "type": "string"
