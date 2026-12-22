@@ -1,0 +1,6 @@
+# Store text files with LF line endings in the repository, matching the
+# OpenDSS/AltDSS reference project (whose committed blobs are pure LF).
+# Git converts to the platform-native line ending on checkout according to
+# core.autocrlf, so Windows checkouts may show CRLF while the repository
+# itself stays consistently LF. This ends the mixed CRLF/LF defect.
+* text=auto
