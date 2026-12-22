@@ -118,6 +118,8 @@ Additional checks to perform by inspection:
 
 ## 7. QA/QC report template
 
+> Reusable blank version for future rounds: see [`QA_QC_Template.md`](QA_QC_Template.md).
+
 Please return your findings as `docs/handoffs/QA_QC_Round1_Report.md` (or reply inline)
 using this shape:
 
