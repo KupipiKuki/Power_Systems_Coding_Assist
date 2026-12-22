@@ -88,7 +88,7 @@
       "title": "Coding Assistant Skill Framework Template",
       "publisher": "KupipiKuki",
       "url": "https://github.com/KupipiKuki/coding_assistant_framework_skill/blob/main/Coding_Assistant_Skill_Framework_Template.md",
-      "version_scope": "main branch; accessed 2026-12-14",
+      "version_scope": "main branch",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -105,7 +105,7 @@
       "title": "OpenDSS and AltDSS Coding Assistant Library",
       "publisher": "KupipiKuki",
       "url": "https://github.com/KupipiKuki/OpenDSS_AltDSS_Coding_Assist",
-      "version_scope": "main branch; accessed 2026-12-14",
+      "version_scope": "main branch",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -123,7 +123,7 @@
       "title": "WindMil Lua Assistant Reference Package",
       "publisher": "KupipiKuki",
       "url": "https://github.com/KupipiKuki/milsoft_windmil_lua_coding_assist",
-      "version_scope": "main branch; accessed 2026-12-14",
+      "version_scope": "main branch",
       "evidence_level": "Official-current",
       "topics": [
         "reference catalogs",
@@ -139,7 +139,7 @@
       "title": "MATPOWER Documentation",
       "publisher": "MATPOWER",
       "url": "https://matpower.org/doc/",
-      "version_scope": "Documentation identifies MATPOWER 8.1; accessed 2026-12-14",
+      "version_scope": "Documentation identifies MATPOWER 8.1",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -154,7 +154,7 @@
       "title": "MATPOWER source repository",
       "publisher": "MATPOWER",
       "url": "https://github.com/MATPOWER/matpower",
-      "version_scope": "default branch; accessed 2026-12-14",
+      "version_scope": "default branch",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -168,7 +168,7 @@
       "title": "pandapower Documentation",
       "publisher": "pandapower",
       "url": "https://pandapower.readthedocs.io/en/latest/",
-      "version_scope": "Documentation identifies pandapower 4.0.0; accessed 2026-12-14",
+      "version_scope": "latest documentation channel (moving target); version 4.0.0 observed; repository pins and tests 3.5.6",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -185,7 +185,7 @@
       "title": "pandapower source repository",
       "publisher": "e2nIEE",
       "url": "https://github.com/e2nIEE/pandapower",
-      "version_scope": "default branch; accessed 2026-12-14",
+      "version_scope": "default branch",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -199,7 +199,7 @@
       "title": "PyPSA Documentation",
       "publisher": "PyPSA contributors",
       "url": "https://docs.pypsa.org/stable/",
-      "version_scope": "stable documentation channel; accessed 2026-12-14",
+      "version_scope": "stable documentation channel",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [
@@ -216,7 +216,7 @@
       "title": "PyPSA source repository",
       "publisher": "PyPSA contributors",
       "url": "https://github.com/PyPSA/PyPSA",
-      "version_scope": "default branch; accessed 2026-12-14",
+      "version_scope": "default branch",
       "accessed": "2026-12-14",
       "evidence_level": "Official-current",
       "topics": [

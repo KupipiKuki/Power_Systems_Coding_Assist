@@ -6,6 +6,7 @@
 - Extracted the three `issue` records from `core_p4.json` into a dedicated `references/troubleshooting.json` catalog with its own `troubleshooting.schema.json`, registered in `manifest.json`.
 - Added `.gitattributes` (`* text=auto`) and normalized all text files to LF line endings in the repository, matching the OpenDSS/AltDSS reference convention.
 - Applied QA/QC round-1 hardening (findings QA1, QA2): constrained `troubleshooting.schema.json` `platform` to the `MATPOWER`/`pandapower`/`PyPSA` enum, and removed the dead `issue` kind from `core_p4.schema.json` now that issue records live in `troubleshooting.json`.
+- Clarified `sources.json`: kept the intentional pandapower `/latest/` `4.0.0` label (moving channel vs pinned-tested 3.5.6) but reworded it to state that distinction explicitly, and removed the redundant embedded access date from `version_scope` in 9 entries (the date remains in the separate `accessed` field), fixing a doubled-`accessed` search-print wart.
 
 ## 0.1.1
 
