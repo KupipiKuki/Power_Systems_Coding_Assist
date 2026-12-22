@@ -10,6 +10,8 @@ A searchable, source-linked reference package for coding and development with MA
 - skill.md: evidence-first instructions for assistants
 - references/sources.json: source records with publisher, URL, version scope, and access date
 - references/platforms.json: platform descriptions, primary source IDs, and coverage status
+- references/examples.json: runnable example records (dependencies, expected observables, execution status)
+- references/troubleshooting.json: known-issue records linked to sources and tested examples
 - schemas/: initial JSON Schemas for platform records and manifest
 - tools/search_catalogs.py: local, citation-preserving search over declared catalogs
 - tools/validate_catalogs.py: package integrity checks for catalog paths, IDs, and source links

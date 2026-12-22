@@ -77,28 +77,6 @@
               "type": "string"
             }
           },
-          "file": {
-            "type": "string"
-          },
-          "dependencies": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "expected_observables": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "execution_status": {
-            "enum": [
-              "not-run",
-              "passed",
-              "failed"
-            ]
-          },
           "io_contract": {
             "type": "object",
             "description": "Optional ncm-io/1 contract for the catalogued workflow.",
