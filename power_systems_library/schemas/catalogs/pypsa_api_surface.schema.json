@@ -16,11 +16,15 @@
       "items": {
         "type": "object",
         "required": [
-          "platform"
+          "platform",
+          "kind"
         ],
         "properties": {
           "platform": {
             "const": "pypsa"
+          },
+          "kind": {
+            "const": "api_surface"
           }
         }
       }

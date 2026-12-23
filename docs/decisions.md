@@ -120,7 +120,24 @@ Format: `D<n>` · date · decision · rationale · references.
   self-contained schema. The validator applies a record's kind-schema on top of
   its catalog base via a manifest `record_schemas` mapping; the duplicated inline
   `allOf` blocks were removed from the five platform catalogs and the two
-  `api_surface` catalogs were slimmed to their `platform` const. This also
+  `api_surface` catalogs were slimmed to their `platform` and `kind` consts
+  (the `kind` invariant was restored per round-4 finding R4-1 after the initial
+  slim dropped it). This also
   reduces the schema duplication noted in QA3 (without `$ref`, which the stdlib
   validator does not support). Done in two verified commits (additive checkpoint,
   then dedup). References: defect report B5, Rec 8; commits `8f6a1b4` + dedup.
+
+- **D17** · 2026-12-22 · Round-4 QA/QC (`docs/handoffs/QA_QC_Round4_Report.md`)
+  returned **PASS WITH FINDINGS**. Disposition: **R4-1** (Medium, required) —
+  the `api_surface` slim had dropped the `kind` invariant, so a record with a
+  missing/misspelled `kind` bypassed the whole api_surface contract with a green
+  validator; **fixed** by restoring `kind` as required+const in both
+  `api_surface` catalog bases (a pure addition, verified by negative tests and a
+  clean-tree pass). **R4-3** (Info) — **applied** (D16 wording now names the
+  `kind` const). **R4-2** (Info, recommended) — **deferred** to a focused
+  follow-up: reporting unmapped/missing `kind` is a validator behavior change
+  with false-positive risk (sources have no `kind`; platform/example/issue are
+  validated by their catalog schemas) and needs dedicated verification. The
+  reviewer assessed the Rec 8 design (platform-agnostic, composable record
+  schemas; additive dispatch) as sound. References:
+  `docs/handoffs/QA_QC_Round4_Report.md`.
