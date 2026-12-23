@@ -141,3 +141,12 @@ Format: `D<n>` · date · decision · rationale · references.
   reviewer assessed the Rec 8 design (platform-agnostic, composable record
   schemas; additive dispatch) as sound. References:
   `docs/handoffs/QA_QC_Round4_Report.md`.
+
+- **D18** · 2026-12-22 · Owner confirmed the reviewer model as **DeepSeek V4.1
+  Flash (Mistral Hosted)**, provider `mistral` (API base `https://api.mistral.ai/v1`),
+  from the reviewer session statistics footer. This completes the model-identification
+  documentation for round-3 finding **R3-1** (a clearly-marked owner note was appended
+  to `docs/handoffs/QA_QC_Round1_Report.md`, which previously named no model). The
+  exact slug `deepseek-v4-1-flash-1017` remains owner-asserted (D14) but is not
+  footer-confirmed (the footer prints the display name only). References: owner-provided
+  session statistics; `docs/handoffs/QA_QC_Round1_Report.md` owner note.

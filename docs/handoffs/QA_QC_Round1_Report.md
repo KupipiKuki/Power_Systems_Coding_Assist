@@ -11,6 +11,16 @@
 - **Scope discipline:** Rec 2, Rec 3, Rec 4, the Rec 7 `examples.json` remainder,
   E1 and E2 were treated as deferred and are **not** counted against this round.
 
+> **Owner note (added 2026-12-22, post-review; does not alter the reviewer's text
+> above).** The loaded reviewer model is owner-confirmed as **DeepSeek V4.1 Flash
+> (Mistral Hosted)**, provider `mistral` (API base `https://api.mistral.ai/v1`),
+> run inside the Mistral Vibe CLI — i.e. the review was performed *using* that
+> model, which resolves the "in place of" wording in the Reviewer line above. The
+> exact slug `deepseek-v4-1-flash-1017` (asserted in decision D14 and the round-2
+> report) is not printed by the session footer (display name only), so slug-level
+> precision remains owner-asserted rather than footer-confirmed. This completes
+> the model-identification documentation for round-3 finding R3-1.
+
 ## 1. Checks run and results
 
 Method: static review, catalog validation, and isolated script execution. No
