@@ -19,6 +19,7 @@
 - Implemented round-4 finding R4-2 (decision D19): `validate_catalogs.py` now reports a record whose `kind` is not constrained by any mechanism (no kind-layer dispatch AND no catalog `const`/`enum` on `kind`), so a missing/misspelled `kind` can no longer silently bypass validation. The guard is dormant on all current catalogs (zero false positives) and fires only for the R4-1 danger class.
 - Fixed round-5 finding R5-1 (decision D20): hash-guarded the kind-dispatch lookup so a non-string `kind` (list/dict) reports a clean problem instead of crashing with a `TypeError`, and widened the R4-2 guard to report mistyped kinds. Verified zero false positives on the clean tree.
 - Resolved E1 / Rec 9 (decision D21): renamed `docs/validation/p4_core_workflows.md` to `docs/validation/p4_core_workflows_report.md` to remove the basename collision with the distinct workflow guide, and updated all references to it.
+- Process tweak (decision D22): added a "Reviewer hand-off discipline" clause to `docs/handoffs/QA_QC_Template.md` clarifying that reviewers return reports to the owner and do not commit or self-revise them; the owner commits reports verbatim.
 
 ## 0.1.1
 

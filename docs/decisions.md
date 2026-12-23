@@ -187,3 +187,11 @@ Format: `D<n>` · date · decision · rationale · references.
   `validate_catalogs.py` passes. Tools/tests do not consume the `workflow_path`/
   `validation_report` reference fields, so the rename carries no tooling risk.
   References: defect report E1/Rec 9.
+
+- **D22** · 2026-12-22 · **Process tweak — reviewer hand-off discipline.** Added a
+  "Reviewer hand-off discipline" clause to `docs/handoffs/QA_QC_Template.md` clarifying
+  that the reviewer RETURNS the report and does NOT commit it, edit source files, or
+  revise their own report; the OWNER commits the report verbatim and applies fixes in
+  separate commits. Motivation: in rounds 3–5 the reviewer committed and self-revised
+  its own report, deviating from the intended owner-commits-verbatim flow. References:
+  `docs/handoffs/QA_QC_Template.md`; round 3–5 reports.

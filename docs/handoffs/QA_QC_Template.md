@@ -85,3 +85,10 @@ by the commits under review. Record any discrepancy as a finding rather than
 editing files directly; the owner dispositions findings before merge. Commit the
 reviewer's report verbatim as their artifact; the owner applies accepted fixes in a
 separate commit.
+
+**Reviewer hand-off discipline.** The reviewer RETURNS the report (inline or as a
+file) and does NOT commit it, edit source files, or revise their own report after
+submission. The OWNER commits the reviewer's report verbatim as the reviewer's
+artifact and applies accepted fixes in separate commits. If a reviewer needs to
+correct their report, they return a revised version to the owner, who commits it —
+preserving a clear, auditable chain of who wrote and who committed each artifact.
