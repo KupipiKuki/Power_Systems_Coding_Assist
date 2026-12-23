@@ -172,19 +172,22 @@ def main() -> int:
             else:
                 problems.append(f"{catalog_name}: no declared record schema")
             kind = row.get("kind")
-            kind_schema = record_schema_cache.get(kind)
+            # R5-1: only string kinds can match a record schema; hash-guard the lookup so an
+            # unhashable kind (list/dict) reports a problem instead of crashing with TypeError.
+            kind_schema = record_schema_cache.get(kind) if isinstance(kind, str) else None
             if kind_schema is not None:
                 validate_record(row, kind_schema, label, problems)
-            # R4-2: a missing/misspelled kind must never silently bypass validation.
-            # Report when no kind layer was dispatched AND the catalog base does not
-            # itself constrain kind, so such a gap is loud instead of silent.
+            # R4-2/R5-1: a missing/misspelled/mistyped kind must never silently bypass
+            # validation. Report when no kind layer was dispatched AND the catalog base does
+            # not itself constrain kind, so such a gap is loud instead of silent.
             if items_schema is not None:
                 cat_kind = (items_schema.get("properties", {}) or {}).get("kind") or {}
                 catalog_constrains_kind = ("const" in cat_kind) or ("enum" in cat_kind)
                 catalog_requires_kind = "kind" in (items_schema.get("required") or [])
-                if kind is None and not catalog_requires_kind:
-                    problems.append(f"{label}: kind is missing and not required by the catalog schema")
-                elif isinstance(kind, str) and kind_schema is None and not catalog_constrains_kind:
+                if kind is None:
+                    if not catalog_requires_kind:
+                        problems.append(f"{label}: kind is missing and not required by the catalog schema")
+                elif kind_schema is None and not catalog_constrains_kind:
                     problems.append(f"{label}: kind {kind!r} has no record schema and is not constrained by the catalog schema")
             if row.get("kind") == "example":
                 if isinstance(row.get("id"), str):

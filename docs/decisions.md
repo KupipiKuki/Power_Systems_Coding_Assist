@@ -164,3 +164,14 @@ Format: `D<n>` · date · decision · rationale · references.
   tests (guard fires for unconstrained-catalog + wrong/missing kind; dormant when the
   catalog constrains `kind`, avoiding double-reporting). References: round-4 finding
   R4-2; `power_systems_library/tools/validate_catalogs.py`.
+
+- **D20** · 2026-12-22 · **R5-1 fixed** (supplements D19; addresses round-5 findings
+  R5-1/R5-2). The kind-dispatch lookup is now hash-guarded — only string kinds are looked
+  up in `record_schemas`, so an unhashable `kind` (list/dict) reports a clean problem
+  instead of crashing with `TypeError: cannot use 'list' as a dict key`. The R4-2 guard was
+  widened to report any present `kind` that has no record schema and is not catalog-
+  constrained (including non-string kinds), so mistyped kinds are loud rather than silently
+  skipped. Verified: clean tree still passes (zero false positives); non-string kinds now
+  report cleanly; the R4-2 danger class still fires. This keeps the decision log aligned
+  with the code per R5-2 (appended rather than rewriting D19, per the log's rule).
+  References: round-5 findings R5-1/R5-2; `power_systems_library/tools/validate_catalogs.py`.
