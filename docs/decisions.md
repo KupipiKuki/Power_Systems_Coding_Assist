@@ -175,3 +175,15 @@ Format: `D<n>` · date · decision · rationale · references.
   report cleanly; the R4-2 danger class still fires. This keeps the decision log aligned
   with the code per R5-2 (appended rather than rewriting D19, per the log's rule).
   References: round-5 findings R5-1/R5-2; `power_systems_library/tools/validate_catalogs.py`.
+
+- **D21** · 2026-12-22 · **E1 (Rec 9) resolved** (supersedes D13's deferral of E1). The two
+  `p4_core_workflows.md` files are distinct documents (a validation report vs a workflow
+  guide) that shared a basename. Renamed `docs/validation/p4_core_workflows.md` to
+  `docs/validation/p4_core_workflows_report.md` to remove the basename collision, and
+  updated all references to it (implementation_plan, manifest, examples.json ×6,
+  p5_release_checks, and the workflow-guide cross-ref). The workflow guide
+  (`docs/workflows/p4_core_workflows.md`) keeps its name. Verified: no active references to
+  the old name remain (only a historical handoff snapshot), the new name resolves, and
+  `validate_catalogs.py` passes. Tools/tests do not consume the `workflow_path`/
+  `validation_report` reference fields, so the rename carries no tooling risk.
+  References: defect report E1/Rec 9.

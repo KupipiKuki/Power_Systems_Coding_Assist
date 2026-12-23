@@ -18,6 +18,7 @@
 - Closed round-3 finding R3-1 (decision D18): owner confirmed the reviewer model (DeepSeek V4.1 Flash, Mistral Hosted; provider `mistral`) and appended a clearly-marked owner note to the Round-1 report, which previously named no model. The exact model slug remains owner-asserted (display name only in the session footer).
 - Implemented round-4 finding R4-2 (decision D19): `validate_catalogs.py` now reports a record whose `kind` is not constrained by any mechanism (no kind-layer dispatch AND no catalog `const`/`enum` on `kind`), so a missing/misspelled `kind` can no longer silently bypass validation. The guard is dormant on all current catalogs (zero false positives) and fires only for the R4-1 danger class.
 - Fixed round-5 finding R5-1 (decision D20): hash-guarded the kind-dispatch lookup so a non-string `kind` (list/dict) reports a clean problem instead of crashing with a `TypeError`, and widened the R4-2 guard to report mistyped kinds. Verified zero false positives on the clean tree.
+- Resolved E1 / Rec 9 (decision D21): renamed `docs/validation/p4_core_workflows.md` to `docs/validation/p4_core_workflows_report.md` to remove the basename collision with the distinct workflow guide, and updated all references to it.
 
 ## 0.1.1
 

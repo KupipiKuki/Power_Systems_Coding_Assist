@@ -8,7 +8,7 @@ P2 has delivered the pandapower 3.5.6 two-bus catalog and workflow. Package, ret
 
 P3 delivered the PyPSA 1.4.0 AC power flow and economic dispatch catalog and examples. Catalog and retrieval checks passed. Both AC snapshots converged and HiGHS returned the expected dispatch and weighted objective. See the [P3 validation report](validation/p3_pypsa_power_flow_dispatch.md).
 
-P4 delivered six core workflows and the cross-tool quantity mapping. All six runtime checks passed. See the [P4 validation report](validation/p4_core_workflows.md).
+P4 delivered six core workflows and the cross-tool quantity mapping. All six runtime checks passed. See the [P4 validation report](validation/p4_core_workflows_report.md).
 
 P5 packaged release 0.1.0, added search filters and five replayable baselines, and verified repository skill routing in Codex. It also added the MATPOWER case33bw radial distribution workflow. See the [release record](release.md) and [P5 validation report](validation/p5_release_checks.md).
 

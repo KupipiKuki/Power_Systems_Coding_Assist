@@ -1,6 +1,6 @@
 # Core workflows for MATPOWER, pandapower, and PyPSA
 
-Use the same package versions as the pilots. Each example uses a bundled or synthetic model and checks a small set of observable results. Inspect the solver status before reading results. See the [catalog](../../power_systems_library/references/core_p4.json) for versioned source references and the [validation report](../validation/p4_core_workflows.md) for observed results.
+Use the same package versions as the pilots. Each example uses a bundled or synthetic model and checks a small set of observable results. Inspect the solver status before reading results. See the [catalog](../../power_systems_library/references/core_p4.json) for versioned source references and the [validation report](../validation/p4_core_workflows_report.md) for observed results.
 
 ## MATPOWER 8.1
 

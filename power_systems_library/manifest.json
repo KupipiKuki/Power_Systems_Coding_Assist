@@ -67,7 +67,7 @@
     "p3_catalog_and_retrieval": "Catalog validation and seven retrieval checks passed on WinPython 3.14.7.",
     "p3_target_runtime": "PyPSA 1.4.0: both AC snapshots converged. HiGHS dispatch optimal, weighted objective 3300. See docs/validation/p3_pypsa_power_flow_dispatch.md.",
     "p4_catalog_and_retrieval": "Catalog validation and all 18 API, field and workflow retrieval checks passed.",
-    "p4_target_runtime": "All six core workflow examples passed. See docs/validation/p4_core_workflows.md for versions, results and warnings.",
+    "p4_target_runtime": "All six core workflow examples passed. See docs/validation/p4_core_workflows_report.md for versions, results and warnings.",
     "p5_package_and_retrieval": "Catalog checks, combined filters, three Codex repository skill scenarios, and negative reference checks passed.",
     "p5_fixture_replay": "Five numerical baselines replayed successfully on Windows x64. See docs/validation/p5_release_checks.md.",
     "ncm_two_bus_fixture": "Development replay on Windows x64 CPython 3.14.0 with the pandapower 3.5.6 lock passed both registered pandapower baselines.",

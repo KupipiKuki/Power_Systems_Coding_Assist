@@ -22,7 +22,7 @@
         "DC generation equals load and end flows sum to zero"
       ],
       "execution_status": "passed",
-      "validation_report": "docs/validation/p4_core_workflows.md"
+      "validation_report": "docs/validation/p4_core_workflows_report.md"
     },
     {
       "id": "mp.p4.example.ac_opf",
@@ -46,7 +46,7 @@
         "Bus and generator limits and both branch end ratings pass"
       ],
       "execution_status": "passed",
-      "validation_report": "docs/validation/p4_core_workflows.md"
+      "validation_report": "docs/validation/p4_core_workflows_report.md"
     },
     {
       "id": "pp.p4.example.time_series",
@@ -69,7 +69,7 @@
         "OutputWriter captures demand and voltage at both steps"
       ],
       "execution_status": "passed",
-      "validation_report": "docs/validation/p4_core_workflows.md"
+      "validation_report": "docs/validation/p4_core_workflows_report.md"
     },
     {
       "id": "pp.p4.example.ac_opf",
@@ -92,7 +92,7 @@
         "Local and grid supply are 2 and 1 MW and cost is within 0.001 of 50"
       ],
       "execution_status": "passed",
-      "validation_report": "docs/validation/p4_core_workflows.md"
+      "validation_report": "docs/validation/p4_core_workflows_report.md"
     },
     {
       "id": "pypsa.p4.example.storage_dispatch",
@@ -117,7 +117,7 @@
         "Battery charges and discharges 4 MW and ends at 0 MWh"
       ],
       "execution_status": "passed",
-      "validation_report": "docs/validation/p4_core_workflows.md"
+      "validation_report": "docs/validation/p4_core_workflows_report.md"
     },
     {
       "id": "pypsa.p4.example.capacity_expansion",
@@ -142,7 +142,7 @@
         "Candidate builds 6 MW and the objective is 30"
       ],
       "execution_status": "passed",
-      "validation_report": "docs/validation/p4_core_workflows.md"
+      "validation_report": "docs/validation/p4_core_workflows_report.md"
     },
     {
       "id": "mp.p5.example.case33bw",
