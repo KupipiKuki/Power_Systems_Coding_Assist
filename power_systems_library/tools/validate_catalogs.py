@@ -164,14 +164,28 @@ def main() -> int:
         for row in catalog_rows:
             label = f"{catalog_name}/{row.get('id')}"
             schema = schema_cache.get(catalog_name)
+            items_schema = None
             if schema:
                 records_schema = schema.get("properties", {}).get("records")
-                validate_record(row, records_schema["items"] if records_schema else schema, label, problems)
+                items_schema = records_schema["items"] if records_schema else schema
+                validate_record(row, items_schema, label, problems)
             else:
                 problems.append(f"{catalog_name}: no declared record schema")
-            kind_schema = record_schema_cache.get(row.get("kind"))
+            kind = row.get("kind")
+            kind_schema = record_schema_cache.get(kind)
             if kind_schema is not None:
                 validate_record(row, kind_schema, label, problems)
+            # R4-2: a missing/misspelled kind must never silently bypass validation.
+            # Report when no kind layer was dispatched AND the catalog base does not
+            # itself constrain kind, so such a gap is loud instead of silent.
+            if items_schema is not None:
+                cat_kind = (items_schema.get("properties", {}) or {}).get("kind") or {}
+                catalog_constrains_kind = ("const" in cat_kind) or ("enum" in cat_kind)
+                catalog_requires_kind = "kind" in (items_schema.get("required") or [])
+                if kind is None and not catalog_requires_kind:
+                    problems.append(f"{label}: kind is missing and not required by the catalog schema")
+                elif isinstance(kind, str) and kind_schema is None and not catalog_constrains_kind:
+                    problems.append(f"{label}: kind {kind!r} has no record schema and is not constrained by the catalog schema")
             if row.get("kind") == "example":
                 if isinstance(row.get("id"), str):
                     examples[row["id"]] = row

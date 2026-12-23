@@ -150,3 +150,17 @@ Format: `D<n>` · date · decision · rationale · references.
   exact slug `deepseek-v4-1-flash-1017` remains owner-asserted (D14) but is not
   footer-confirmed (the footer prints the display name only). References: owner-provided
   session statistics; `docs/handoffs/QA_QC_Round1_Report.md` owner note.
+
+- **D19** · 2026-12-22 · **R4-2 implemented** (supersedes the deferral in D17 — owner
+  elected to proceed with the follow-up items). `validate_catalogs.py` now reports a
+  record whose `kind` is not constrained by any mechanism: it flags when no kind layer
+  was dispatched (kind not in `record_schemas`) AND the catalog base does not itself
+  constrain `kind` (no `const`/`enum` on `items.properties.kind`), and separately when
+  `kind` is missing and the catalog does not require it. The guard is deliberately
+  conditioned so it is **dormant on all current catalogs** (every catalog either
+  dispatches a kind layer or constrains `kind` via const/enum) — verified zero false
+  positives on the clean tree — and fires only for the R4-1 danger class (a catalog that
+  leaves `kind` unconstrained with no record schema). Verified by in-memory negative
+  tests (guard fires for unconstrained-catalog + wrong/missing kind; dormant when the
+  catalog constrains `kind`, avoiding double-reporting). References: round-4 finding
+  R4-2; `power_systems_library/tools/validate_catalogs.py`.
